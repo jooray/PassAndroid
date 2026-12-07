@@ -35,9 +35,9 @@ fun createAndAddEmptyPass(passStore: PassStore, resources: Resources): Pass {
     return pass
 }
 
-fun createPassForImageImport(resources: Resources): Pass {
+fun createPassForImageImport(resources: Resources, customTitle: String? = null): Pass {
     return createBasePass().apply {
-        description = resources.getString(R.string.image_import)
+        description = customTitle?.takeIf { it.isNotBlank() } ?: resources.getString(R.string.image_import)
 
         fields = mutableListOf(
                 PassField.create(R.string.field_source, R.string.field_source_image, resources),
@@ -47,9 +47,9 @@ fun createPassForImageImport(resources: Resources): Pass {
     }
 }
 
-fun createPassForPDFImport(resources: Resources): Pass {
+fun createPassForPDFImport(resources: Resources, customTitle: String? = null): Pass {
     return createBasePass().apply {
-        description = resources.getString(R.string.pdf_import)
+        description = customTitle?.takeIf { it.isNotBlank() } ?: resources.getString(R.string.pdf_import)
 
         fields = mutableListOf(
                 PassField.create(R.string.field_source, R.string.field_source_pdf, resources),

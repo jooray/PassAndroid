@@ -175,4 +175,13 @@ Lizenziert unter der <b>GNU General Public License v3.0</b>. Keine Verbindung zu
   <string name="backup_failed">Backup konnte nicht erstellt werden</string>
   <string name="restore_success">%d Pässe wiederhergestellt</string>
   <string name="restore_failed">Backup konnte nicht wiederhergestellt werden</string>
+  <string name="pass_action_rename">Umbenennen</string>
+  <string name="pass_action_edit">Pass bearbeiten</string>
+  <string name="pass_action_archive">Archivieren</string>
+  <string name="pass_action_move_topic">In Kategorie verschieben…</string>
+  <string name="pass_action_share">Teilen</string>
+  <string name="pass_action_delete">Löschen</string>
+  <string name="rename_pass_hint">Passname</string>
+  <string name="pass_renamed">Pass umbenannt</string>
+  <string name="swipe_move_to">Nach %s verschieben</string>
 </resources>

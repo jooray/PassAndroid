@@ -171,4 +171,13 @@ Licenciado bajo <b>GNU General Public License v3.0</b>. Sin afiliación con Appl
   <string name="backup_failed">No se pudo crear la copia de seguridad</string>
   <string name="restore_success">%d pases restaurados</string>
   <string name="restore_failed">No se pudo restaurar la copia de seguridad</string>
+  <string name="pass_action_rename">Renombrar</string>
+  <string name="pass_action_edit">Editar pase</string>
+  <string name="pass_action_archive">Archivar</string>
+  <string name="pass_action_move_topic">Mover a categoría…</string>
+  <string name="pass_action_share">Compartir</string>
+  <string name="pass_action_delete">Eliminar</string>
+  <string name="rename_pass_hint">Nombre del pase</string>
+  <string name="pass_renamed">Pase renombrado</string>
+  <string name="swipe_move_to">Mover a %s</string>
 </resources>

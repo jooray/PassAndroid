@@ -15,8 +15,8 @@ android {
     compileSdkVersion 35
 
     defaultConfig {
-        versionCode 380
-        versionName "3.8.0"
+        versionCode 381
+        versionName "3.8.1"
         minSdkVersion 23
         targetSdkVersion 33
         applicationId "today.cypherpunk.passandroid.nu"

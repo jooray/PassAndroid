@@ -2,12 +2,14 @@ package org.ligi.passandroid.functions
 
 import android.content.Context
 import android.net.Uri
+import android.provider.OpenableColumns
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.ligi.passandroid.Tracker
 import org.ligi.passandroid.model.InputStreamWithSource
 import java.io.BufferedInputStream
 import java.net.URL
+import java.net.URLDecoder
 
 const val IPHONE_USER_AGENT = "Mozilla/5.0 (iPhone; CPU iPhone OS 7_0 like Mac OS X; en-us) AppleWebKit/537.51.1 (KHTML, like Gecko) Version/7.0 Mobile/11A465 Safari/9537.53"
 
@@ -59,12 +61,48 @@ private fun fromOKHttp(uri: Uri, tracker: Tracker): InputStreamWithSource? {
     val body = response.body()
 
     if (body != null) {
-        return InputStreamWithSource("$uri", body.byteStream())
+        return InputStreamWithSource("$uri", body.byteStream(), extractReadableTitle(uri.lastPathSegment))
     }
 
     return null
 }
 
-private fun fromContent(ctx: Context, uri: Uri) = InputStreamWithSource("$uri", ctx.contentResolver.openInputStream(uri)!!)
+private fun fromContent(ctx: Context, uri: Uri): InputStreamWithSource {
+    val displayName = resolveContentDisplayName(ctx, uri) ?: extractReadableTitle(uri.lastPathSegment)
+    return InputStreamWithSource("$uri", ctx.contentResolver.openInputStream(uri)!!, displayName)
+}
 
-private fun getDefaultInputStreamForUri(uri: Uri) = InputStreamWithSource("$uri", BufferedInputStream(URL("$uri").openStream(), 4096))
+private fun getDefaultInputStreamForUri(uri: Uri) =
+    InputStreamWithSource("$uri", BufferedInputStream(URL("$uri").openStream(), 4096), extractReadableTitle(uri.lastPathSegment))
+
+private fun resolveContentDisplayName(ctx: Context, uri: Uri): String? {
+    return try {
+        ctx.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { cursor ->
+            if (cursor.moveToFirst()) {
+                val idx = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                if (idx >= 0) extractReadableTitle(cursor.getString(idx)) else null
+            } else {
+                null
+            }
+        }
+    } catch (_: Exception) {
+        null
+    }
+}
+
+internal fun extractReadableTitle(rawName: String?): String? {
+    if (rawName.isNullOrBlank()) return null
+    val decoded = try {
+        URLDecoder.decode(rawName, "UTF-8")
+    } catch (_: Exception) {
+        rawName
+    }
+    val base = decoded.substringAfterLast('/').substringAfterLast(':').trim()
+    if (base.isBlank()) return null
+    val withoutExt = base.replace(
+        Regex("\\.(pdf|png|jpe?g|webp|gif|bmp|heic|pkpass|pkpasses|espass|zip)$", RegexOption.IGNORE_CASE),
+        ""
+    ).trim()
+    if (withoutExt.isBlank() || withoutExt.all { it.isDigit() }) return null
+    return withoutExt.replace('_', ' ').replace(Regex("\\s+"), " ").trim()
+}

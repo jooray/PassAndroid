@@ -172,4 +172,13 @@ Licencováno pod <b>GNU General Public License v3.0</b>. Nejsme spojeni se spole
     <string name="backup_failed">Zálohu se nepodařilo vytvořit</string>
     <string name="restore_success">Obnoveno %d passů</string>
     <string name="restore_failed">Zálohu se nepodařilo obnovit</string>
+    <string name="pass_action_rename">Přejmenovat</string>
+    <string name="pass_action_edit">Upravit pass</string>
+    <string name="pass_action_archive">Archivovat</string>
+    <string name="pass_action_move_topic">Přesunout do kategorie…</string>
+    <string name="pass_action_share">Sdílet</string>
+    <string name="pass_action_delete">Smazat</string>
+    <string name="rename_pass_hint">Název passu</string>
+    <string name="pass_renamed">Pass přejmenován</string>
+    <string name="swipe_move_to">Přesunout do %s</string>
 </resources>

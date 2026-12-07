@@ -2,4 +2,8 @@ package org.ligi.passandroid.model
 
 import java.io.InputStream
 
-class InputStreamWithSource(val source: String, val inputStream: InputStream)
+class InputStreamWithSource(
+    val source: String,
+    val inputStream: InputStream,
+    val displayName: String? = null
+)

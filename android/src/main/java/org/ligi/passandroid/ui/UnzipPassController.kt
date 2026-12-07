@@ -159,7 +159,7 @@ object UnzipPassController : KoinComponent {
 
                 if (bitmap != null) {
                     bitmap.recycle()
-                    val imagePass = createPassForImageImport(resources)
+                    val imagePass = createPassForImageImport(resources, spec.displayName)
                     val pathForID = spec.passStore.getPathForID(imagePass.id)
                     pathForID.mkdirs()
 
@@ -193,7 +193,7 @@ object UnzipPassController : KoinComponent {
                                             Canvas(createBitmap).drawColor(Color.WHITE)
                                             page.render(createBitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
 
-                                            val imagePass = createPassForPDFImport(resources)
+                                            val imagePass = createPassForPDFImport(resources, spec.displayName)
                                             val pathForID = spec.passStore.getPathForID(imagePass.id)
                                             pathForID.mkdirs()
 

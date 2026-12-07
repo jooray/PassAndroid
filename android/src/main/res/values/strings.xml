@@ -190,4 +190,14 @@ Licensed under <b>GNU General Public License v3.0</b>. Not affiliated with Apple
     <string name="restore_success">Restored %d passes</string>
     <string name="restore_failed">Could not restore backup</string>
 
+    <string name="pass_action_rename">Rename</string>
+    <string name="pass_action_edit">Edit pass</string>
+    <string name="pass_action_archive">Archive</string>
+    <string name="pass_action_move_topic">Move to topic…</string>
+    <string name="pass_action_share">Share</string>
+    <string name="pass_action_delete">Delete</string>
+    <string name="rename_pass_hint">Pass name</string>
+    <string name="pass_renamed">Pass renamed</string>
+    <string name="swipe_move_to">Move to %s</string>
+
 </resources>
