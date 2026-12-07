@@ -1,7 +1,6 @@
 package org.ligi.passandroid.ui
 
 import android.Manifest
-import android.annotation.TargetApi
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Intent
@@ -10,79 +9,154 @@ import android.os.Build
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
+import android.view.View
 import android.view.View.GONE
 import android.view.View.VISIBLE
-import android.view.ViewGroup
+import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.ActionBarDrawerToggle
-import androidx.appcompat.app.AlertDialog
 import androidx.core.view.GravityCompat
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.updateLayoutParams
 import androidx.lifecycle.lifecycleScope
 import androidx.viewpager.widget.ViewPager
+import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.ligi.kaxt.startActivityFromClass
 import org.ligi.kaxt.startActivityFromURL
 import org.ligi.passandroid.R
 import org.ligi.passandroid.databinding.PassListBinding
+import org.ligi.passandroid.functions.WalletBackup
 import org.ligi.passandroid.functions.createAndAddEmptyPass
 import org.ligi.passandroid.model.PassStoreProjection
 import org.ligi.passandroid.model.State
 import org.ligi.passandroid.scan.PassScanActivity
-import org.ligi.snackengage.SnackEngage
-import org.ligi.snackengage.snacks.BaseSnack
-import org.ligi.snackengage.snacks.DefaultRateSnack
-import org.ligi.tracedroid.TraceDroid
-import org.ligi.tracedroid.sending.sendTraceDroidStackTracesIfExist
-import permissions.dispatcher.NeedsPermission
-import permissions.dispatcher.OnNeverAskAgain
-import permissions.dispatcher.OnPermissionDenied
-import permissions.dispatcher.RuntimePermissions
 import permissions.dispatcher.ktx.constructPermissionsRequest
 
 private const val OPEN_FILE_READ_REQUEST_CODE = 1000
-private const val VERSION_STARTING_TO_SUPPORT_STORAGE_FRAMEWORK = 19
+private const val BACKUP_CREATE_REQUEST_CODE = 1001
+private const val RESTORE_OPEN_REQUEST_CODE = 1002
 
 class PassListActivity : PassAndroidActivity() {
 
     private lateinit var binding: PassListBinding
-    private val drawerToggle by lazy { ActionBarDrawerToggle(this, binding.drawerLayout, R.string.drawer_open, R.string.drawer_close) }
+    private val drawerToggle by lazy {
+        ActionBarDrawerToggle(this, binding.drawerLayout, R.string.drawer_open, R.string.drawer_close)
+    }
 
     private val adapter by lazy { PassTopicFragmentPagerAdapter(passStore.classifier, supportFragmentManager) }
 
-
-    @TargetApi(16)
     private fun showDeniedFor() {
-        Snackbar.make(binding.fam, "no permission to scan", Snackbar.LENGTH_INDEFINITE).show()
+        Snackbar.make(binding.fabAddPass, R.string.error_no_permission_msg, Snackbar.LENGTH_LONG).show()
     }
 
-    @TargetApi(16)
-    fun scan() = constructPermissionsRequest(Manifest.permission.READ_EXTERNAL_STORAGE, onPermissionDenied = ::showDeniedFor, onNeverAskAgain = ::showDeniedFor) {
-        startActivity(Intent(this, PassScanActivity::class.java))
-    }.launch()
+    fun scan() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            // Android 13+ no longer grants READ_EXTERNAL_STORAGE; use SAF document picker instead
+            onAddOpenFileClick()
+        } else {
+            constructPermissionsRequest(
+                Manifest.permission.READ_EXTERNAL_STORAGE,
+                onPermissionDenied = ::showDeniedFor,
+                onNeverAskAgain = ::showDeniedFor
+            ) {
+                startActivity(Intent(this, PassScanActivity::class.java))
+            }.launch()
+        }
+    }
 
-    @TargetApi(VERSION_STARTING_TO_SUPPORT_STORAGE_FRAMEWORK)
     internal fun onAddOpenFileClick() {
         try {
-            val intent = Intent(Intent.ACTION_OPEN_DOCUMENT)
-            intent.addCategory(Intent.CATEGORY_OPENABLE)
-            intent.type = "*/*" // tried with octet stream - no use
+            val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                addCategory(Intent.CATEGORY_OPENABLE)
+                type = "*/*"
+            }
+            @Suppress("DEPRECATION")
             startActivityForResult(intent, OPEN_FILE_READ_REQUEST_CODE)
         } catch (e: ActivityNotFoundException) {
-            Snackbar.make(binding.fam, "Unavailable", Snackbar.LENGTH_LONG).show()
+            Snackbar.make(binding.fabAddPass, "Unavailable", Snackbar.LENGTH_LONG).show()
         }
-
     }
 
+    private fun startBackupPicker() {
+        binding.drawerLayout.closeDrawer(GravityCompat.START)
+        try {
+            val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+                addCategory(Intent.CATEGORY_OPENABLE)
+                type = "application/zip"
+                putExtra(Intent.EXTRA_TITLE, "passandroid-nu-backup.zip")
+            }
+            @Suppress("DEPRECATION")
+            startActivityForResult(intent, BACKUP_CREATE_REQUEST_CODE)
+        } catch (e: ActivityNotFoundException) {
+            Snackbar.make(binding.fabAddPass, R.string.backup_failed, Snackbar.LENGTH_LONG).show()
+        }
+    }
+
+    private fun startRestorePicker() {
+        binding.drawerLayout.closeDrawer(GravityCompat.START)
+        try {
+            val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                addCategory(Intent.CATEGORY_OPENABLE)
+                type = "application/zip"
+            }
+            @Suppress("DEPRECATION")
+            startActivityForResult(intent, RESTORE_OPEN_REQUEST_CODE)
+        } catch (e: ActivityNotFoundException) {
+            Snackbar.make(binding.fabAddPass, R.string.restore_failed, Snackbar.LENGTH_LONG).show()
+        }
+    }
+
+    @Deprecated("Deprecated in Java")
     public override fun onActivityResult(requestCode: Int, resultCode: Int, resultData: Intent?) {
+        @Suppress("DEPRECATION")
         super.onActivityResult(requestCode, resultCode, resultData)
-        if (requestCode == OPEN_FILE_READ_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
-            if (resultData != null) {
-                val targetIntent = Intent(this, PassImportActivity::class.java)
-                targetIntent.data = resultData.data
+        if (resultCode != Activity.RESULT_OK) return
+        val uri = resultData?.data ?: return
+
+        when (requestCode) {
+            OPEN_FILE_READ_REQUEST_CODE -> {
+                val targetIntent = Intent(this, PassImportActivity::class.java).apply {
+                    data = uri
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                }
                 startActivity(targetIntent)
+            }
+            BACKUP_CREATE_REQUEST_CODE -> {
+                lifecycleScope.launch(Dispatchers.IO) {
+                    try {
+                        val count = WalletBackup.exportToUri(this@PassListActivity, uri, settings)
+                        withContext(Dispatchers.Main) {
+                            Snackbar.make(binding.fabAddPass, getString(R.string.backup_success, count), Snackbar.LENGTH_LONG).show()
+                        }
+                    } catch (e: Exception) {
+                        withContext(Dispatchers.Main) {
+                            Snackbar.make(binding.fabAddPass, R.string.backup_failed, Snackbar.LENGTH_LONG).show()
+                        }
+                    }
+                }
+            }
+            RESTORE_OPEN_REQUEST_CODE -> {
+                lifecycleScope.launch(Dispatchers.IO) {
+                    try {
+                        val count = WalletBackup.importFromUri(
+                            this@PassListActivity,
+                            uri,
+                            settings,
+                            passStore,
+                            getString(R.string.topic_new)
+                        )
+                        withContext(Dispatchers.Main) {
+                            refresh()
+                            Snackbar.make(binding.fabAddPass, getString(R.string.restore_success, count), Snackbar.LENGTH_LONG).show()
+                        }
+                    } catch (e: Exception) {
+                        withContext(Dispatchers.Main) {
+                            Snackbar.make(binding.fabAddPass, R.string.restore_failed, Snackbar.LENGTH_LONG).show()
+                        }
+                    }
+                }
             }
         }
     }
@@ -94,103 +168,108 @@ class PassListActivity : PassAndroidActivity() {
         setContentView(binding.root)
 
         setSupportActionBar(binding.toolbar)
-
-
-        // don't want too many windows in worst case - so check for errors first
-        if (TraceDroid.stackTraceFiles.isNotEmpty()) {
-            tracker.trackEvent("ui_event", "send", "stacktraces", null)
-
-            if (settings.doTraceDroidEmailSend()) {
-                sendTraceDroidStackTracesIfExist("ligi+passandroid@ligi.de", this)
-            }
-        } else { // if no error - check if there is a new version of the app
-            tracker.trackEvent("ui_event", "processFile", "updatenotice", null)
-
-            SnackEngage.from(binding.fam).withSnack(DefaultRateSnack().withDuration(BaseSnack.DURATION_INDEFINITE))
-                    .build().engageWhenAppropriate()
-        }
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
         binding.drawerLayout.addDrawerListener(drawerToggle)
-
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        binding.navigationView.onBackupRequested = { startBackupPicker() }
+        binding.navigationView.onRestoreRequested = { startRestorePicker() }
 
         binding.viewPager.adapter = adapter
 
         if (adapter.count > 0) {
-            binding.viewPager.currentItem = State.lastSelectedTab
+            binding.viewPager.currentItem = State.lastSelectedTab.coerceIn(0, adapter.count - 1)
         }
 
         binding.viewPager.addOnPageChangeListener(object : ViewPager.OnPageChangeListener {
-            override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) {
-            }
+            override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) {}
 
             override fun onPageSelected(position: Int) {
                 State.lastSelectedTab = position
                 invalidateOptionsMenu()
             }
 
-            override fun onPageScrollStateChanged(state: Int) {
-
-            }
+            override fun onPageScrollStateChanged(state: Int) {}
         })
-        passStore.syncPassStoreWithClassifier(getString(R.string.topic_new))
 
+        passStore.syncPassStoreWithClassifier(getString(R.string.topic_new))
         refresh()
 
-        binding.fabActionCreatePass.setOnClickListener {
-            val pass = createAndAddEmptyPass(passStore, resources)
+        binding.fabAddPass.setOnClickListener {
+            showAddPassBottomSheet()
+        }
 
-            binding.fam.collapse()
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (binding.drawerLayout.isDrawerOpen(GravityCompat.START)) {
+                    binding.drawerLayout.closeDrawer(GravityCompat.START)
+                } else {
+                    isEnabled = false
+                    onBackPressedDispatcher.onBackPressed()
+                }
+            }
+        })
+
+        lifecycleScope.launch {
+            @Suppress("DEPRECATION")
+            val subscription = passStore.updateChannel.openSubscription()
+            try {
+                for (update in subscription) {
+                    binding.navigationView.passStoreUpdate()
+                    refresh()
+                }
+            } finally {
+                subscription.cancel()
+            }
+        }
+    }
+
+    private fun showAddPassBottomSheet() {
+        val sheetDialog = BottomSheetDialog(this)
+        val sheetView = layoutInflater.inflate(R.layout.bottom_sheet_add_pass, null)
+        sheetDialog.setContentView(sheetView)
+
+        sheetView.findViewById<View>(R.id.sheet_action_open_file).setOnClickListener {
+            sheetDialog.dismiss()
+            onAddOpenFileClick()
+        }
+
+        sheetView.findViewById<View>(R.id.sheet_action_create_pass).setOnClickListener {
+            sheetDialog.dismiss()
+            val pass = createAndAddEmptyPass(passStore, resources)
             startActivityFromClass(PassEditActivity::class.java)
 
-            val newTitle = if (binding.tabLayout.selectedTabPosition < 0) {
+            val selectedPos = binding.tabLayout.selectedTabPosition
+            val newTitle = if (selectedPos < 0 || selectedPos >= adapter.count) {
                 getString(R.string.topic_new)
             } else {
-                adapter.getPageTitle(binding.tabLayout.selectedTabPosition)
+                adapter.getRawTopic(selectedPos)
             }
-
             passStore.classifier.moveToTopic(pass, newTitle)
         }
 
-        binding.fabActionScan.setOnClickListener {
+        sheetView.findViewById<View>(R.id.sheet_action_scan).setOnClickListener {
+            sheetDialog.dismiss()
             scan()
-            binding.fam.collapse()
         }
 
-        binding.fabActionDemoPass.setOnClickListener {
-            startActivityFromURL("http://espass.it/examples")
-            binding.fam.collapse()
+        sheetView.findViewById<View>(R.id.sheet_action_demo_pass).setOnClickListener {
+            sheetDialog.dismiss()
+            startActivityFromURL("https://espass.it/examples")
         }
 
-        if (Build.VERSION.SDK_INT >= VERSION_STARTING_TO_SUPPORT_STORAGE_FRAMEWORK) {
-            binding.fabActionOpenFile.setOnClickListener {
-                onAddOpenFileClick()
-            }
-            binding.fabActionOpenFile.visibility = VISIBLE
-        }
-
-        lifecycleScope.launch {
-            for (update in passStore.updateChannel.openSubscription()) {
-                binding.navigationView.passStoreUpdate()
-
-               refresh()
-            }
-
-
-        }
+        sheetDialog.show()
     }
 
     fun refresh() {
         adapter.notifyDataSetChanged()
-
         setupWithViewPagerIfNeeded()
-
         invalidateOptionsMenu()
         val empty = passStore.classifier.topicByIdMap.isEmpty()
         binding.emptyView.visibility = if (empty) VISIBLE else GONE
         val onlyDefaultTopicExists = passStore.classifier.getTopics().all { it == getString(R.string.topic_new) }
         binding.tabLayout.visibility = if (onlyDefaultTopicExists) GONE else VISIBLE
     }
+
     override fun onOptionsItemSelected(item: MenuItem) = when (item.itemId) {
         R.id.menu_help -> {
             startActivityFromClass(HelpActivity::class.java)
@@ -198,19 +277,22 @@ class PassListActivity : PassAndroidActivity() {
         }
 
         R.id.menu_emptytrash -> {
-            AlertDialog.Builder(this)
-                    .setMessage(getString(R.string.empty_trash_dialog_message))
-                    .setIcon(R.drawable.ic_alert_warning)
-                    .setTitle(getString(R.string.empty_trash_dialog_title))
-                    .setPositiveButton(R.string.emtytrash_label) { _, _ ->
-                        val passStoreProjection = PassStoreProjection(passStore,
-                                getString(R.string.topic_trash),
-                                null)
-
-                        for (pass in passStoreProjection.passList) {
-                            passStore.deletePassWithId(pass.id)
-                        }
-                    }.setNegativeButton(android.R.string.cancel, null).show()
+            MaterialAlertDialogBuilder(this)
+                .setMessage(getString(R.string.empty_trash_dialog_message))
+                .setIcon(R.drawable.ic_alert_warning)
+                .setTitle(getString(R.string.empty_trash_dialog_title))
+                .setPositiveButton(R.string.emtytrash_label) { _, _ ->
+                    val passStoreProjection = PassStoreProjection(
+                        passStore,
+                        getString(R.string.topic_trash),
+                        null
+                    )
+                    for (pass in passStoreProjection.passList) {
+                        passStore.deletePassWithId(pass.id)
+                    }
+                }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
             true
         }
         else -> drawerToggle.onOptionsItemSelected(item) || super.onOptionsItemSelected(item)
@@ -218,13 +300,15 @@ class PassListActivity : PassAndroidActivity() {
 
     override fun onResume() {
         super.onResume()
-
         adapter.notifyDataSetChanged()
         refresh()
     }
 
     override fun onPrepareOptionsMenu(menu: Menu): Boolean {
-        menu.findItem(R.id.menu_emptytrash).isVisible = adapter.count > 0 && adapter.getPageTitle(binding.viewPager.currentItem) == getString(R.string.topic_trash)
+        val currentIdx = binding.viewPager.currentItem
+        val isTrash = adapter.count > 0 && currentIdx in 0 until adapter.count &&
+            adapter.getRawTopic(currentIdx) == getString(R.string.topic_trash)
+        menu.findItem(R.id.menu_emptytrash)?.isVisible = isTrash
         return true
     }
 
@@ -261,13 +345,5 @@ class PassListActivity : PassAndroidActivity() {
             }
         }
         return true
-    }
-
-    override fun onBackPressed() {
-        when {
-            binding.drawerLayout.isDrawerOpen(GravityCompat.START) -> binding.drawerLayout.closeDrawer(GravityCompat.START)
-            binding.fam.isExpanded -> binding.fam.collapse()
-            else -> super.onBackPressed()
-        }
     }
 }

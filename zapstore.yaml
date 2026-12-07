@@ -1,0 +1,29 @@
+repository: https://github.com/jooray/PassAndroid
+metadata_sources:
+    - github
+pubkey: npub1m2mvvpjugwdehtaskrcl7ksvdqnnhnjur9v6g9v266nss504q7mqvlr8p9
+name: PassAndroid-NU
+summary: Offline Android wallet for .pkpass, .pkpasses, .espass, PDF, and image tickets.
+description: |
+  PassAndroid-NU is an open-source, offline Android wallet for boarding passes, event tickets, rail tickets, coupons, and loyalty cards. It is an actively maintained GPLv3 fork of PassAndroid (originally created by ligi), rebuilt with a Material 3 interface and zero Google Play Services.
+
+  Browse your wallet in Dark Mode, and when you open a pass or fullscreen barcode, PassAndroid-NU switches to Light Mode at maximum screen brightness so gate scanners read codes on the first try.
+
+  Supports .pkpass files, multi-pass .pkpasses bundles, .espass files, PDFs (rendered on a white background), images, Android Share Target (ACTION_SEND), UTF-8 barcode encoding (QR, Aztec, PDF417, Code 39, Code 128), and offline ZIP backup and restore.
+tags:
+    - passes
+    - pkpass
+    - wallet
+    - tickets
+    - boarding-pass
+    - barcode
+    - offline
+    - privacy
+license: GPL-3.0-only
+website: https://cypherpunk.today/passandroid-nu/
+icon: ./website/img/icon-512.png
+images:
+    - ./website/img/screen-list.webp
+    - ./website/img/screen-add.webp
+    - ./website/img/screen-drawer.webp
+release_notes: ./RELEASE_NOTES_3.8.0.md

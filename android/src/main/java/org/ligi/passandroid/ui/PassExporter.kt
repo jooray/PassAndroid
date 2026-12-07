@@ -18,22 +18,20 @@ class PassExporter(private val inputPath: File, val file: File) : KoinComponent 
         try {
             file.delete()
             file.parentFile?.mkdirs()
-            val zipFile = ZipFile(file)
-
-            zipFile.createSplitZipFileFromFolder(inputPath, object : ZipParameters() {
-                init {
-                    isIncludeRootFolder = false
-                    compressionMethod = CompressionMethod.DEFLATE
-                    compressionLevel = CompressionLevel.NORMAL
-                }
-            }, false, 0)
-
+            ZipFile(file).use { zipFile ->
+                zipFile.createSplitZipFileFromFolder(inputPath, object : ZipParameters() {
+                    init {
+                        isIncludeRootFolder = false
+                        compressionMethod = CompressionMethod.DEFLATE
+                        compressionLevel = CompressionLevel.NORMAL
+                    }
+                }, false, 0)
+            }
         } catch (exception: Exception) {
             exception.printStackTrace()
             tracker.trackException("when exporting pass to zip", exception, false)
-            this.exception = exception // we need to take action on the main thread later
-            file.delete() // prevent zombies from taking over
+            this.exception = exception
+            file.delete()
         }
-
     }
 }

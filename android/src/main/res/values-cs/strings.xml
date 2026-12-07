@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PassAndroid-NU</string>
+    <string name="logo">Logo</string>
+    <string name="menu_map">Zobrazit na mapě</string>
+    <string name="menu_delete">Smazat</string>
+    <string name="menu_share">Sdílet</string>
+    <string name="menu_print">Tisknout</string>
+    <string name="menu_edit">Upravit</string>
+    <string name="barcode">Čárový kód</string>
+    <string name="help_label">Nápověda</string>
+    <string name="help_content"><![CDATA[
+<h1>PassAndroid-NU</h1>
+
+PassAndroid-NU je offline a soukromá Android peněženka pro digitální passy: palubní lístky, vstupenky, jízdenky, kupóny, věrnostní karty a vlastní karty.<br/><br/>
+Jde o aktivně udržovaný GPLv3 fork <b>PassAndroidu</b> (původně vytvořeného autorem <a href=\'https://ligi.de\'>ligi</a>) s moderním Material 3 rozhraním, bez Google Play Services, s automatickým Light Mode a plným jasem ve Scan Mode, podporou balíků <code>.pkpasses</code> a offline ZIP zálohou a obnovou.
+
+<h1>Web a podpora</h1>
+<ul>
+<li>Web: <a href=\'https://cypherpunk.today/passandroid-nu/cs/\'>cypherpunk.today/passandroid-nu</a></li>
+<li>Podpořit projekt: <a href=\'https://hackyourself.io/support/s/passandroid-nu?ref=help&amp;lang=cs\'>hackyourself.io/support/s/passandroid-nu</a></li>
+<li>Distribuce: ZapStore a open-source buildy</li>
+</ul>
+
+<h1>Jak to funguje?</h1>
+Otevři libovolný soubor <code>.pkpass</code>, <code>.pkpasses</code>, <code>.espass</code>, PDF nebo obrázek z e-mailu, prohlížeče či souborů, nebo klepni na <b>+ Přidat pass</b>. Vše zůstává v zařízení a funguje 100 % offline. Při otevření passu se automaticky zapne Light Mode a maximální jas, aby čtečka kód spolehlivě přečetla.
+
+<h1>Kredity a licence</h1>
+Původní PassAndroid vytvořil <a href=\'https://github.com/ligi/PassAndroid\'>ligi</a> za přispění Luise Torrecilly, cketti, Simona Tenbeitela, Jonase Bögleho a open-source komunity.<br/><br/>
+Licencováno pod <b>GNU General Public License v3.0</b>. Nejsme spojeni se společností Apple.
+    ]]></string>
+    <string name="drawer_open">Otevřít</string>
+    <string name="drawer_close">Zavřít</string>
+    <string name="pass_problem">Nepodařilo se zpracovat tento pass.</string>
+    <string name="problem">Problém</string>
+    <string name="send">Odeslat</string>
+    <string name="delete">Smazat</string>
+    <string name="choose_location">Vybrat místo</string>
+    <string name="boarding_pass">Palubní lístek</string>
+    <string name="category_event">Událost</string>
+    <string name="category_coupon">Kupón</string>
+    <string name="category_storecard">Věrnostní karta</string>
+    <string name="category_generic">Obecný</string>
+    <string name="category_none">Bez kategorie</string>
+    <string name="nav_more">VÍCE</string>
+    <string name="nav_sort">SEŘADIT</string>
+    <string name="nav_sort_category">Kategorie</string>
+    <string name="nav_sort_date">Datum</string>
+    <string name="nav_categories">KATEGORIE</string>
+    <string name="nav_share">Sdílet</string>
+    <string name="pass_directions">Navigovat</string>
+    <string name="pass_to_calendar">Do kalendáře</string>
+    <string name="invalid_passbook_title">Neplatný pass</string>
+    <string name="preparing_pass">Připravuji pass</string>
+    <string name="please_wait">Importuji pass, chvíli počkej</string>
+    <string name="passbook_is_shared_subject">Sdílený pass</string>
+    <string name="passbook_share_chooser_title">Jak odeslat pass?</string>
+    <string name="dialog_delete_confirm_text">Opravdu chceš smazat tento pass?</string>
+    <string name="dialog_delete_title">Opravdu?</string>
+    <string name="dialog_delete_confirm_delete_source_checkbox">Smazat i zdrojový soubor?</string>
+    <string name="more">VÍCE</string>
+    <string name="less">MÉNĚ</string>
+    <string name="scanning_for_passes">Hledám passy</string>
+    <string name="fab_choice_scan_pkpass_files">Vyhledat soubory passů</string>
+    <string name="fab_choice_add_demo_pass">Přidat demo pass</string>
+    <string name="fab_choice_create_pass">Vytvořit pass</string>
+    <string name="empty_text_view">Zatím žádné passy\n\nOtevři soubor .pkpass nebo .espass, vytvoř si vlastní pass nebo prohledej zařízení tlačítkem + Přidat pass níže.</string>
+    <string name="downloading_new_pass_version">Stahuji novou verzi passu</string>
+    <string name="unzip_pass_dialog_title">Otevírám pass</string>
+    <string name="unzip_pass_dialog_message">Prosím čekej…</string>
+    <string name="action_update">Aktualizovat</string>
+    <string name="no_calendar_app_found">Nenalezena žádná aplikace kalendáře</string>
+    <string name="pass_updated">Pass byl aktualizován</string>
+    <string name="expiration_date_to_calendar_warning_message">Chystáš se přidat datum expirace do kalendáře.</string>
+    <string name="expiration_date_to_calendar_warning_title">Přidat datum expirace</string>
+    <string name="topic_trash">koš</string>
+    <string name="topic_new">nové</string>
+    <string name="topic_archive">archiv</string>
+    <string name="move_to_new_topic">Přesunout do nové skupiny</string>
+    <string name="categories_nav">%d skupin</string>
+    <string name="passes_nav">%d passů</string>
+    <string name="found_pass">Nalezeno: %s</string>
+    <string name="found__pass">A dalších %d</string>
+    <string name="scan_finished_dialog_title">Skenování dokončeno</string>
+    <string name="scan_finished_dialog_text">Nalezeno %d passů</string>
+    <string name="emtytrash_label">Vysypat koš</string>
+    <string name="barcode_edit_hint_alternative_message">Alternativní text</string>
+    <string name="barcode_edit_random">Náhodný</string>
+    <string name="barcode_edit_scan">Skenovat</string>
+    <string name="barcode_edit_message">Zpráva</string>
+    <string name="barcode_edit_aztec">AZTEC</string>
+    <string name="barcode_edit_pdf417">PDF417</string>
+    <string name="barcode_edit_qr">QR</string>
+    <string name="barcode_edit_button_add_barcode">Přidat čárový kód</string>
+    <string name="categories_voucher">Poukaz</string>
+    <string name="edit_time">Upravit čas</string>
+    <string name="edit_location">Upravit místo</string>
+    <string name="add_front_field">Přidat přední pole</string>
+    <string name="add_back_fields">Přidat zadní pole</string>
+    <string name="change_color_dialog_title">Vybrat barvu</string>
+    <string name="select_category_dialog_title">Vybrat kategorii</string>
+    <string name="barcode_edit_code128">Code 128</string>
+    <string name="barcode_edit_code39">Code 39</string>
+    <string name="add_footer_image">Přidat obrázek zápatí</string>
+    <string name="add_logo_image">Přidat logo</string>
+    <string name="add_header_image">Přidat hlavičkový obrázek</string>
+    <string name="add_barcode">Přidat čárový kód</string>
+    <string name="edit_barcode_dialog_title">Upravit čárový kód</string>
+    <string name="empty_trash_dialog_message">Opravdu vysypat koš? Smazané passy nepůjde obnovit.</string>
+    <string name="empty_trash_dialog_title">Upozornění</string>
+    <string name="new_topic_input_hint">Název nové skupiny</string>
+    <string name="new_topic_suggestions">Návrhy:</string>
+    <string name="cannot_be_empty">Nemůže být prázdné</string>
+    <string name="please_use_the_swipe_feature">Použij přejetí prstem</string>
+    <string name="type">Typ</string>
+    <string name="undo">Zpět</string>
+    <string name="sort_order_date_asc">Datum vzestupně</string>
+    <string name="sort_order_date_desc">Datum sestupně</string>
+    <string name="sort_order_date_type">Typ</string>
+    <string name="sort_order_date_temporaldistance">Časová blízkost</string>
+    <string-array name="category_edit_options">
+        <item>@string/select_category_dialog_title</item>
+        <item>@string/change_color_dialog_title</item>
+        <item>Vybrat ikonu</item>
+    </string-array>
+    <string name="night_mode_night">Tmavý</string>
+    <string name="night_mode_day">Světlý</string>
+    <string name="night_mode_auto">Podle systému</string>
+    <string name="preference_autolight_title">Automatický jas</string>
+    <string name="preference_autolight_summary">Zvýšit jas displeje při zobrazení čárového kódu?</string>
+    <string name="preference_condensed_title">Kompaktní režim</string>
+    <string name="preference_condensed_summary">Zobrazit více informací kompaktněji?</string>
+    <string name="preference_sort_title">Řazení</string>
+    <string name="preference_sort_summary">Jak seřadit passy?</string>
+    <string name="preference_daynight_title">Světlý/tmavý režim</string>
+    <string name="preference_daynight_summary">Použít tmavý, světlý nebo systémový motiv?</string>
+    <string name="image_import">Import obrázku</string>
+    <string name="pdf_import">Import PDF</string>
+    <string name="field_source">Zdroj</string>
+    <string name="field_note">Poznámka</string>
+    <string name="field_advice_label">Tip</string>
+    <string name="field_advice_text">Vyžádej si od prodejce formát esPass nebo Passbook</string>
+    <string name="field_source_image">Obrázek</string>
+    <string name="field_note_image">Importováno z obrázku (není nativní pass)</string>
+    <string name="field_source_pdf">PDF</string>
+    <string name="field_note_pdf">Importováno z PDF (není nativní pass)</string>
+    <string name="nav_settings">Nastavení</string>
+    <string name="nav_github">GitHub</string>
+    <string name="nav_betatest_opt_in_out">Betatest</string>
+    <string name="nav_improve_translation">Vylepšit překlad</string>
+    <string name="launcher_shortcut">Zkratka na plochu</string>
+    <string name="open_file">Otevřít soubor</string>
+    <string name="error_no_permission_msg">Pro import passu je potřeba oprávnění</string>
+    <string name="error_no_permission_title">Chyba oprávnění</string>
+    <string name="scan_pass_message">Hledám passy. Prosím čekej.</string>
+    <string name="add_pass">Přidat pass</string>
+    <string name="add_pass_sheet_title">Přidat pass</string>
+    <string name="open_file_subtitle">Importovat .pkpass, .pkpasses, .espass, PDF nebo obrázek</string>
+    <string name="create_pass_subtitle">Vytvořit vlastní pass s kódem lokálně</string>
+    <string name="scan_passes_subtitle">Najít soubory passů v zařízení</string>
+    <string name="demo_pass_subtitle">Stáhnout ukázkové passy na vyzkoušení</string>
+    <string name="scan_mode_badge">Scan Mode · Světlý režim a plný jas</string>
+    <string name="tap_barcode_fullscreen">Klepni na kód pro celou obrazovku</string>
+    <string name="pass_update_failed">Nepodařilo se aktualizovat pass: %s</string>
+    <string name="pass_import_failed">Nepodařilo se importovat pass</string>
+    <string name="no_browser_found">Nenalezena žádná aplikace pro otevření polohy</string>
+    <string name="nav_support">Podpořit PassAndroid-NU</string>
+    <string name="nav_website">Web (cypherpunk.today)</string>
+    <string name="nav_backup">Zálohovat všechny passy</string>
+    <string name="nav_restore">Obnovit ze zálohy</string>
+    <string name="backup_success">Zálohováno %d passů</string>
+    <string name="backup_failed">Zálohu se nepodařilo vytvořit</string>
+    <string name="restore_success">Obnoveno %d passů</string>
+    <string name="restore_failed">Zálohu se nepodařilo obnovit</string>
+</resources>

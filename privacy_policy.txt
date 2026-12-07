@@ -1,5 +1,5 @@
-PassAndroid is built as an Open Source app.
-This SERVICE is provided at no cost and is intended for use as is.
-This app does not collect any private data.
-But it can use external google services like maps and push that might.
-PassAndroid processes personal (e.g. received via internet or local storage) data on the device.
+PassAndroid-NU is built as a Free and Open Source (GPLv3) app, forked from PassAndroid.
+This app is provided at no cost and is intended for use as is.
+PassAndroid-NU does not collect, track, or transmit any private data, analytics, or telemetry.
+PassAndroid-NU does not depend on Google Play Services, Google Maps SDK, or cloud accounts.
+All passes and personal data are processed and stored locally on your device.

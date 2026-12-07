@@ -1,22 +1,64 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-    <style name="AppThemeNoActionbar" parent="AppTheme">
-        <item name="windowActionBar">false</item>
-        <item name="windowNoTitle">true</item>
-    </style>
-
-
-    <style name="AppBaseTheme" parent="Theme.AppCompat.DayNight.DarkActionBar">
+    <style name="AppBaseTheme" parent="Theme.Material3.DayNight">
         <item name="preferenceTheme">@style/PreferenceThemeOverlay</item>
-        <item name="colorPrimary">@color/primary</item>
-        <item name="colorPrimaryDark">@color/secondary</item>
-        <item name="colorAccent">@color/accent</item>
-        <item name="color">@color/secondary</item>
-        <item name="actionModeBackground">@color/secondary</item>
+        <item name="colorPrimary">@color/nu_primary</item>
+        <item name="colorOnPrimary">@color/nu_on_primary</item>
+        <item name="colorPrimaryContainer">@color/nu_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/nu_on_primary_container</item>
+        <item name="colorSecondary">@color/nu_secondary</item>
+        <item name="colorOnSecondary">@color/nu_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/nu_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/nu_on_secondary_container</item>
+        <item name="android:colorBackground">@color/nu_background</item>
+        <item name="colorSurface">@color/nu_surface</item>
+        <item name="colorOnSurface">@color/nu_on_surface</item>
+        <item name="colorSurfaceVariant">@color/nu_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/nu_on_surface_variant</item>
+        <item name="colorOutline">@color/nu_outline</item>
+        <item name="colorOutlineVariant">@color/nu_outline_variant</item>
+        <item name="colorError">@color/nu_error</item>
+        <item name="colorPrimaryDark">@color/nu_background</item>
+        <item name="colorAccent">@color/nu_primary</item>
+        <item name="actionModeBackground">@color/nu_surface_container</item>
+        <item name="android:statusBarColor">@color/nu_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">@color/nu_background</item>
     </style>
-
 
     <style name="AppTheme" parent="AppBaseTheme" />
+
+    <style name="AppThemeNoActionbar" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="preferenceTheme">@style/PreferenceThemeOverlay</item>
+        <item name="colorPrimary">@color/nu_primary</item>
+        <item name="colorOnPrimary">@color/nu_on_primary</item>
+        <item name="colorPrimaryContainer">@color/nu_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/nu_on_primary_container</item>
+        <item name="colorSecondary">@color/nu_secondary</item>
+        <item name="colorOnSecondary">@color/nu_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/nu_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/nu_on_secondary_container</item>
+        <item name="android:colorBackground">@color/nu_background</item>
+        <item name="colorSurface">@color/nu_surface</item>
+        <item name="colorOnSurface">@color/nu_on_surface</item>
+        <item name="colorSurfaceVariant">@color/nu_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/nu_on_surface_variant</item>
+        <item name="colorOutline">@color/nu_outline</item>
+        <item name="colorOutlineVariant">@color/nu_outline_variant</item>
+        <item name="colorError">@color/nu_error</item>
+        <item name="colorPrimaryDark">@color/nu_background</item>
+        <item name="colorAccent">@color/nu_primary</item>
+        <item name="actionModeBackground">@color/nu_surface_container</item>
+        <item name="android:statusBarColor">@color/nu_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">@color/nu_background</item>
+    </style>
+
+    <style name="NuTabTextAppearance" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.06</item>
+        <item name="android:textStyle">bold</item>
+    </style>
 
     <style name="nav_btn">
         <item name="android:layout_width">match_parent</item>
@@ -29,27 +71,26 @@
     <style name="nav_text">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">48dp</item>
-        <item name="android:textAppearance">?android:textAppearanceMedium</item>
+        <item name="android:textAppearance">@style/TextAppearance.Material3.BodyLarge</item>
     </style>
 
     <style name="nav_icon">
         <item name="android:layout_width">48dp</item>
         <item name="android:layout_height">48dp</item>
-        <item name="android:padding">8dp</item>
+        <item name="android:padding">12dp</item>
     </style>
 
     <style name="nav_topic">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:padding">7dp</item>
-        <item name="android:fontFamily" tools:targetApi="jelly_bean">sans-serif-light</item>
+        <item name="android:padding">8dp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
     </style>
 
-
     <style name="menu_labels_style">
-        <item name="android:background">@color/secondary</item>
-        <item name="android:textColor">@android:color/white</item>
-        <item name="android:padding">4dp</item>
+        <item name="android:background">@color/nu_surface_container_high</item>
+        <item name="android:textColor">@color/nu_on_surface</item>
+        <item name="android:padding">6dp</item>
     </style>
 
     <style name="barcode_edit_barcodes">

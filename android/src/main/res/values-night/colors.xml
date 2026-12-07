@@ -1,4 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="card_view_background">#424242</color>
+    <!-- Boarding Stub — Dark Palette (Deep Slate + Signal Amber) -->
+    <color name="nu_background">#111318</color>
+    <color name="nu_surface">#111318</color>
+    <color name="nu_surface_variant">#1B1F28</color>
+    <color name="nu_surface_container">#1B1F28</color>
+    <color name="nu_surface_container_high">#242936</color>
+    <color name="nu_outline">#32394A</color>
+    <color name="nu_outline_variant">#262C3A</color>
+    <color name="nu_on_surface">#F3F4F6</color>
+    <color name="nu_on_surface_variant">#9CA3AF</color>
+
+    <color name="nu_primary">#F59E0B</color>
+    <color name="nu_on_primary">#111318</color>
+    <color name="nu_primary_container">#3B2808</color>
+    <color name="nu_on_primary_container">#FCD34D</color>
+
+    <color name="nu_secondary">#38BDF8</color>
+    <color name="nu_on_secondary">#0C1929</color>
+    <color name="nu_secondary_container">#1E293B</color>
+    <color name="nu_on_secondary_container">#E2E8F0</color>
+
+    <color name="nu_error">#F87171</color>
+    <color name="nu_perforation">#32394A</color>
+
+    <!-- Legacy token aliases -->
+    <color name="primary">#F59E0B</color>
+    <color name="accent">#F59E0B</color>
+    <color name="secondary">#1B1F28</color>
+    <color name="card_view_background">#1B1F28</color>
 </resources>

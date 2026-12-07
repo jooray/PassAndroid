@@ -26,45 +26,61 @@ class PassViewActivity : PassViewActivityBase() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        if (isFinishing || !hasCurrentPass()) {
+            return
+        }
+
         if (Build.VERSION.SDK_INT >= 27) {
             setShowWhenLocked(true)
             setTurnScreenOn(true)
         } else {
+            @Suppress("DEPRECATION")
             this.window.addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED)
         }
 
         disableRotation()
         setContentView(R.layout.activity_pass_view_base)
 
-        pagerAdapter = CollectionPagerAdapter(this, PassStoreProjection(passStore,
+        pagerAdapter = CollectionPagerAdapter(
+            this,
+            PassStoreProjection(
+                passStore,
                 passStore.classifier.getTopic(currentPass, ""),
-                settings.getSortOrder()))
+                settings.getSortOrder()
+            )
+        )
         viewPager = findViewById(R.id.pager)
         viewPager.adapter = pagerAdapter
-        viewPager.currentItem = pagerAdapter.getPos(currentPass)
+        val initialPos = pagerAdapter.getPos(currentPass)
+        if (initialPos >= 0) {
+            viewPager.setCurrentItem(initialPos, false)
+        }
         viewPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
             override fun onPageSelected(pos: Int) {
-                currentPass = pagerAdapter.getPass(pos)
-                passStore.currentPass = currentPass
+                if (pos in 0 until pagerAdapter.itemCount) {
+                    currentPass = pagerAdapter.getPass(pos)
+                    passStore.currentPass = currentPass
+                    invalidateOptionsMenu()
+                }
             }
         })
     }
 
     override fun refresh() {
         super.refresh()
-
-        pagerAdapter.refresh()
+        if (::pagerAdapter.isInitialized) {
+            pagerAdapter.refresh()
+        }
     }
 
     inner class CollectionPagerAdapter(
-            fa: FragmentActivity,
-            private var passStoreProjection: PassStoreProjection
+        fa: FragmentActivity,
+        private var passStoreProjection: PassStoreProjection
     ) : FragmentStateAdapter(fa) {
 
         override fun getItemCount(): Int = passStoreProjection.passList.size
 
         override fun createFragment(i: Int): Fragment {
-
             val pass = getPass(i)
 
             val fragment =
@@ -87,11 +103,13 @@ class PassViewActivity : PassViewActivityBase() {
 
         fun refresh() {
             passStoreProjection.refresh()
+            notifyDataSetChanged()
         }
     }
 
     override fun onResumeFragments() {
         super.onResumeFragments()
+        if (isFinishing || !hasCurrentPass()) return
 
         setSupportActionBar(findViewById(R.id.toolbar))
 
@@ -100,9 +118,11 @@ class PassViewActivity : PassViewActivityBase() {
     }
 
     override fun onPrepareOptionsMenu(menu: Menu): Boolean {
-        menu.findItem(R.id.menu_map).isVisible = currentPass.locations.isNotEmpty()
-        menu.findItem(R.id.menu_update).isVisible = mightPassBeAbleToUpdate(currentPass)
-        menu.findItem(R.id.install_shortcut).isVisible = ShortcutManagerCompat.isRequestPinShortcutSupported(this)
+        if (hasCurrentPass()) {
+            menu.findItem(R.id.menu_map)?.isVisible = currentPass.locations.isNotEmpty()
+            menu.findItem(R.id.menu_update)?.isVisible = mightPassBeAbleToUpdate(currentPass)
+            menu.findItem(R.id.install_shortcut)?.isVisible = ShortcutManagerCompat.isRequestPinShortcutSupported(this)
+        }
         return super.onPrepareOptionsMenu(menu)
     }
 

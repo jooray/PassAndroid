@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PassAndroid-NU: Offline-Wallet für Pässe auf Android</title>
+<meta name="description" content="PassAndroid-NU ist eine Open-Source-Wallet für .pkpass, .pkpasses, .espass, PDF- und Bildtickets auf Android. Funktioniert offline ohne Google Play Services.">
+<style>
+  :root {
+    --bg: #111318;
+    --surface: #1B1F28;
+    --surface-high: #242936;
+    --outline: #32394A;
+    --ink: #F3F4F6;
+    --muted: #9CA3AF;
+    --amber: #F59E0B;
+    --amber-ink: #111318;
+    --amber-bg: #3B2808;
+    --amber-fg: #FCD34D;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55;
+    font-variant-numeric: tabular-nums;
+  }
+  a { color: var(--amber); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 72px; }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 24px; border-bottom: 1px solid var(--outline);
+    gap: 16px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+  .brand h1 span { color: var(--amber); }
+  .nav-group { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .nav-links { display: flex; gap: 16px; font-size: 14px; font-weight: 600; }
+  .nav-links a { color: var(--muted); }
+  .nav-links a:hover { color: var(--ink); text-decoration: none; }
+  .lang-switch { display: flex; gap: 6px; font-size: 12px; font-weight: 700; }
+  .lang-switch a { color: var(--muted); padding: 4px 7px; border-radius: 6px; border: 1px solid transparent; }
+  .lang-switch a.active { color: var(--amber-ink); background: var(--amber); }
+  .lang-switch a:hover:not(.active) { border-color: var(--outline); color: var(--ink); text-decoration: none; }
+
+  .hero {
+    padding: 56px 0 44px;
+    display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 36px; align-items: center;
+  }
+  @media (max-width: 780px) { .hero { grid-template-columns: 1fr; padding: 36px 0; } }
+  .hero h2 {
+    font-size: clamp(32px, 5vw, 46px); line-height: 1.1; font-weight: 800;
+    letter-spacing: -0.03em; margin-bottom: 18px;
+  }
+  .hero p { color: var(--muted); font-size: 17px; max-width: 52ch; margin-bottom: 28px; }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 22px; border-radius: 14px; font-weight: 700; font-size: 15px;
+    border: 1px solid var(--outline);
+  }
+  .btn-primary { background: var(--amber); color: var(--amber-ink); border-color: var(--amber); }
+  .btn-primary:hover { filter: brightness(1.06); text-decoration: none; }
+  .btn-secondary { background: var(--surface); color: var(--ink); }
+  .btn-secondary:hover { background: var(--surface-high); text-decoration: none; }
+
+  .stub-demo {
+    background: var(--surface); border: 1px solid var(--outline);
+    border-radius: var(--radius); padding: 18px 20px;
+  }
+  .stub-title { font-size: 18px; font-weight: 700; }
+  .stub-badge {
+    display: inline-block; margin-top: 8px; padding: 4px 10px; border-radius: 8px;
+    background: var(--amber-bg); color: var(--amber-fg); font-size: 12px; font-weight: 700;
+  }
+  .perf { border: none; border-top: 1px dashed var(--outline); margin: 16px 0; }
+  .scan-preview {
+    background: #FFFFFF; color: #111318; border-radius: 12px; padding: 14px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .scan-pill {
+    display: inline-block; background: #FEF3C7; color: #92400E;
+    border-radius: 999px; padding: 3px 10px; font-size: 11px; font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .scan-preview p { font-size: 12px; color: #525B6E; margin: 0; }
+  .bars { display: flex; gap: 3px; height: 34px; align-items: stretch; }
+  .bars i { display: block; background: #111318; width: 3px; }
+  .bars i.w { width: 6px; }
+
+  .grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    margin: 24px 0 48px;
+  }
+  @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--surface); border: 1px solid var(--outline);
+    border-radius: var(--radius); padding: 20px;
+  }
+  .card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .card p { font-size: 14px; color: var(--muted); }
+
+  .shots { margin: 8px 0 48px; }
+  .shots h2 { font-size: 22px; font-weight: 800; margin-bottom: 18px; }
+  .shots-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+  }
+  @media (max-width: 780px) { .shots-grid { grid-template-columns: 1fr; } }
+  .shot {
+    background: var(--surface); border: 1px solid var(--outline);
+    border-radius: var(--radius); padding: 12px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .shot img {
+    width: 100%; height: auto; border-radius: 10px; display: block;
+    border: 1px solid var(--outline);
+  }
+  .shot figcaption { font-size: 13px; color: var(--muted); }
+
+  .support-box {
+    background: var(--surface); border: 1px solid var(--outline);
+    border-radius: var(--radius); padding: 28px; margin-bottom: 48px;
+  }
+  .support-box h2 { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+  .support-box > p { color: var(--muted); font-size: 15px; margin-bottom: 20px; max-width: 60ch; }
+  .donate input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
+  .donate-tabs { display: inline-flex; gap: 6px; background: var(--bg); padding: 4px; border-radius: 12px; border: 1px solid var(--outline); margin-bottom: 16px; }
+  .donate-tabs label {
+    padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 700;
+    color: var(--muted); cursor: pointer;
+  }
+  #dc-eur:checked ~ .donate-tabs label[for="dc-eur"],
+  #dc-usd:checked ~ .donate-tabs label[for="dc-usd"],
+  #dc-sats:checked ~ .donate-tabs label[for="dc-sats"] {
+    background: var(--amber); color: var(--amber-ink);
+  }
+  .pane { display: none; gap: 10px; flex-wrap: wrap; }
+  #dc-eur:checked ~ .pane-eur,
+  #dc-usd:checked ~ .pane-usd,
+  #dc-sats:checked ~ .pane-sats { display: flex; }
+  .pane button {
+    background: var(--surface-high); color: var(--ink); border: 1px solid var(--outline);
+    padding: 11px 20px; border-radius: 12px; font-size: 15px; font-weight: 700;
+    cursor: pointer; font-variant-numeric: tabular-nums;
+  }
+  .pane button:hover { border-color: var(--amber); color: var(--amber); }
+
+  .nostr-box {
+    background: var(--surface); border: 1px solid var(--outline);
+    border-radius: var(--radius); padding: 28px; margin-bottom: 48px;
+  }
+  .nostr-box h2 { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+  .nostr-box > p { color: var(--muted); font-size: 15px; margin-bottom: 18px; max-width: 60ch; }
+  .nostr-links {
+    list-style: none; display: flex; gap: 18px; flex-wrap: wrap;
+    margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--outline);
+    font-size: 13px; color: var(--muted);
+  }
+
+  footer {
+    border-top: 1px solid var(--outline); padding-top: 24px;
+    font-size: 13px; color: var(--muted); display: flex; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 108 108" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <path d="M26,28 L82,28 C85.3,28 88,30.7 88,34 L88,48 C84.7,48 82,50.7 82,54 C82,57.3 84.7,60 88,60 L88,74 C88,77.3 85.3,80 82,80 L26,80 C22.7,80 20,77.3 20,74 L20,60 C23.3,60 26,57.3 26,54 C26,50.7 23.3,48 20,48 L20,34 C20,30.7 22.7,28 26,28 Z" fill="#F59E0B"/>
+        <rect x="32" y="37" width="31" height="6" rx="3" fill="#111318"/>
+        <circle cx="73" cy="40" r="3" fill="#111318"/>
+        <rect x="32" y="61" width="4" height="11" fill="#111318"/>
+        <rect x="39" y="61" width="2" height="11" fill="#111318"/>
+        <rect x="44" y="61" width="5" height="11" fill="#111318"/>
+        <rect x="52" y="61" width="3" height="11" fill="#111318"/>
+        <rect x="58" y="61" width="5" height="11" fill="#111318"/>
+        <rect x="66" y="61" width="3" height="11" fill="#111318"/>
+        <rect x="72" y="61" width="4" height="11" fill="#111318"/>
+      </svg>
+      <h1>PassAndroid<span>-NU</span></h1>
+    </div>
+    <div class="nav-group">
+      <nav class="nav-links">
+        <a href="#features">Funktionen</a>
+        <a href="#support">Unterstützen</a>
+        <a href="https://github.com/ligi/PassAndroid">Danksagung</a>
+      </nav>
+      <nav class="lang-switch" aria-label="Language"><a href="../">EN</a> <a href="../sk/">SK</a> <a href="../cs/">CS</a> <a href="../es/">ES</a> <a href="../de/" class="active">DE</a></nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h2>Offline-Pässe, direkt bereit am Gate.</h2>
+      <p>PassAndroid-NU speichert deine <code>.pkpass</code>-, <code>.pkpasses</code>-, <code>.espass</code>-, PDF- und Bildtickets lokal auf deinem Android-Gerät. Die App läuft offline ohne Google Play Services und ohne Konto.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://zapstore.dev/apps/today.cypherpunk.passandroid.nu">Auf ZapStore laden</a>
+        <a class="btn btn-secondary" href="https://github.com/jooray/PassAndroid">Quellcode auf GitHub</a>
+      </div>
+    </div>
+
+    <div class="stub-demo">
+      <div class="stub-title">VIE → FRA · OS 121</div>
+      <div class="stub-badge">Heute · 11:20</div>
+      <hr class="perf">
+      <div class="scan-preview">
+        <div>
+          <span class="scan-pill">Scan-Modus · Hell &amp; volle Helligkeit</span>
+          <p>Wechselt beim Öffnen eines Passes automatisch auf Hell-Modus und volle Helligkeit, auch wenn die App im Dark Mode läuft.</p>
+        </div>
+        <div class="bars" aria-hidden="true"><i class="w"></i><i></i><i class="w"></i><i></i><i></i><i class="w"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="grid">
+    <div class="card">
+      <h3>Dunkle Wallet, heller Scanner</h3>
+      <p>Stöbere in der Material-3-Oberfläche im Dark Mode. Sobald du einen Pass oder Vollbild-Barcode öffnest, schaltet das Display auf Hell-Modus und maximale Helligkeit, damit Scanner den Code zuverlässig lesen.</p>
+    </div>
+    <div class="card">
+      <h3>Gängige Ticketformate</h3>
+      <p>Öffnet <code>.pkpass</code>-Dateien, Mehrfach-Pakete <code>.pkpasses</code>, <code>.espass</code> sowie PDFs (auf weißem Hintergrund) und Bilder. Erzeugt QR, Aztec, PDF417, Code 39 und Code 128.</p>
+    </div>
+    <div class="card">
+      <h3>Lokal gespeichert, offline gesichert</h3>
+      <p>Alle Pässe bleiben auf deinem Gerät, ohne Google Play Services oder Telemetrie. Exportiere deine gesamte Wallet als ZIP-Datei und stelle sie offline auf einem neuen Smartphone wieder her.</p>
+    </div>
+  </section>
+
+  <section id="screenshots" class="shots">
+    <h2>Screenshots</h2>
+    <div class="shots-grid">
+      <figure class="shot">
+        <img src="../img/screen-list.webp" alt="Dark-Mode-Wallet mit Boarding-Stub-Karten" loading="lazy" width="600" height="1313">
+        <figcaption>Dark-Mode-Wallet mit Boarding-Stub-Karten</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="../img/screen-add.webp" alt=".pkpass, .pkpasses, .espass, PDF importieren oder lokal erstellen" loading="lazy" width="600" height="1313">
+        <figcaption>.pkpass, .pkpasses, .espass, PDF importieren oder lokal erstellen</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="../img/screen-drawer.webp" alt="Offline-ZIP-Backup, Wiederherstellung und Einstellungen" loading="lazy" width="600" height="1313">
+        <figcaption>Offline-ZIP-Backup, Wiederherstellung und Einstellungen</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="support" class="support-box">
+    <h2>PassAndroid-NU unterstützen</h2>
+    <p>PassAndroid-NU ist freie GPLv3-Software, die von ihren Nutzern getragen wird. Wenn sie dir am Flughafen oder Eingang geholfen hat, kannst du das Projekt in EUR, USD oder Bitcoin-Lightning-Sats unterstützen.</p>
+    <div class="donate">
+      <input type="radio" name="dc" id="dc-eur" aria-label="EUR" checked>
+      <input type="radio" name="dc" id="dc-usd" aria-label="USD">
+      <input type="radio" name="dc" id="dc-sats" aria-label="sats">
+      <div class="donate-tabs">
+        <label for="dc-eur">EUR</label>
+        <label for="dc-usd">USD</label>
+        <label for="dc-sats">sats</label>
+      </div>
+      <form class="pane pane-eur" method="get" action="https://hackyourself.io/support/s/passandroid-nu">
+        <input type="hidden" name="lang" value="de">
+        <input type="hidden" name="ref" value="web">
+        <input type="hidden" name="currency" value="EUR">
+        <button name="amount" value="5">5 €</button>
+        <button name="amount" value="10">10 €</button>
+        <button name="amount" value="25">25 €</button>
+      </form>
+      <form class="pane pane-usd" method="get" action="https://hackyourself.io/support/s/passandroid-nu">
+        <input type="hidden" name="lang" value="de">
+        <input type="hidden" name="ref" value="web">
+        <input type="hidden" name="currency" value="USD">
+        <button name="amount" value="5">5 $</button>
+        <button name="amount" value="10">10 $</button>
+        <button name="amount" value="25">25 $</button>
+      </form>
+      <form class="pane pane-sats" method="get" action="https://hackyourself.io/support/s/passandroid-nu">
+        <input type="hidden" name="lang" value="de">
+        <input type="hidden" name="ref" value="web">
+        <input type="hidden" name="currency" value="SATS">
+        <button name="amount" value="10000">10 000</button>
+        <button name="amount" value="25000">25 000</button>
+        <button name="amount" value="50000">50 000</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="nostr" class="nostr-box">
+    <h2>Neuigkeiten auf Nostr</h2>
+    <p>PassAndroid-NU veröffentlicht Release-Hinweise auf Nostr. Dein Browser lädt die neuesten Beiträge direkt von den Relays ohne Cookies.</p>
+    <div class="nostr-feed" data-nostr-live data-nprofile="nprofile1qqsf5a69eqk7n2td9tdfj58fn7vn6vmlua3m60jz98nyn3hnl29k8jspr3mhxue69uhkummnw3ezucmewp5x2unsw4hxktn5dajxz7gpzemhxue69uhhyetvv9ujuurjd9kkzmpwdejhghvfdjy" data-limit="4" data-lang="de" data-layout="list" data-relays="wss://nostr.cypherpunk.today,wss://relay.primal.net"></div>
+    <ul class="nostr-links">
+      <li><a href="https://njump.me/nprofile1qqsf5a69eqk7n2td9tdfj58fn7vn6vmlua3m60jz98nyn3hnl29k8jspr3mhxue69uhkummnw3ezucmewp5x2unsw4hxktn5dajxz7gpzemhxue69uhhyetvv9ujuurjd9kkzmpwdejhghvfdjy">Profil auf njump.me</a></li>
+      <li>passandroid-nu@cypherpunk.today</li>
+      <li>Zaps: passandroid-nu@pay.cypherpunk.today</li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>PassAndroid-NU · GPL-3.0 · Fork von <a href="https://github.com/ligi/PassAndroid">PassAndroid (ligi)</a> · <a href="https://hackyourself.io/support/s/passandroid-nu?ref=web&amp;lang=de">Projekt unterstützen</a></span>
+    <span><a href="https://cypherpunk.today/passandroid-nu">cypherpunk.today/passandroid-nu</a></span>
+  </footer>
+</div>
+<script src="../nostr-live.js?v=1.0.1" defer></script>
+</body>
+</html>

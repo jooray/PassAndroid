@@ -3,6 +3,8 @@ package org.ligi.passandroid.ui
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.pdf.PdfRenderer
 import android.os.Build
 import android.os.ParcelFileDescriptor
@@ -13,6 +15,7 @@ import okio.source
 import org.json.JSONObject
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
+import org.ligi.passandroid.R
 import org.ligi.passandroid.Tracker
 import org.ligi.passandroid.functions.createPassForImageImport
 import org.ligi.passandroid.functions.createPassForPDFImport
@@ -27,8 +30,8 @@ import java.util.*
 
 object UnzipPassController : KoinComponent {
 
-    val tracker :Tracker by inject()
-    val settings : Settings by inject()
+    val tracker: Tracker by inject()
+    val settings: Settings by inject()
 
     interface SuccessCallback {
         fun call(uuid: String)
@@ -39,22 +42,39 @@ object UnzipPassController : KoinComponent {
     }
 
     fun processInputStream(spec: InputStreamUnzipControllerSpec) {
+        val tempFile = try {
+            File.createTempFile("ins", "pass")
+        } catch (e: Exception) {
+            tracker.trackException("problem creating temp file", e, false)
+            spec.failCallback?.fail("problem with temp file: $e")
+            return
+        }
+
         try {
-            spec.inputStreamWithSource.inputStream.use {
-                val tempFile = File.createTempFile("ins", "pass")
-                it.copyTo(FileOutputStream(tempFile))
-                processFile(FileUnzipControllerSpec(tempFile.absolutePath, spec))
-                tempFile.delete()
+            spec.inputStreamWithSource.inputStream.use { input ->
+                FileOutputStream(tempFile).use { output ->
+                    input.copyTo(output)
+                }
             }
+            processFile(FileUnzipControllerSpec(tempFile.absolutePath, spec))
         } catch (e: Exception) {
             tracker.trackException("problem processing InputStream", e, false)
             spec.failCallback?.fail("problem with temp file: $e")
+        } finally {
+            tempFile.delete()
         }
+    }
 
+    private fun sanitizeUuid(rawUuid: String): String {
+        val sanitized = rawUuid.replace(Regex("[^a-zA-Z0-9._-]"), "_")
+        return if (sanitized.isBlank() || sanitized == "." || sanitized == "..") {
+            UUID.randomUUID().toString()
+        } else {
+            sanitized
+        }
     }
 
     private fun processFile(spec: FileUnzipControllerSpec) {
-
         var uuid = UUID.randomUUID().toString()
         val path = File(spec.context.cacheDir, "temp/$uuid")
 
@@ -65,50 +85,88 @@ object UnzipPassController : KoinComponent {
             return
         }
 
-        File(path, "source.obj").bufferedWriter().write(spec.source)
-
-        try {
-            val zipFile = ZipFile(spec.zipFileString)
-            zipFile.extractAll(path.absolutePath)
-        } catch (e: ZipException) {
-            e.printStackTrace()
+        File(path, "source.obj").bufferedWriter().use { writer ->
+            writer.write(spec.source)
         }
 
+        try {
+            ZipFile(spec.zipFileString).use { zipFile ->
+                zipFile.extractAll(path.absolutePath)
+            }
+        } catch (e: ZipException) {
+            Timber.d(e, "Input is not a zip archive; will try image/PDF fallback")
+        }
 
         val manifestFile = File(path, "manifest.json")
         val espassFile = File(path, "main.json")
         val manifestJSON: JSONObject
+        val defaultTopic = spec.context.getString(R.string.topic_new)
 
         when {
             manifestFile.exists() -> try {
-                val readToString = manifestFile.bufferedReader().readText()
+                val readToString = manifestFile.bufferedReader().use { it.readText() }
                 manifestJSON = readJSONSafely(readToString)!!
-                uuid = manifestJSON.getString("pass.json")
+                uuid = sanitizeUuid(manifestJSON.getString("pass.json"))
             } catch (e: Exception) {
                 spec.failCallback?.fail("Problem with manifest.json: $e")
                 return
             }
             espassFile.exists() -> try {
-                val readToString = espassFile.bufferedReader().readText()
+                val readToString = espassFile.bufferedReader().use { it.readText() }
                 manifestJSON = readJSONSafely(readToString)!!
-                uuid = manifestJSON.getString("id")
+                uuid = sanitizeUuid(manifestJSON.getString("id"))
             } catch (e: Exception) {
-                spec.failCallback?.fail("Problem with manifest.json: $e")
+                spec.failCallback?.fail("Problem with main.json: $e")
                 return
             }
             else -> {
+                // Check for .pkpasses bundle (multiple .pkpass / .espass files inside one ZIP — #503/#520)
+                val nestedPasses = path.walkTopDown()
+                    .filter { it.isFile && (it.name.endsWith(".pkpass", ignoreCase = true) || it.name.endsWith(".espass", ignoreCase = true)) }
+                    .toList()
+                if (nestedPasses.isNotEmpty()) {
+                    var lastImportedUuid: String? = null
+                    nestedPasses.forEach { nestedFile ->
+                        val nestedSpec = FileUnzipControllerSpec(
+                            nestedFile.absolutePath,
+                            InputStreamUnzipControllerSpec(
+                                InputStreamWithSource(spec.source, nestedFile.inputStream()),
+                                spec.context,
+                                spec.passStore,
+                                object : SuccessCallback {
+                                    override fun call(uuid: String) {
+                                        lastImportedUuid = uuid
+                                        spec.passStore.getPassbookForId(uuid)?.let { importedPass ->
+                                            spec.passStore.classifier.moveToTopic(importedPass, defaultTopic)
+                                        }
+                                    }
+                                },
+                                null
+                            )
+                        )
+                        processFile(nestedSpec)
+                    }
+                    path.deleteRecursively()
+                    val firstUuid = lastImportedUuid
+                    if (firstUuid != null) {
+                        spec.onSuccessCallback?.call(firstUuid)
+                        return
+                    }
+                }
+
                 val bitmap = BitmapFactory.decodeFile(spec.zipFileString)
                 val resources = spec.context.resources
 
                 if (bitmap != null) {
+                    bitmap.recycle()
                     val imagePass = createPassForImageImport(resources)
                     val pathForID = spec.passStore.getPathForID(imagePass.id)
                     pathForID.mkdirs()
 
-                    File(spec.zipFileString).copyTo(File(pathForID, "strip.png"))
+                    File(spec.zipFileString).copyTo(File(pathForID, "strip.png"), overwrite = true)
 
                     spec.passStore.save(imagePass)
-                    spec.passStore.classifier.moveToTopic(imagePass, "new")
+                    spec.passStore.classifier.moveToTopic(imagePass, defaultTopic)
                     spec.onSuccessCallback?.call(imagePass.id)
                     return
                 }
@@ -116,31 +174,45 @@ object UnzipPassController : KoinComponent {
                 if (Build.VERSION.SDK_INT >= 21) {
                     try {
                         val file = File(spec.zipFileString)
-                        val readUtf8 = file.source().buffer().readUtf8(4)
-                        if (readUtf8 == "%PDF") {
-                            val open = ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)
-                            val pdfRenderer = PdfRenderer(open)
+                        val header = file.source().buffer().use { buf ->
+                            if (buf.request(4)) buf.readUtf8(4) else ""
+                        }
+                        if (header == "%PDF") {
+                            ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
+                                PdfRenderer(pfd).use { pdfRenderer ->
+                                    if (pdfRenderer.pageCount > 0) {
+                                        pdfRenderer.openPage(0).use { page ->
+                                            val ratio = page.height.toFloat() / page.width
+                                            val widthPixels = resources.displayMetrics.widthPixels
+                                            val createBitmap = Bitmap.createBitmap(
+                                                widthPixels,
+                                                (widthPixels * ratio).toInt().coerceAtLeast(1),
+                                                Bitmap.Config.ARGB_8888
+                                            )
+                                            // Fill white background so transparent PDFs stay readable (#357)
+                                            Canvas(createBitmap).drawColor(Color.WHITE)
+                                            page.render(createBitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
 
-                            val page = pdfRenderer.openPage(0)
-                            val ratio = page.height.toFloat() / page.width
+                                            val imagePass = createPassForPDFImport(resources)
+                                            val pathForID = spec.passStore.getPathForID(imagePass.id)
+                                            pathForID.mkdirs()
 
-                            val widthPixels = resources.displayMetrics.widthPixels
-                            val createBitmap = Bitmap.createBitmap(widthPixels, (widthPixels * ratio).toInt(), Bitmap.Config.ARGB_8888)
-                            page.render(createBitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+                                            FileOutputStream(File(pathForID, "strip.png")).use { out ->
+                                                createBitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
+                                            }
+                                            createBitmap.recycle()
 
-                            val imagePass = createPassForPDFImport(resources)
-                            val pathForID = spec.passStore.getPathForID(imagePass.id)
-                            pathForID.mkdirs()
-
-                            createBitmap.compress(Bitmap.CompressFormat.PNG, 100, FileOutputStream(File(pathForID, "strip.png")))
-
-                            spec.passStore.save(imagePass)
-                            spec.passStore.classifier.moveToTopic(imagePass, "new")
-                            spec.onSuccessCallback?.call(imagePass.id)
-                            return
+                                            spec.passStore.save(imagePass)
+                                            spec.passStore.classifier.moveToTopic(imagePass, defaultTopic)
+                                            spec.onSuccessCallback?.call(imagePass.id)
+                                            return
+                                        }
+                                    }
+                                }
+                            }
                         }
                     } catch (e: Exception) {
-                        e.printStackTrace()
+                        Timber.w(e, "Failed PDF import fallback")
                     }
                 }
 
@@ -157,15 +229,24 @@ object UnzipPassController : KoinComponent {
         }
 
         if (!renamedFile.exists()) {
-            path.renameTo(renamedFile)
+            if (!path.renameTo(renamedFile)) {
+                path.copyRecursively(renamedFile, overwrite = true)
+                path.deleteRecursively()
+            }
         } else {
             Timber.i("Pass with same ID exists")
+            path.deleteRecursively()
         }
 
         spec.onSuccessCallback?.call(uuid)
     }
 
-    class InputStreamUnzipControllerSpec(internal val inputStreamWithSource: InputStreamWithSource, context: Context, passStore: PassStore,
-                                         onSuccessCallback: SuccessCallback?, failCallback: FailCallback?) : UnzipControllerSpec(context, passStore, onSuccessCallback, failCallback, settings)
+    class InputStreamUnzipControllerSpec(
+        internal val inputStreamWithSource: InputStreamWithSource,
+        context: Context,
+        passStore: PassStore,
+        onSuccessCallback: SuccessCallback?,
+        failCallback: FailCallback?
+    ) : UnzipControllerSpec(context, passStore, onSuccessCallback, failCallback, settings)
 
 }

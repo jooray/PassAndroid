@@ -1,28 +1,38 @@
-[![on Google Play](https://ligi.de/img/play_badge.png)](https://play.google.com/store/apps/details?id=org.ligi.passandroid)
-[![on FDroid](https://ligi.de/img/fdroid_badge.png)](https://f-droid.org/repository/browse/?fdid=org.ligi.passandroid)
-[![on Amazon](https://ligi.de/img/amazon_badge.png)](https://www.amazon.com/ligi-Passandroid/dp/B01LX9DMSQ)
+# PassAndroid-NU
 
-# PassAndroid
+Offline Android wallet for `.pkpass`, `.pkpasses`, `.espass`, PDF, and image tickets.
 
-Android App to view Passes (e.g. event tickets, coupons, loyalty cards, boarding passes, ...)
+- **Website:** [https://cypherpunk.today/passandroid-nu/](https://cypherpunk.today/passandroid-nu/) (English, Slovak, Czech, Spanish, German)
+- **ZapStore:** [https://zapstore.dev/apps/today.cypherpunk.passandroid.nu](https://zapstore.dev/apps/today.cypherpunk.passandroid.nu)
+- **Nostr:** `passandroid-nu@cypherpunk.today` ([profile on njump.me](https://njump.me/nprofile1qqsf5a69eqk7n2td9tdfj58fn7vn6vmlua3m60jz98nyn3hnl29k8jspr3mhxue69uhkummnw3ezucmewp5x2unsw4hxktn5dajxz7gpzemhxue69uhhyetvv9ujuurjd9kkzmpwdejhghvfdjy))
+- **Support:** [https://hackyourself.io/support/s/passandroid-nu](https://hackyourself.io/support/s/passandroid-nu) (EUR, USD, or Bitcoin Lightning sats; zaps: `passandroid-nu@pay.cypherpunk.today`)
 
-![Screenshots](https://ligi.de/img/passandroid_screenshots.png)
+## What is PassAndroid-NU?
 
-Displays [esPass](https://espass.it) (`*.esPass`) & Passbook (`*.pkpass`) files, shows the Barcode (QR, PDF417, AZTEC, Code 39 and Code 128 format) and is also usable offline.
+PassAndroid-NU is an actively maintained GPLv3 fork of [PassAndroid](https://github.com/ligi/PassAndroid), originally created by [ligi](https://ligi.de). It keeps your boarding passes, event tickets, rail tickets, coupons, and loyalty cards locally on your phone without Google Play Services, accounts, or analytics.
 
-When preparing for the Chaos Communication Congress 2012 #29c3 I stumbled upon a passbook file for the first time.
-I really like the idea of paperless tickets as it saves time and trees which are both very valuable to me.
-The problem was that I was unable to find an app to open and use the downloaded passbook files with, that's why I wrote my own one.
+It uses its own application ID (`today.cypherpunk.passandroid.nu`), so you can install it side by side with the original PassAndroid app.
 
-## Legal
+## Highlights
 
-This project is licensed under the [GNU General Public License v3.0](COPYING).
+- **Material 3 Boarding Stub UI:** Dark Mode for everyday browsing and a clean Light Mode twin, with a new adaptive launcher icon.
+- **Automatic Scan Mode:** Opening any pass, fullscreen barcode, or zoomed PDF/image switches to Light Mode at maximum screen brightness so optical scanners read codes reliably.
+- **Wide format support:** Opens `.pkpass`, multi-pass `.pkpasses` bundles, `.espass`, PDFs (rendered on a white background), and images, and acts as an Android Share Target (`ACTION_SEND`).
+- **Barcodes:** QR, Aztec, PDF417, Code 39, and Code 128 with UTF-8 character encoding and full-width barcode sizing.
+- **Offline ZIP Backup & Restore:** Export all passes and categories into a single ZIP file via Android's Storage Access Framework and restore them on another phone offline.
+- **Android 13–15 fixes:** Fixes storage permission errors, ViewPager2 view-lookup bugs, file-sharing URI permissions, and stream leaks present in older upstream builds.
+- **Languages:** English, Slovak, Czech, German, Spanish, plus community translations inherited from upstream.
 
-We are not affiliated with Apple - Passbook might be trademarked by Apple, but it's introduced like a standard so this should be okay.
+## Building
 
-THIS SOFTWARE IS PROVIDED "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED 
-WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT 
-NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR 
-PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, 
-WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+Requires JDK 17 and Android SDK:
 
+```sh
+./gradlew :android:assembleNoMapsNoAnalyticsForFDroidDebug
+```
+
+## Credits & License
+
+Originally created by [ligi](https://github.com/ligi/PassAndroid), with design and code contributions from Luis Torrecilla, cketti, Simon Tenbeitel, Jonas Bögle, and the open-source community.
+
+Licensed under the [GNU General Public License v3.0](COPYING). Not affiliated with Apple.

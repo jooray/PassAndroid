@@ -7,7 +7,6 @@ import android.os.Bundle
 import android.view.View
 import android.view.WindowManager
 import org.ligi.kaxt.lockOrientation
-import org.ligi.passandroid.R
 import org.ligi.passandroid.databinding.FullscreenImageBinding
 import timber.log.Timber
 
@@ -17,6 +16,10 @@ class FullscreenBarcodeActivity : PassViewActivityBase() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (isFinishing || !hasCurrentPass()) {
+            return
+        }
+
         binding = FullscreenImageBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
@@ -24,6 +27,7 @@ class FullscreenBarcodeActivity : PassViewActivityBase() {
             setShowWhenLocked(true)
             setTurnScreenOn(true)
         } else {
+            @Suppress("DEPRECATION")
             this.window.addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED)
         }
     }
@@ -31,55 +35,48 @@ class FullscreenBarcodeActivity : PassViewActivityBase() {
     override fun onResume() {
         super.onResume()
 
-        if (currentPass.barCode == null) {
-            Timber.w("FullscreenBarcodeActivity in bad state")
-            finish() // this should never happen, but better safe than sorry
+        if (isFinishing || !hasCurrentPass()) {
             return
         }
-        setBestFittingOrientationForBarCode()
 
-        binding.fullscreenBarcode.setImageDrawable(currentPass.barCode!!.getBitmap(resources))
+        // Always maximize screen brightness on fullscreen barcode for reliable scanning
+        setToFullBrightness()
 
-        if (currentPass.barCode!!.alternativeText != null) {
+        val barCode = currentPass.barCode
+        if (barCode == null) {
+            Timber.w("FullscreenBarcodeActivity in bad state")
+            finish()
+            return
+        }
+        setBestFittingOrientationForBarCode(barCode.format?.isQuadratic() ?: true)
+
+        binding.fullscreenBarcode.setImageDrawable(barCode.getBitmap(resources))
+
+        if (barCode.alternativeText != null) {
             binding.alternativeBarcodeText.visibility = View.VISIBLE
-            binding.alternativeBarcodeText.text = currentPass.barCode!!.alternativeText
+            binding.alternativeBarcodeText.text = barCode.alternativeText
         } else {
             binding.alternativeBarcodeText.visibility = View.GONE
         }
-
     }
 
-    /**
-     * QR and AZTEC are best fit in Portrait
-     * PDF417 is best viewed in Landscape
-     *
-     *
-     * main work is to avoid changing if we are already optimal
-     * ( reverse orientation / sensor is the problem here ..)
-     */
-    private fun setBestFittingOrientationForBarCode() {
-        if (currentPass.barCode!!.format!!.isQuadratic()) {
+    private fun setBestFittingOrientationForBarCode(isQuadratic: Boolean) {
+        if (isQuadratic) {
             when (requestedOrientation) {
-
                 ActivityInfo.SCREEN_ORIENTATION_PORTRAIT,
                 ActivityInfo.SCREEN_ORIENTATION_REVERSE_PORTRAIT,
                 ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT,
-                ActivityInfo.SCREEN_ORIENTATION_USER_PORTRAIT -> return  // do nothing
-
+                ActivityInfo.SCREEN_ORIENTATION_USER_PORTRAIT -> return
                 else -> lockOrientation(Configuration.ORIENTATION_PORTRAIT)
             }
-
         } else {
             when (requestedOrientation) {
-
                 ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE,
                 ActivityInfo.SCREEN_ORIENTATION_REVERSE_LANDSCAPE,
                 ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE,
-                ActivityInfo.SCREEN_ORIENTATION_USER_LANDSCAPE -> return  // do nothing
-
+                ActivityInfo.SCREEN_ORIENTATION_USER_LANDSCAPE -> return
                 else -> lockOrientation(Configuration.ORIENTATION_LANDSCAPE)
             }
-
         }
     }
 }

@@ -6,14 +6,18 @@ import android.view.View.*
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.ImageView
-import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.widget.AppCompatImageView
 import org.ligi.kaxt.getSmallestSide
 import org.ligi.passandroid.R
 import org.ligi.passandroid.model.pass.BarCode
 
-internal class BarcodeUIController(private val rootView: View, private val barCode: BarCode?, activity: Activity, private val passViewHelper: PassViewHelper) {
+internal class BarcodeUIController(
+    private val rootView: View,
+    private val barCode: BarCode?,
+    activity: Activity,
+    private val passViewHelper: PassViewHelper
+) {
 
     fun getBarcodeView(): ImageView = rootView.findViewById(R.id.barcode_img)
 
@@ -25,7 +29,6 @@ internal class BarcodeUIController(private val rootView: View, private val barCo
     private val barcodeAltText = rootView.findViewById<TextView>(R.id.barcode_alt_text)
 
     init {
-
         zoomIn.setOnClickListener {
             setBarCodeSize(currentBarcodeWidth + passViewHelper.fingerSize)
         }
@@ -36,7 +39,6 @@ internal class BarcodeUIController(private val rootView: View, private val barCo
 
         if (barCode != null) {
             val smallestSide = activity.windowManager.getSmallestSide()
-
             val bitmapDrawable = barCode.getBitmap(activity.resources)
 
             if (bitmapDrawable != null) {
@@ -53,7 +55,13 @@ internal class BarcodeUIController(private val rootView: View, private val barCo
                 barcodeAltText.visibility = GONE
             }
 
-            setBarCodeSize(smallestSide / 2)
+            val isQuadratic = barCode.format?.isQuadratic() ?: true
+            val initialWidth = if (isQuadratic) {
+                (smallestSide * 0.65f).toInt()
+            } else {
+                (smallestSide * 0.82f).toInt()
+            }
+            setBarCodeSize(initialWidth)
         } else {
             passViewHelper.setBitmapSafe(barcodeImage, null)
             zoomIn.visibility = GONE
@@ -61,21 +69,19 @@ internal class BarcodeUIController(private val rootView: View, private val barCo
         }
     }
 
+    private fun setBarCodeSize(requestedWidth: Int) {
+        val minWidth = passViewHelper.fingerSize * 2
+        val maxWidth = (passViewHelper.windowWidth * 0.88f).toInt().coerceAtLeast(minWidth)
+        val width = requestedWidth.coerceIn(minWidth, maxWidth)
 
-    private fun setBarCodeSize(width: Int) {
-
-        zoomOut.visibility = if (width < passViewHelper.fingerSize * 2) INVISIBLE else VISIBLE
-
-        if (width > passViewHelper.windowWidth - passViewHelper.fingerSize * 2) {
-            zoomIn.visibility = INVISIBLE
-        } else {
-            zoomIn.visibility = VISIBLE
-        }
+        zoomOut.visibility = if (width <= minWidth) INVISIBLE else VISIBLE
+        zoomIn.visibility = if (width >= maxWidth) INVISIBLE else VISIBLE
 
         currentBarcodeWidth = width
-        val quadratic = barCode!!.format!!.isQuadratic()
-        barcodeImage.layoutParams = FrameLayout.LayoutParams(width, if (quadratic) width else ViewGroup.LayoutParams.WRAP_CONTENT)
+        val quadratic = barCode?.format?.isQuadratic() ?: true
+        barcodeImage.layoutParams = FrameLayout.LayoutParams(
+            width,
+            if (quadratic) width else ViewGroup.LayoutParams.WRAP_CONTENT
+        )
     }
-
-
 }

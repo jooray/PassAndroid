@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T00:25:00Z",
+  "title": "Design System: PassAndroid-NU",
+  "extensions": {
+    "colorMeta": {
+      "signal-amber-dark": {
+        "role": "primary",
+        "displayName": "Signal Amber (Dark)",
+        "canonical": "#F59E0B",
+        "tonalRamp": ["#3B2808", "#78350F", "#B45309", "#D97706", "#F59E0B", "#FBBF24", "#FCD34D", "#FEF3C7"]
+      },
+      "deep-slate-ground": {
+        "role": "neutral",
+        "displayName": "Deep Slate Ground",
+        "canonical": "#111318",
+        "tonalRamp": ["#0B0D11", "#111318", "#1B1F28", "#242936", "#32394A", "#525B6E", "#9CA3AF", "#F3F4F6"]
+      },
+      "cool-paper-ground": {
+        "role": "neutral",
+        "displayName": "Cool Paper Ground",
+        "canonical": "#F6F7F9",
+        "tonalRamp": ["#111318", "#334155", "#525B6E", "#94A3B8", "#CBD5E1", "#E2E8F0", "#F6F7F9", "#FFFFFF"]
+      }
+    },
+    "typographyMeta": {
+      "title-large": { "displayName": "Title Large", "purpose": "App bar wordmark, drawer header, bottom sheet titles." },
+      "title-medium": { "displayName": "Title Medium", "purpose": "Leading pass card titles." },
+      "label-large": { "displayName": "Label Large", "purpose": "Uppercase topic tabs and card quick actions." },
+      "label-medium": { "displayName": "Label Medium", "purpose": "Tabular countdown badges and field keys." }
+    },
+    "shadows": [
+      { "name": "flat-hairline", "value": "none", "purpose": "Cards and app bars stay flat at 0dp elevation with 1dp hairline borders." }
+    ],
+    "motion": [
+      { "name": "ease-standard", "value": "cubic-bezier(0.2, 0, 0, 1)", "purpose": "Material 3 standard easing for bottom sheets, tabs, and state feedback." }
+    ],
+    "breakpoints": [
+      { "name": "compact", "value": "0dp–599dp" },
+      { "name": "medium", "value": "600dp–839dp" },
+      { "name": "expanded", "value": "840dp+" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Pass Stub Card",
+      "kind": "card",
+      "refersTo": "pass-card",
+      "description": "Flat 16dp MaterialCardView with 1dp outline, leading title, amber time badge, and dashed perforation divider.",
+      "html": "<div class=\"ds-stub\"><div class=\"ds-stub-head\"><div><div class=\"ds-stub-title\">VIE → FRA · OS 121</div><span class=\"ds-badge\">TODAY, 11:20</span></div></div><hr class=\"ds-perf\"/><div class=\"ds-actions\"><button class=\"ds-act\">Navigate</button><button class=\"ds-act\">to Calendar</button></div></div>",
+      "css": ".ds-stub{background:#1B1F28;border:1px solid #32394A;border-radius:16px;padding:14px 16px;color:#F3F4F6;font-family:Roboto,sans-serif}.ds-stub-title{font-size:16px;font-weight:700}.ds-badge{display:inline-block;margin-top:6px;background:#3B2808;color:#FCD34D;border-radius:8px;padding:3px 8px;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}.ds-perf{border:none;border-top:1px dashed #32394A;margin:12px 0 6px}.ds-actions{display:flex;justify-content:space-between}.ds-act{background:none;border:none;color:#F59E0B;font-size:14px;font-weight:700;padding:8px 4px;cursor:pointer}.ds-act:hover{opacity:0.85}"
+    },
+    {
+      "name": "Add Pass Extended FAB",
+      "kind": "button",
+      "refersTo": "fab-add-pass",
+      "description": "Primary Signal Amber Extended FAB opening the Add Pass bottom sheet.",
+      "html": "<button class=\"ds-fab\">+ Add pass</button>",
+      "css": ".ds-fab{background:#F59E0B;color:#111318;border:none;border-radius:16px;padding:14px 20px;font-family:Roboto,sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:transform 0.15s ease}.ds-fab:hover{transform:translateY(-1px)}.ds-fab:active{transform:scale(0.98)}"
+    },
+    {
+      "name": "Scan Mode Pill",
+      "kind": "chip",
+      "refersTo": "scan-mode-pill",
+      "description": "Status indicator confirming Light Mode and 100% screen brightness during pass viewing.",
+      "html": "<span class=\"ds-scan-pill\">Scan Mode · Light &amp; Full Brightness</span>",
+      "css": ".ds-scan-pill{display:inline-block;background:#FEF3C7;color:#92400E;border-radius:999px;padding:4px 12px;font-family:Roboto,sans-serif;font-size:11px;font-weight:700}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Boarding Stub",
+    "overview": "PassAndroid-NU is a gate-ready, offline-first Android pass wallet designed around the clarity of European departure boards and physical boarding stubs. Everyday browsing stays in Deep Slate Dark Mode while pass detail and fullscreen barcode screens lock automatically to Light Mode and full screen brightness.",
+    "keyCharacteristics": [
+      "Material Design 3 native Android shell with 0dp card elevation and 1dp hairline borders.",
+      "Signal Amber reserved strictly for active tabs, time badges, card actions, and the primary + Add pass FAB.",
+      "Dashed perforation dividers separating pass identity from quick actions.",
+      "Tabular numerals (tnum) on dates, times, and barcode values.",
+      "Automatic Light Mode + 100% brightness in pass detail and fullscreen barcode screens."
+    ],
+    "rules": [
+      { "name": "The Scan Mode Light Rule", "body": "Pass detail and fullscreen barcode always lock to Light Mode with full brightness and a pure white barcode quiet zone.", "section": "colors" },
+      { "name": "The Signal-Only Amber Rule", "body": "Signal Amber appears only on actionable controls, active navigation indicators, and time urgency badges.", "section": "colors" },
+      { "name": "The Hairline Over Shadow Rule", "body": "Cards and containers use 1dp outline strokes rather than heavy drop shadows.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do force Light Mode and maximum brightness on any screen whose primary job is optical barcode scanning.",
+      "Do lead every pass card with the pass title and pair dates/times with tabular numerals.",
+      "Do keep barcode zoom controls below the barcode frame so 1D/PDF417 codes can use full screen width.",
+      "Do use Material 3 semantic color tokens (nu_*) so dark and light modes stay balanced automatically."
+    ],
+    "donts": [
+      "Don't place an eyebrow kicker above a pass card's title or add one-sided colored bars to rounded cards.",
+      "Don't render barcodes on dark or tinted backgrounds without a pure white quiet zone.",
+      "Don't introduce Google Play Services, Google Maps SDK, or telemetry/rate-nag banners into any flow."
+    ]
+  }
+}

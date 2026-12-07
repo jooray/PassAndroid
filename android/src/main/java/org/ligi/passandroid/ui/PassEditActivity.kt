@@ -2,20 +2,18 @@ package org.ligi.passandroid.ui
 
 import android.Manifest
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import android.view.MenuItem
 import android.view.View
 import android.widget.Button
 import android.widget.ImageView
 import androidx.annotation.IdRes
-import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.commit
-import org.koin.android.ext.android.inject
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import org.ligi.kaxt.doAfterEdit
 import org.ligi.passandroid.R
 import org.ligi.passandroid.databinding.EditBinding
-import org.ligi.passandroid.model.PassStore
 import org.ligi.passandroid.model.pass.BarCode
 import org.ligi.passandroid.model.pass.Pass
 import org.ligi.passandroid.model.pass.PassBarCodeFormat
@@ -29,24 +27,30 @@ import org.ligi.passandroid.ui.pass_view_holder.EditViewHolder
 import permissions.dispatcher.ktx.constructPermissionsRequest
 import java.util.*
 
-class PassEditActivity : AppCompatActivity() {
+class PassEditActivity : PassAndroidActivity() {
 
     private lateinit var binding: EditBinding
     private lateinit var currentPass: PassImpl
     private val imageEditHelper by lazy { ImageEditHelper(this, passStore) }
-
-    internal val passStore: PassStore by inject()
 
     private val passViewHelper: PassViewHelper by lazy { PassViewHelper(this) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        val passFromStore = passStore.currentPass
+        if (passFromStore is PassImpl) {
+            this.currentPass = passFromStore
+        } else {
+            finish()
+            return
+        }
+
         binding = EditBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
         binding.categoryView.setOnClickListener {
-            AlertDialog.Builder(this).setItems(R.array.category_edit_options) { _, i ->
+            MaterialAlertDialogBuilder(this).setItems(R.array.category_edit_options) { _, i ->
                 when (i) {
                     0 -> showCategoryPickDialog(this@PassEditActivity, currentPass, refreshCallback)
                     1 -> showColorPickDialog(this@PassEditActivity, currentPass, refreshCallback)
@@ -58,45 +62,47 @@ class PassEditActivity : AppCompatActivity() {
             currentPass.description = "$it"
         }
 
-        val currentPass = passStore.currentPass
-        if (currentPass != null) {
-            this.currentPass = currentPass as PassImpl
-        } else {
-            finish()
-        }
-
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
-        supportFragmentManager.commit {
-            add(R.id.container_for_primary_fields, FieldsEditFragment.create(false))
-            add(R.id.container_for_secondary_fields, FieldsEditFragment.create(true))
+        if (savedInstanceState == null) {
+            supportFragmentManager.commit {
+                add(R.id.container_for_primary_fields, FieldsEditFragment.create(false))
+                add(R.id.container_for_secondary_fields, FieldsEditFragment.create(true))
+            }
         }
 
         binding.addBarcodeButton.setOnClickListener {
-            showBarcodeEditDialog(this@PassEditActivity,
-                    refreshCallback,
-                    this@PassEditActivity.currentPass,
-                    BarCode(PassBarCodeFormat.QR_CODE, UUID.randomUUID().toString().uppercase(Locale.ROOT)))
+            showBarcodeEditDialog(
+                this@PassEditActivity,
+                refreshCallback,
+                this@PassEditActivity.currentPass,
+                BarCode(PassBarCodeFormat.QR_CODE, UUID.randomUUID().toString().uppercase(Locale.ROOT))
+            )
         }
     }
 
     private fun pickWithPermissionCheck(requestCode: Int) {
-        constructPermissionsRequest(Manifest.permission.READ_EXTERNAL_STORAGE) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            // System photo/document picker grants temporary URI permission on Android 13+
             imageEditHelper.startPick(requestCode)
-        }.launch()
+        } else {
+            constructPermissionsRequest(Manifest.permission.READ_EXTERNAL_STORAGE) {
+                imageEditHelper.startPick(requestCode)
+            }.launch()
+        }
     }
 
     val refreshCallback = { refresh(currentPass) }
 
-
+    @Deprecated("Deprecated in Java")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        @Suppress("DEPRECATION")
         super.onActivityResult(requestCode, resultCode, data)
         imageEditHelper.onActivityResult(requestCode, resultCode, data)
     }
 
     private fun refresh(pass: Pass) {
         val passViewHolder = EditViewHolder(binding.passCard)
-
         passViewHolder.apply(pass, passStore, this)
 
         prepareImageUI(R.id.logo_img, R.id.add_logo, ImageEditHelper.REQ_CODE_PICK_LOGO)
@@ -105,16 +111,19 @@ class PassEditActivity : AppCompatActivity() {
 
         binding.addBarcodeButton.visibility = if (pass.barCode == null) View.VISIBLE else View.GONE
         val barcodeUIController = BarcodeUIController(window.decorView, pass.barCode, this, passViewHelper)
-        barcodeUIController.getBarcodeView().setOnClickListener { showBarcodeEditDialog(this@PassEditActivity, refreshCallback, currentPass, currentPass.barCode!!) }
+        barcodeUIController.getBarcodeView().setOnClickListener {
+            currentPass.barCode?.let { barcode ->
+                showBarcodeEditDialog(this@PassEditActivity, refreshCallback, currentPass, barcode)
+            }
+        }
     }
 
     @Pass.PassBitmap
     private fun prepareImageUI(@IdRes logo_img: Int, @IdRes add_logo: Int, requestCode: Int) {
-        val imageString = ImageEditHelper.getImageStringByRequestCode(requestCode)!!
-
+        val imageString = ImageEditHelper.getImageStringByRequestCode(requestCode) ?: return
         val bitmap = currentPass.getBitmap(passStore, imageString)
 
-        val addButton = findViewById<Button>(add_logo)!!
+        val addButton = findViewById<Button>(add_logo) ?: return
         addButton.visibility = if (bitmap == null) View.VISIBLE else View.GONE
 
         val listener = View.OnClickListener {
@@ -129,13 +138,16 @@ class PassEditActivity : AppCompatActivity() {
 
     override fun onResumeFragments() {
         super.onResumeFragments()
-        refresh(currentPass)
+        if (::currentPass.isInitialized) {
+            refresh(currentPass)
+        }
     }
 
-
     override fun onPause() {
-        passStore.save(currentPass)
-        passStore.notifyChange()
+        if (::currentPass.isInitialized) {
+            passStore.save(currentPass)
+            passStore.notifyChange()
+        }
         super.onPause()
     }
 

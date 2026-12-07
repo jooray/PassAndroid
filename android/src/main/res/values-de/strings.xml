@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
-  <string name="app_name">PassAndroid</string>
+  <string name="app_name">PassAndroid-NU</string>
   <string name="logo">Logo</string>
   <string name="menu_map">Zeige auf Karte</string>
   <string name="menu_delete">Löschen</string>
@@ -10,56 +10,24 @@
   <string name="barcode">Barcode</string>
   <string name="help_label">Hilfe</string>
   <string name="help_content"><![CDATA[
-<h1>Worum handelt es sich?</h1>
+<h1>PassAndroid-NU</h1>
 
-Diese Anwendung ist zur Darstellung von Pässen gedacht. Dies können Eintrittskarten für z.B. Kinos oder Konzerte sein. Oder auch Boardingkarten für Bus, Zug und Flug. Die Möglichkeiten sind vielfältig.
-Im Grunde ist es ein Ersatz für Karten aus Plastik oder Papier - kann so gutes für unsere Erde tun ;-)
+PassAndroid-NU ist eine datenschutzfreundliche, offline-fähige Android-Wallet für digitale Pässe: Bordkarten, Eintrittskarten, Bahntickets, Gutscheine, Treuekarten und eigene Pässe.<br/><br/>
+Es ist ein aktiv gepflegter GPLv3-Fork von <b>PassAndroid</b> (ursprünglich von <a href=\'https://ligi.de\'>ligi</a>) mit modernem Material-3-Design, ohne Google Play Services, mit automatischem Hell-Modus und maximaler Helligkeit im Scan-Modus, Unterstützung für <code>.pkpasses</code>-Pakete sowie Offline-ZIP-Backup und -Wiederherstellung.
 
-Beispiel-Karten
+<h1>Website &amp; Unterstützung</h1>
+<ul>
+<li>Website: <a href=\'https://cypherpunk.today/passandroid-nu/de/\'>cypherpunk.today/passandroid-nu</a></li>
+<li>Projekt unterstützen: <a href=\'https://hackyourself.io/support/s/passandroid-nu?ref=help&amp;lang=de\'>hackyourself.io/support/s/passandroid-nu</a></li>
+<li>Verteilung: ZapStore &amp; Open-Source-Builds</li>
+</ul>
 
-Brauchst du ein paar Karten um die Anwendung auszuprobieren?
-<a href=\'http://espass.it/examples\'>Hier findest du einige!</a>
+<h1>So funktioniert es</h1>
+Öffne beliebige <code>.pkpass</code>-, <code>.pkpasses</code>-, <code>.espass</code>-, PDF- oder Bilddateien aus E-Mail, Browser oder Dateimanager oder tippe auf <b>+ Pass hinzufügen</b>. Alle Daten bleiben lokal auf deinem Gerät und funktionieren komplett offline. Beim Öffnen eines Passes schaltet PassAndroid-NU automatisch auf Hell-Modus und maximale Helligkeit um.
 
-<h1>Wie funktioniert das Ganze?</h1>
-
-Es gibt sogenannte esPass und pkpass Dateien. Du kannst sie mit dieser Anwendung öffnen. Oft bekommst Du sie via E-Mail oder als Download, nachdem du z. B. deinen Eintritt oder deine Fahrkarte bezahlt hast.
-Das Wichtigste daran ist der Barcode, den du zu sehen bekommst, und den Du dann oft vorzeigen musst - aber es gibt auch anderen interessanten Inhalt wie relevante Örtlichkeiten (die du dann auf einer Karte siehst) oder auch die Zeit, die du dann in den Kalender übernehmen kannst.
-Du kannst die Anwendung ohne Internet benutzen, sobald du den Pass geladen hast.
-
-<h1>Häufige Fragen</h1>
-<h2>Wie transferiere ich Pässe von iPhone nach PassAndroid?</h2>
-<ol>
-<li>Öffne den Pass im iPhone</li>
-<li>Klicke auf das Teilen-Icon in der linken unteren Ecke</li>
-<li>Sende dir eine E-Mail, die du auf deinem Android empfangen kannst</li>
-<li>Öffne die E-Mail auf deinem Android und speichere den Anhang</li>
-<li>Lass PassAndroid nach Pässen scannen</li>
-<li>Der neue Pass taucht in PassAndroid auf</li>
-</ol>
-
-<h2>Warum gibt es diese App</h2>
-Die Tickets für den Chaos Congress gab es zum Ausdrucken und für iPhone. Ligi wollte weder das Ticket ausdrucken, noch ein Apple-Gerät kaufen, daher ist PassAndroid entstanden. <a href=\"https://twitter.com/mr_ligi/status/678708731190841346\">Quelle</a>
-
-<h1>Danksagung</h1>
-Vielen Dank an <a href=\'http://ltorrecilla.com/\'>Luis Torrecilla</a> für das Design
-und <a href=\'https://github.com/cketti\'>cketti</a>,
-<a href=\'https://github.com/simontb\'>Simon Tenbeitel</a>
-und <a href=\'https://github.com/irgendwr\'>Jonas Bögle</a>
-für pull requests!
-
-<h1>Mehr</h1>
-PassAndroid ist am besten zu Öffnen mit <a href=\'https://play.google.com/store/apps/details?id=org.ligi.fast&referrer=utm_source%3Dticketview%26utm_medium%3Dapp\'>FAST App Search Tool</a>, welches kostenlos und ohne Berechtigung zu erhalten ist.
-
-<h1>Haftungsausschluss</h1>
-<p>This app is not affiliated with Apple - Passbook might be trademarked by Apple, but it\'s introduced like a standard so this should be okay.</p>
-<p>
-THIS SOFTWARE IS PROVIDED "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
-WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
-NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
-PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
-WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-</p>
-
+<h1>Danksagung &amp; Lizenz</h1>
+Das ursprüngliche PassAndroid wurde von <a href=\'https://github.com/ligi/PassAndroid\'>ligi</a> mit Beiträgen von Luis Torrecilla, cketti, Simon Tenbeitel, Jonas Bögle und der Open-Source-Community erstellt.<br/><br/>
+Lizenziert unter der <b>GNU General Public License v3.0</b>. Keine Verbindung zu Apple.
 ]]></string>
   <string name="drawer_open">Öffnen</string>
   <string name="drawer_close">Schließen</string>
@@ -188,4 +156,23 @@ WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWIS
   <string name="open_file">Datei öffnen</string>
   <string name="error_no_permission_msg">Berechtigung zum Importieren erforderlich</string>
   <string name="error_no_permission_title">Berechtigungsfehler</string>
+  <string name="add_pass">Pass hinzufügen</string>
+  <string name="add_pass_sheet_title">Pass hinzufügen</string>
+  <string name="open_file_subtitle">.pkpass, .pkpasses, .espass, PDF oder Bild importieren</string>
+  <string name="create_pass_subtitle">Eigenen Pass mit Barcode lokal erstellen</string>
+  <string name="scan_passes_subtitle">Gespeicherte Passdateien auf dem Gerät suchen</string>
+  <string name="demo_pass_subtitle">Beispiel-Pässe zum Testen herunterladen</string>
+  <string name="scan_mode_badge">Scan-Modus · Hell &amp; volle Helligkeit</string>
+  <string name="tap_barcode_fullscreen">Für Vollbild auf Barcode tippen</string>
+  <string name="pass_update_failed">Pass konnte nicht aktualisiert werden: %s</string>
+  <string name="pass_import_failed">Pass konnte nicht importiert werden</string>
+  <string name="no_browser_found">Keine App zum Öffnen des Standorts gefunden</string>
+  <string name="nav_support">PassAndroid-NU unterstützen</string>
+  <string name="nav_website">Website (cypherpunk.today)</string>
+  <string name="nav_backup">Alle Pässe sichern</string>
+  <string name="nav_restore">Backup wiederherstellen</string>
+  <string name="backup_success">%d Pässe gesichert</string>
+  <string name="backup_failed">Backup konnte nicht erstellt werden</string>
+  <string name="restore_success">%d Pässe wiederhergestellt</string>
+  <string name="restore_failed">Backup konnte nicht wiederhergestellt werden</string>
 </resources>

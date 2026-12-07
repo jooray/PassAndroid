@@ -3,26 +3,30 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="horizontal">
+    android:orientation="horizontal"
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="8dp">
 
     <TextView
-        android:layout_weight="1"
+        android:id="@+id/key"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_width="0dip"
-        android:gravity="right"
-        android:paddingRight="4dp"
-        android:fontFamily="sans-serif"
-        android:textSize="18sp"
-        tools:text="Key"
-        android:id="@+id/key" />
+        android:layout_weight="1"
+        android:gravity="start"
+        android:paddingEnd="12dp"
+        android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
+        android:textColor="@color/nu_on_surface_variant"
+        tools:text="GATE" />
 
     <TextView
-        android:layout_weight="1"
+        android:id="@+id/value"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_width="0dip"
-        android:fontFamily="sans-serif-light"
-        android:paddingLeft="4dp"
-        android:textSize="18sp"
-        tools:text="Value"
-        android:id="@+id/value" />
+        android:layout_weight="1.4"
+        android:fontFeatureSettings="tnum"
+        android:gravity="end"
+        android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
+        android:textColor="@color/nu_on_surface"
+        android:textStyle="bold"
+        tools:text="F14" />
 </LinearLayout>

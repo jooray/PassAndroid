@@ -15,15 +15,32 @@ android {
     compileSdkVersion 35
 
     defaultConfig {
-        versionCode 373
-        versionName "3.7.3"
+        versionCode 380
+        versionName "3.8.0"
         minSdkVersion 23
         targetSdkVersion 33
-        applicationId "org.ligi.passandroid"
+        applicationId "today.cypherpunk.passandroid.nu"
         namespace "org.ligi.passandroid"
         testInstrumentationRunner "org.ligi.passandroid.AppReplacingRunner"
-        archivesBaseName = "PassAndroid-$versionName"
+        archivesBaseName = "PassAndroid-NU-$versionName"
         vectorDrawables.useSupportLibrary = true
+    }
+
+    def signingPropsFile = file(System.getenv("APP_SIGNING_PROPERTIES") ?: "${System.getProperty('user.home')}/.apk-signing-keystore/signing.properties")
+    def signingProps = new Properties()
+    if (signingPropsFile.exists()) {
+        signingPropsFile.withInputStream { signingProps.load(it) }
+    }
+
+    signingConfigs {
+        if (signingProps.getProperty("storeFile") != null) {
+            release {
+                storeFile file(signingProps.getProperty("storeFile"))
+                storePassword signingProps.getProperty("storePassword")
+                keyAlias signingProps.getProperty("keyAlias")
+                keyPassword signingProps.getProperty("keyPassword")
+            }
+        }
     }
 
     flavorDimensions "maps", "analytics", "distribution"
@@ -97,6 +114,9 @@ android {
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-project.txt'
+            if (signingConfigs.findByName("release") != null) {
+                signingConfig signingConfigs.release
+            }
         }
 
         debug {
@@ -146,7 +166,6 @@ dependencies {
     androidTestImplementation 'com.android.support:multidex:1.0.3'
 
 
-    implementation 'com.github.ligi:TouchImageView:2.1'
     implementation 'com.github.ligi:ExtraCompats:1.0'
     implementation 'net.lingala.zip4j:zip4j:2.11.5'
     implementation 'com.jakewharton.threetenabp:threetenabp:1.4.6'
@@ -165,7 +184,6 @@ dependencies {
 
     implementation 'com.github.ligi:KAXT:1.0'
     implementation 'com.github.ligi:KAXTUI:1.0'
-    implementation 'com.github.ligi:loadtoast:1.10.11'
 
     implementation 'com.github.ligi:tracedroid:4.1'
     implementation 'com.jakewharton.timber:timber:5.0.1'

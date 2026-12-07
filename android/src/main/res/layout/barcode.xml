@@ -1,60 +1,88 @@
 <?xml version="1.0" encoding="utf-8"?>
 <merge xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools"
-        tools:showIn="@layout/pass_view_extra_data">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:showIn="@layout/pass_view_extra_data">
 
     <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:padding="8dp">
-
-
-        <androidx.appcompat.widget.AppCompatImageView
-                android:id="@+id/zoomOut"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_vertical"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:minWidth="@dimen/finger"
-                app:srcCompat="@drawable/ic_action_zoom_out" />
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingHorizontal="12dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="8dp">
 
         <FrameLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@android:color/white"
-                android:padding="32dp">
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@android:color/white"
+            android:padding="16dp">
 
             <ImageView
-                    android:id="@+id/barcode_img"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center_horizontal"
-                    android:adjustViewBounds="true"
-                    android:contentDescription="@string/barcode"
-                    android:scaleType="centerCrop"
-                    tools:src="@drawable/ic_launcher" />
+                android:id="@+id/barcode_img"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:adjustViewBounds="true"
+                android:contentDescription="@string/barcode"
+                android:scaleType="fitCenter"
+                tools:src="@drawable/ic_launcher" />
 
         </FrameLayout>
 
-        <androidx.appcompat.widget.AppCompatImageView
-                android:id="@+id/zoomIn"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_vertical"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:clickable="true"
-                android:focusable="true"
-                android:minWidth="@dimen/finger"
-                app:srcCompat="@drawable/ic_action_zoom_in" />
-    </LinearLayout>
-
-    <TextView
+        <TextView
             android:id="@+id/barcode_alt_text"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
-            android:paddingBottom="8dp"
+            android:fontFeatureSettings="tnum"
+            android:paddingTop="8dp"
+            android:paddingBottom="4dp"
+            android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+            android:textColor="@color/nu_on_surface"
             android:textIsSelectable="true" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/zoomOut"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:contentDescription="@string/barcode"
+                android:focusable="true"
+                android:padding="12dp"
+                app:srcCompat="@drawable/ic_action_zoom_out"
+                app:tint="@color/nu_on_surface_variant" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="10dp"
+                android:text="@string/tap_barcode_fullscreen"
+                android:textAppearance="@style/TextAppearance.Material3.LabelSmall"
+                android:textColor="@color/nu_on_surface_variant" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/zoomIn"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:contentDescription="@string/barcode"
+                android:focusable="true"
+                android:padding="12dp"
+                app:srcCompat="@drawable/ic_action_zoom_in"
+                app:tint="@color/nu_on_surface_variant" />
+        </LinearLayout>
+
+    </LinearLayout>
+
 </merge>

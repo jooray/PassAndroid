@@ -1,35 +1,33 @@
 package org.ligi.passandroid.ui
 
-import android.Manifest
 import android.annotation.SuppressLint
-import android.app.Dialog
-import android.app.ProgressDialog
 import android.content.Intent
 import android.graphics.BitmapFactory
 import android.os.Build
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
-import android.view.ViewConfiguration
 import android.view.WindowManager
 import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.IconCompat
 import androidx.core.graphics.scale
+import androidx.lifecycle.lifecycleScope
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
-import okhttp3.Response
 import org.ligi.passandroid.R
 import org.ligi.passandroid.model.InputStreamWithSource
 import org.ligi.passandroid.model.PassBitmapDefinitions.BITMAP_ICON
 import org.ligi.passandroid.model.State
 import org.ligi.passandroid.model.pass.Pass
 import org.ligi.passandroid.ui.UnzipPassController.InputStreamUnzipControllerSpec
-import permissions.dispatcher.NeedsPermission
-import permissions.dispatcher.RuntimePermissions
-import permissions.dispatcher.ktx.constructPermissionsRequest
 import java.io.IOException
 
 @SuppressLint("Registered")
@@ -38,33 +36,29 @@ open class PassViewActivityBase : PassAndroidActivity() {
     lateinit var currentPass: Pass
     private var fullBrightnessSet = false
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
+    protected fun hasCurrentPass(): Boolean = ::currentPass.isInitialized
 
-        // a little hack because I strongly disagree with the style guide here
-        // ;-)
-        // not having the Actionbar overflow menu also with devices with hardware
-        // key really helps discoverability
-        // http://stackoverflow.com/questions/9286822/how-to-force-use-of-overflow-menu-on-devices-with-menu-button
-        try {
-            val config = ViewConfiguration.get(this)
-            val menuKeyField = ViewConfiguration::class.java.getDeclaredField("sHasPermanentMenuKey")
-            menuKeyField.isAccessible = true
-            menuKeyField.setBoolean(config, false)
-        } catch (ex: Exception) {
-            // Ignore - but at least we tried ;-)
-        }
+    override fun onCreate(savedInstanceState: Bundle?) {
+        // Always render pass viewing and fullscreen barcode in crisp Light Mode for reliable scanning
+        delegate.localNightMode = AppCompatDelegate.MODE_NIGHT_NO
+        super.onCreate(savedInstanceState)
 
         updateCurrentPass()
     }
 
     override fun onPause() {
         super.onPause()
-        State.lastSelectedPassUUID = currentPass.id
+        if (::currentPass.isInitialized) {
+            State.lastSelectedPassUUID = currentPass.id
+        }
     }
 
     override fun onResume() {
         super.onResume()
+
+        if (!::currentPass.isInitialized) {
+            return
+        }
 
         configureActionBar()
 
@@ -108,13 +102,13 @@ open class PassViewActivityBase : PassAndroidActivity() {
 
     override fun onPrepareOptionsMenu(menu: Menu): Boolean {
         val res = super.onPrepareOptionsMenu(menu)
-        menu.findItem(R.id.menu_light).isVisible = !fullBrightnessSet
-        menu.findItem(R.id.menu_print).isVisible = Build.VERSION.SDK_INT >= 19
+        menu.findItem(R.id.menu_light)?.isVisible = !fullBrightnessSet
+        menu.findItem(R.id.menu_print)?.isVisible = Build.VERSION.SDK_INT >= 19
         return res
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (PassMenuOptions(this, currentPass).process(item)) {
+        if (::currentPass.isInitialized && PassMenuOptions(this, currentPass).process(item)) {
             return true
         }
 
@@ -135,113 +129,111 @@ open class PassViewActivityBase : PassAndroidActivity() {
             }
 
             R.id.menu_update -> {
-                Thread(UpdateAsync()).start()
+                updatePassAsync()
                 true
             }
 
             else -> super.onOptionsItemSelected(item)
         }
-
     }
 
     private fun createShortcut() {
-        constructPermissionsRequest(Manifest.permission.INSTALL_SHORTCUT) {
-            val passBitmap = currentPass.getBitmap(passStore, BITMAP_ICON)
-            val shortcutIcon = passBitmap?.scale(128, 128, filter = true) ?: BitmapFactory.decodeResource(resources, R.drawable.ic_launcher)
-            val name: CharSequence = currentPass.description.let {
-                if (it.isNullOrEmpty()) "pass" else it
-            }
+        if (!::currentPass.isInitialized) return
+        val passBitmap = currentPass.getBitmap(passStore, BITMAP_ICON)
+        val shortcutIcon = passBitmap?.scale(128, 128, filter = true)
+            ?: BitmapFactory.decodeResource(resources, R.drawable.ic_launcher)
+        val name: CharSequence = currentPass.description.let {
+            if (it.isNullOrEmpty()) "pass" else it
+        }
 
-            val targetIntent = Intent(this, PassViewActivity::class.java)
-                .setAction(Intent.ACTION_MAIN)
-                .putExtra(EXTRA_KEY_UUID, currentPass.id)
-            val shortcutInfo = ShortcutInfoCompat.Builder(this, "shortcut$name")
-                .setIntent(targetIntent)
-                .setShortLabel(name)
-                .setIcon(IconCompat.createWithBitmap(shortcutIcon))
-                .build()
-            ShortcutManagerCompat.requestPinShortcut(this, shortcutInfo, null)
-        }.launch()
+        val targetIntent = Intent(this, PassViewActivity::class.java)
+            .setAction(Intent.ACTION_MAIN)
+            .putExtra(EXTRA_KEY_UUID, currentPass.id)
+        val shortcutInfo = ShortcutInfoCompat.Builder(this, "shortcut_${currentPass.id}")
+            .setIntent(targetIntent)
+            .setShortLabel(name)
+            .setIcon(IconCompat.createWithBitmap(shortcutIcon))
+            .build()
+        ShortcutManagerCompat.requestPinShortcut(this, shortcutInfo, null)
     }
 
-    inner class UpdateAsync : Runnable {
+    private fun updatePassAsync() {
+        if (!::currentPass.isInitialized) return
+        val pass = currentPass
 
-        private lateinit var dlg: ProgressDialog
+        val dlg: AlertDialog = MaterialAlertDialogBuilder(this)
+            .setMessage(R.string.downloading_new_pass_version)
+            .setCancelable(false)
+            .show()
 
-        override fun run() {
-            val pass = currentPass
-            runOnUiThread {
-                dlg = ProgressDialog(this@PassViewActivityBase)
-                dlg.setMessage(getString(R.string.downloading_new_pass_version))
-                dlg.show()
-            }
-
-            val client = OkHttpClient()
-
-            val url = pass.webServiceURL + "/v1/passes/" + pass.passIdent + "/" + pass.serial
-            val requestBuilder = Request.Builder().url(url)
-            requestBuilder.addHeader("Authorization", "ApplePass " + pass.authToken)
-
-            val request = requestBuilder.build()
-
-            val response: Response
+        lifecycleScope.launch(Dispatchers.IO) {
             try {
-                response = client.newCall(request).execute()
-                val body = response.body()
-                if (body != null) {
+                val client = OkHttpClient()
+                val url = "${pass.webServiceURL}/v1/passes/${pass.passIdent}/${pass.serial}"
+                val request = Request.Builder()
+                    .url(url)
+                    .addHeader("Authorization", "ApplePass ${pass.authToken}")
+                    .build()
+
+                client.newCall(request).execute().use { response ->
+                    val body = response.body()
+                    if (!response.isSuccessful || body == null) {
+                        throw IOException("HTTP ${response.code()}")
+                    }
                     val inputStreamWithSource = InputStreamWithSource(url, body.byteStream())
-                    val spec = InputStreamUnzipControllerSpec(inputStreamWithSource, this@PassViewActivityBase, passStore,
-                            MyUnzipSuccessCallback(dlg),
-                            MyUnzipFailCallback(dlg))
+                    val spec = InputStreamUnzipControllerSpec(
+                        inputStreamWithSource,
+                        this@PassViewActivityBase,
+                        passStore,
+                        object : UnzipPassController.SuccessCallback {
+                            override fun call(uuid: String) {
+                                runOnUiThread {
+                                    if (isFinishing || isDestroyed) return@runOnUiThread
+                                    dlg.dismiss()
+                                    if (currentPass.id != uuid) {
+                                        passStore.deletePassWithId(currentPass.id)
+                                    }
+                                    val newPass = passStore.getPassbookForId(uuid)
+                                    if (newPass != null) {
+                                        passStore.currentPass = newPass
+                                        currentPass = newPass
+                                        refresh()
+                                        Snackbar.make(findViewById(android.R.id.content), R.string.pass_updated, Snackbar.LENGTH_LONG).show()
+                                    }
+                                }
+                            }
+                        },
+                        object : UnzipPassController.FailCallback {
+                            override fun fail(reason: String) {
+                                runOnUiThread {
+                                    if (isFinishing || isDestroyed) return@runOnUiThread
+                                    dlg.dismiss()
+                                    MaterialAlertDialogBuilder(this@PassViewActivityBase)
+                                        .setMessage(getString(R.string.pass_update_failed, reason))
+                                        .setPositiveButton(android.R.string.ok, null)
+                                        .show()
+                                }
+                            }
+                        }
+                    )
                     spec.overwrite = true
                     UnzipPassController.processInputStream(spec)
                 }
-            } catch (e: IOException) {
-                e.printStackTrace()
-            }
-
-        }
-    }
-
-    inner class MyUnzipFailCallback constructor(private val dlg: Dialog) : UnzipPassController.FailCallback {
-
-        override fun fail(reason: String) {
-            runOnUiThread {
-                if (!isFinishing) {
-                    dlg.dismiss()
-                    AlertDialog.Builder(this@PassViewActivityBase).setMessage("Could not update pass :( $reason)")
+            } catch (e: Exception) {
+                withContext(Dispatchers.Main) {
+                    if (!isFinishing && !isDestroyed) {
+                        dlg.dismiss()
+                        MaterialAlertDialogBuilder(this@PassViewActivityBase)
+                            .setMessage(getString(R.string.pass_update_failed, e.localizedMessage ?: e.toString()))
                             .setPositiveButton(android.R.string.ok, null)
                             .show()
+                    }
                 }
             }
-
         }
     }
 
-    inner class MyUnzipSuccessCallback constructor(private val dlg: Dialog) : UnzipPassController.SuccessCallback {
-
-        override fun call(uuid: String) {
-            runOnUiThread(Runnable {
-                if (isFinishing) {
-                    return@Runnable
-                }
-                dlg.dismiss()
-                if (currentPass.id != uuid) {
-                    passStore.deletePassWithId(currentPass.id)
-                }
-                val newPass = passStore.getPassbookForId(uuid)
-                passStore.currentPass = newPass
-                currentPass = passStore.currentPass!!
-                refresh()
-
-                Snackbar.make(window.decorView, R.string.pass_updated, Snackbar.LENGTH_LONG).show()
-            })
-
-        }
-
-    }
-
-    private fun setToFullBrightness() {
+    protected fun setToFullBrightness() {
         val win = window
         val params = win.attributes
         params.screenBrightness = WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_FULL

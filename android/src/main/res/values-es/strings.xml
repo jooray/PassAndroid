@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
-  <string name="app_name">PassAndroid</string>
+  <string name="app_name">PassAndroid-NU</string>
   <string name="logo">logo</string>
   <string name="menu_map">Mostrar en mapa</string>
   <string name="menu_delete">Eliminar</string>
@@ -8,52 +8,24 @@
   <string name="barcode">código de barras</string>
   <string name="help_label">Ayuda</string>
   <string name="help_content"><![CDATA[
-<h1>¿Qué es esto?</h1>
+<h1>PassAndroid-NU</h1>
 
-Esta aplicación es un visor de passbook - un passbook puedes ser p. ej. una <b>tarjeta de embarque</b> para tu próximo vuelo, un cupón para una deliciosa bebida en tu próxima visita, una entrada de cine, una tarjeta de socio, hay un motón de posibilidades. Básicamente es el reemplazo de un trozo de papel o plástico que puedes llevar normalmente contigo - salvemos unos cuantos árboles <b>¡reduce desperdicios!</b>
+PassAndroid-NU es una cartera Android sin conexión y centrada en la privacidad para pases digitales: tarjetas de embarque, entradas de eventos, billetes de tren, cupones, tarjetas de fidelidad y pases personalizados.<br/><br/>
+Es un fork GPLv3 mantenido activamente de <b>PassAndroid</b> (creado originalmente por <a href=\'https://ligi.de\'>ligi</a>) con interfaz Material 3, sin Google Play Services, modo claro y brillo máximo automático al escanear, soporte para paquetes <code>.pkpasses</code> y copia de seguridad ZIP sin conexión.
 
-<h1>Ejemplos de pases</h1>
-
-¿Necesitas algunos pases para probar la aplicación y verla en acción? ¡<a href=\'http://espass.it/examples\'>Aquí hay algunos</a> para ti!
+<h1>Web y apoyo</h1>
+<ul>
+<li>Web: <a href=\'https://cypherpunk.today/passandroid-nu/es/\'>cypherpunk.today/passandroid-nu</a></li>
+<li>Apoyar el proyecto: <a href=\'https://hackyourself.io/support/s/passandroid-nu?ref=help&amp;lang=es\'>hackyourself.io/support/s/passandroid-nu</a></li>
+<li>Distribución: ZapStore y compilaciones de código abierto</li>
+</ul>
 
 <h1>¿Cómo funciona?</h1>
+Abre cualquier archivo <code>.pkpass</code>, <code>.pkpasses</code>, <code>.espass</code>, PDF o imagen desde tu correo, navegador o archivos, o pulsa <b>+ Añadir pase</b>. Todo permanece en tu dispositivo y funciona 100 % sin conexión. Al abrir un pase, PassAndroid-NU cambia automáticamente al modo claro y brillo máximo para que los lectores escaneen el código sin fallos.
 
-Existen unos archivos llamados pkpass - puedes abrirlos con esta aplicación - p. ej. puedes recibirlos vía email o con alguna opción de descarga. El contenido más importante es el código de barras (QR, AZTEC y PDF417) que te dan acceso en la mayoría de ocasiones - pero también cuentan con otra información interesante como su descripción - en ocasiones una fecha (que puedes añadir al calendario) - una localización (para buscar direcciones) - ¡Pruebalo!
-!Puedes utilizarla la aplicación sin conexión una vez hayas descargado tus pases!
-
-<H1>Créditos</H1>
-¡Un enorme agradecimiento a <a href=\'http://ltorrecilla.com/\'>Luis Torrecilla</a> por el Diseño
-y a <a href=\'https://github.com/cketti\'>Cketti</a>
-y <a href=\'https://github.com/simontb\'>Simon Tenbeitel</a>
-y <a href=\'https://github.com/irgendwr\'>Jonas Bögle</a>
-por sus sugerencias!
-
-<h1>Historia</h1>
-
-Me topé con los archivos Passbook cuando recibí por primera vez mi entrada para el 29C3 - me gustó la idea - pero no existía una aplicación para Android que me sirviese. Comprobé que la aplicación era bastante sencilla (únicamente un archivo zip con json e imágenes) - La primera versión fue realizada rápidamente y era funcional para mi (me dio acceso al 29C3) - Durante el siguiente año no trabajé en seguir desarrollando la aplicación ya que no tenia mayor uso práctico, pero los usuarios continuaron descargandola (ahora cerca de 100k) por lo que arreglé el procesado de algunos pases que me reportaron (que mostraban de manera incorrecta los json…)
-Un año después - justo antes del 30C3 - volví al trabajo con esta aplicación - por dos razones:
--Un amigo, que estaba muy metido en esto de BTLE y las localizaciones, me comentó que podría ser interesante implementarlo en un Passbook - pero nada mas
--Recibí un email de Luis Torrecilla, un gran diseñador que hizo un bonito y completo rediseño.
-Todo esto fue llevando PassAndroid  - a un completa nueva versión - con un nuevo aspecto y nuevas funciones (ordenar y añadir al calendario, deslizar para actualizar, un menu de navegación y un nuevo menu contextual).
-
-<h1>Pases que funcionan</h1>
-
-* Renfe <br/>
-* chaos communication congress<br/>
-* <a href=\"http://entradas.com\">entrada cine</a><br/>
-* Empire Theatres Tickets<br/>
-* Air Berlin
-* Lufthansa
-
-<h1>Más</h1>
-Esta aplicación se abre mejor con <a href=\'https://play.google.com/store/apps/details?id=org.ligi.fast&referrer=utm_source%3Dticketview%26utm_medium%3Dapp\'>FAST App Search Tool</a> que está disponible gratis y sin hacer uso de ningún permiso!
-
-<h1>Aviso legal</h1>
-<p>Esta aplicación no esta afiliada con Apple - Passbook puede ser una marca de Apple, pero fue introducido como un estandar, por lo que esto estaría bien.</p>
-<p>
-ESTE SOFTWARE SE OFRECE \"TAL CUAL\" Y CUALQUIER GARANTÍA EXPRESA O IMPLÍCITA, INCLUYENDO, PERO NO LIMITADO A, LAS GARANTÍAS DE COMERCIALIZACIÓN Y APTITUD PARA UN PROPÓSITO PARTICULAR. EN NINGÚN CASO EL PROPIETARIO DEL COPYRIGHT O LOS COLABORADORES SERÁN RESPONSABLES POR NINGÚN DAÑO DIRECTO, INDIRECTO, INCIDENTAL, ESPECIAL, EJEMPLAR O CONSECUENTE (INCLUYENDO, PERO NO LIMITADO A LA OBTENCIÓN DE BIENES O SERVICIOS SUSTITUTOS, LA PÉRDIDA DE USO, DE DATOS O DE BENEFICIOS; O INTERRUPCIÓN DE NEGOCIO) CAUSADO SIN EMBARGO Y EN CUALQUIER TEORÍA DE RESPONSABILIDAD, YA SEA POR CONTRATO, RESPONSABILIDAD ESTRICTA O AGRAVIO (INCLUYENDO NEGLIGENCIA) QUE RESULTEN DEL USO DE ESTE SOFTWARE, AUNQUE SE HAYA ADVERTIDO DE LA POSIBILIDAD DE TALES DAÑOS.
-</p>
-
+<h1>Créditos y licencia</h1>
+PassAndroid original creado por <a href=\'https://github.com/ligi/PassAndroid\'>ligi</a>, con contribuciones de Luis Torrecilla, cketti, Simon Tenbeitel, Jonas Bögle y la comunidad de código abierto.<br/><br/>
+Licenciado bajo <b>GNU General Public License v3.0</b>. Sin afiliación con Apple.
 ]]></string>
   <string name="drawer_open">abrir</string>
   <string name="drawer_close">cerrar</string>
@@ -180,4 +152,23 @@ ESTE SOFTWARE SE OFRECE \"TAL CUAL\" Y CUALQUIER GARANTÍA EXPRESA O IMPLÍCITA,
   <string name="nav_betatest_opt_in_out">Testeador opt-in/out</string>
     <string name="nav_improve_translation">Mejora la traducción</string>
   <string name="launcher_shortcut">Enlace lanzador</string>
+  <string name="add_pass">Añadir pase</string>
+  <string name="add_pass_sheet_title">Añadir un pase</string>
+  <string name="open_file_subtitle">Importar .pkpass, .pkpasses, .espass, PDF o imagen</string>
+  <string name="create_pass_subtitle">Crear un pase personalizado con código localmente</string>
+  <string name="scan_passes_subtitle">Buscar archivos de pases en este dispositivo</string>
+  <string name="demo_pass_subtitle">Descargar pases de ejemplo para probar</string>
+  <string name="scan_mode_badge">Modo escaneo · Claro y brillo máximo</string>
+  <string name="tap_barcode_fullscreen">Toca el código para pantalla completa</string>
+  <string name="pass_update_failed">No se pudo actualizar el pase: %s</string>
+  <string name="pass_import_failed">No se pudo importar el pase</string>
+  <string name="no_browser_found">No se encontró ninguna app para abrir la ubicación</string>
+  <string name="nav_support">Apoyar PassAndroid-NU</string>
+  <string name="nav_website">Web (cypherpunk.today)</string>
+  <string name="nav_backup">Copia de seguridad</string>
+  <string name="nav_restore">Restaurar copia</string>
+  <string name="backup_success">%d pases guardados</string>
+  <string name="backup_failed">No se pudo crear la copia de seguridad</string>
+  <string name="restore_success">%d pases restaurados</string>
+  <string name="restore_failed">No se pudo restaurar la copia de seguridad</string>
 </resources>

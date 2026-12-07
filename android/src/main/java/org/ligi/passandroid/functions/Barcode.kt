@@ -64,5 +64,12 @@ fun generateBarCodeBitmap(data: String, type: PassBarCodeFormat): Bitmap? {
 }
 
 @VisibleForTesting
-fun getBitMatrix(data: String, type: PassBarCodeFormat) = MultiFormatWriter().encode(data, type.zxingBarCodeFormat(), 0, 0)!!
+fun getBitMatrix(data: String, type: PassBarCodeFormat): BitMatrix {
+    val hints = if (data.any { it.code > 127 }) {
+        mapOf(EncodeHintType.CHARACTER_SET to "UTF-8")
+    } else {
+        emptyMap()
+    }
+    return MultiFormatWriter().encode(data, type.zxingBarCodeFormat(), 0, 0, hints)!!
+}
 

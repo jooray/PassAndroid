@@ -1,34 +1,40 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
-      xmlns:app="http://schemas.android.com/apk/res-auto">
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <item
-            android:id="@+id/menu_settings"
-            android:icon="@drawable/ic_action_settings"
-            android:title="@string/nav_settings"
-            app:showAsAction="ifRoom"/>
+        android:id="@+id/menu_settings"
+        android:icon="@drawable/ic_action_settings"
+        android:title="@string/nav_settings"
+        app:showAsAction="ifRoom" />
 
     <item
-            android:id="@+id/menu_github"
-            android:icon="@drawable/ic_github"
-            android:title="@string/nav_github"
-            app:showAsAction="ifRoom"/>
+        android:id="@+id/menu_backup"
+        android:icon="@drawable/ic_backup_24"
+        android:title="@string/nav_backup"
+        app:showAsAction="ifRoom" />
 
     <item
-            android:id="@+id/menu_share"
-            android:icon="@drawable/ic_social_share"
-            android:title="@string/nav_share"
-            app:showAsAction="ifRoom"/>
+        android:id="@+id/menu_restore"
+        android:icon="@drawable/ic_restore_24"
+        android:title="@string/nav_restore"
+        app:showAsAction="ifRoom" />
 
     <item
-            android:id="@+id/menu_beta"
-            android:icon="@drawable/ic_action_bug_report"
-            android:title="@string/nav_betatest_opt_in_out"
-            app:showAsAction="ifRoom"/>
+        android:id="@+id/menu_support"
+        android:icon="@drawable/ic_favorite_24"
+        android:title="@string/nav_support"
+        app:showAsAction="ifRoom" />
 
     <item
-            android:id="@+id/menu_language"
-            android:icon="@drawable/ic_action_translate"
-            android:title="@string/nav_improve_translation"
-            app:showAsAction="ifRoom"/>
+        android:id="@+id/menu_github"
+        android:icon="@drawable/ic_github"
+        android:title="@string/nav_website"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/menu_share"
+        android:icon="@drawable/ic_social_share"
+        android:title="@string/nav_share"
+        app:showAsAction="ifRoom" />
 
 </menu>

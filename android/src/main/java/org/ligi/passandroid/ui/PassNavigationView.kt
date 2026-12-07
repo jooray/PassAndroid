@@ -11,18 +11,21 @@ import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import org.ligi.passandroid.R
 import org.ligi.passandroid.model.PassStore
+import org.ligi.passandroid.support.SupportCheckout
 
 class PassNavigationView(context: Context, attrs: AttributeSet) : NavigationView(context, attrs), KoinComponent {
 
     val passStore: PassStore by inject()
 
+    var onBackupRequested: (() -> Unit)? = null
+    var onRestoreRequested: (() -> Unit)? = null
+
     private fun getIntent(id: Int) = when (id) {
         R.id.menu_settings -> Intent(context, PreferenceActivity::class.java)
-        R.id.menu_github -> intentFromUrl("https://github.com/ligi/PassAndroid")
-        R.id.menu_beta -> intentFromUrl("https://play.google.com/apps/testing/org.ligi.passandroid")
-        R.id.menu_language -> intentFromUrl("https://transifex.com/projects/p/passandroid")
+        R.id.menu_support -> intentFromUrl(SupportCheckout.urlForContext(context, SupportCheckout.REF_MENU))
+        R.id.menu_github -> intentFromUrl("https://cypherpunk.today/passandroid-nu")
         R.id.menu_share -> Intent(Intent.ACTION_SEND).apply {
-            putExtra(Intent.EXTRA_TEXT, marketUrl)
+            putExtra(Intent.EXTRA_TEXT, "PassAndroid-NU — https://cypherpunk.today/passandroid-nu")
             type = "text/plain"
         }
         else -> null
@@ -30,30 +33,38 @@ class PassNavigationView(context: Context, attrs: AttributeSet) : NavigationView
 
     private fun intentFromUrl(url: String) = Intent(Intent.ACTION_VIEW).apply { data = url.toUri() }
 
-    @SuppressLint("RestrictedApi") // FIXME: temporary workaround for false-positive
+    @SuppressLint("RestrictedApi")
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
 
         setNavigationItemSelectedListener { item ->
-            getIntent(item.itemId)?.let {
-                context.startActivity(it)
-                true
-            } ?: false
+            when (item.itemId) {
+                R.id.menu_backup -> {
+                    onBackupRequested?.invoke()
+                    true
+                }
+                R.id.menu_restore -> {
+                    onRestoreRequested?.invoke()
+                    true
+                }
+                else -> getIntent(item.itemId)?.let {
+                    context.startActivity(it)
+                    true
+                } ?: false
+            }
         }
 
         passStoreUpdate()
     }
 
-    private val marketUrl by lazy { context.getString(R.string.market_url, context.packageName) }
-
     fun passStoreUpdate() {
-
+        val header = getHeaderView(0) ?: return
         val passCount = passStore.passMap.size
-        val passCountHeader = getHeaderView(0).findViewById<TextView>(R.id.pass_count_header)
-        passCountHeader.text = context.getString(R.string.passes_nav, passCount)
+        val passCountHeader = header.findViewById<TextView>(R.id.pass_count_header)
+        passCountHeader?.text = context.getString(R.string.passes_nav, passCount)
 
         val topicCount = passStore.classifier.getTopics().size
-        passCountHeader.text = context.getString(R.string.categories_nav, topicCount)
-
+        val topicCountHeader = header.findViewById<TextView>(R.id.topic_count_header)
+        topicCountHeader?.text = context.getString(R.string.categories_nav, topicCount)
     }
 }

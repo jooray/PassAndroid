@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Boarding stub body in Signal Amber with side perforation notches -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M29,30 L79,30 C82.3,30 85,32.7 85,36 L85,49 C81.7,49 79,51.7 79,55 C79,58.3 81.7,61 85,61 L85,72 C85,75.3 82.3,78 79,78 L29,78 C25.7,78 23,75.3 23,72 L23,61 C26.3,61 29,58.3 29,55 C29,51.7 26.3,49 23,49 L23,36 C23,32.7 25.7,30 29,30 Z" />
+    <!-- Top header bar (route/title line) -->
+    <path
+        android:fillColor="#111318"
+        android:pathData="M34,38 L60,38 C61.1,38 62,38.9 62,40 L62,42 C62,43.1 61.1,44 60,44 L34,44 C32.9,44 32,43.1 32,42 L32,40 C32,38.9 32.9,38 34,38 Z" />
+    <!-- Top-right gate dot -->
+    <path
+        android:fillColor="#111318"
+        android:pathData="M71,38 A3,3 0 1,0 71,44 A3,3 0 1,0 71,38 Z" />
+    <!-- Perforation dashes -->
+    <path
+        android:fillColor="#111318"
+        android:fillAlpha="0.45"
+        android:pathData="M34,54 L40,54 L40,56 L34,56 Z M44,54 L50,54 L50,56 L44,56 Z M54,54 L60,54 L60,56 L54,56 Z M64,54 L70,54 L70,56 L64,56 Z" />
+    <!-- Crisp geometric barcode bars in bottom half -->
+    <path
+        android:fillColor="#111318"
+        android:pathData="M33,61 L37,61 L37,71 L33,71 Z M40,61 L42,61 L42,71 L40,71 Z M45,61 L50,61 L50,71 L45,71 Z M53,61 L55,61 L55,71 L53,71 Z M58,61 L62,61 L62,71 L58,71 Z M65,61 L68,61 L68,71 L65,71 Z M71,61 L75,61 L75,71 L71,71 Z" />
+</vector>
