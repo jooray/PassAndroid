@@ -104,6 +104,16 @@ open class PassViewActivityBase : PassAndroidActivity() {
         val res = super.onPrepareOptionsMenu(menu)
         menu.findItem(R.id.menu_light)?.isVisible = !fullBrightnessSet
         menu.findItem(R.id.menu_print)?.isVisible = Build.VERSION.SDK_INT >= 19
+        if (::currentPass.isInitialized) {
+            val archiveTopic = getString(R.string.topic_archive)
+            val newTopic = getString(R.string.topic_new)
+            val isArchived = passStore.classifier.getTopic(currentPass, "") == archiveTopic
+            menu.findItem(R.id.menu_archive)?.title = if (isArchived) {
+                getString(R.string.swipe_move_to, newTopic)
+            } else {
+                getString(R.string.pass_action_archive)
+            }
+        }
         return res
     }
 

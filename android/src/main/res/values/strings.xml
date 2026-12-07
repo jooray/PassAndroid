@@ -199,5 +199,8 @@ Licensed under <b>GNU General Public License v3.0</b>. Not affiliated with Apple
     <string name="rename_pass_hint">Pass name</string>
     <string name="pass_renamed">Pass renamed</string>
     <string name="swipe_move_to">Move to %s</string>
+    <string name="section_upcoming">Upcoming</string>
+    <string name="section_expired_show">Expired passes (%d)</string>
+    <string name="section_expired_hide">Hide expired passes (%d)</string>
 
 </resources>

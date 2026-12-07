@@ -26,4 +26,4 @@ images:
     - ./website/img/screen-list.webp
     - ./website/img/screen-add.webp
     - ./website/img/screen-drawer.webp
-release_notes: ./RELEASE_NOTES_3.8.1.md
+release_notes: ./RELEASE_NOTES_3.8.2.md

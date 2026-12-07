@@ -184,4 +184,7 @@ Lizenziert unter der <b>GNU General Public License v3.0</b>. Keine Verbindung zu
   <string name="rename_pass_hint">Passname</string>
   <string name="pass_renamed">Pass umbenannt</string>
   <string name="swipe_move_to">Nach %s verschieben</string>
+  <string name="section_upcoming">Bevorstehend</string>
+  <string name="section_expired_show">Abgelaufene Pässe (%d)</string>
+  <string name="section_expired_hide">Abgelaufene Pässe ausblenden (%d)</string>
 </resources>

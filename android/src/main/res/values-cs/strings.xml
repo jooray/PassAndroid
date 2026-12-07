@@ -181,4 +181,7 @@ Licencováno pod <b>GNU General Public License v3.0</b>. Nejsme spojeni se spole
     <string name="rename_pass_hint">Název passu</string>
     <string name="pass_renamed">Pass přejmenován</string>
     <string name="swipe_move_to">Přesunout do %s</string>
+    <string name="section_upcoming">Budoucí</string>
+    <string name="section_expired_show">Minulé passy (%d)</string>
+    <string name="section_expired_hide">Skrýt minulé passy (%d)</string>
 </resources>

@@ -180,4 +180,7 @@ Licenciado bajo <b>GNU General Public License v3.0</b>. Sin afiliación con Appl
   <string name="rename_pass_hint">Nombre del pase</string>
   <string name="pass_renamed">Pase renombrado</string>
   <string name="swipe_move_to">Mover a %s</string>
+  <string name="section_upcoming">Próximos</string>
+  <string name="section_expired_show">Pases caducados (%d)</string>
+  <string name="section_expired_hide">Ocultar pases caducados (%d)</string>
 </resources>

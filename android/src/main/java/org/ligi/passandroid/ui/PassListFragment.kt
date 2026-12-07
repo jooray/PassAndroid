@@ -45,7 +45,7 @@ class PassListFragment : Fragment() {
 
         val topic = arguments?.getString(BUNDLE_KEY_TOPIC) ?: ""
         passStoreProjection = PassStoreProjection(passStore, topic, settings.getSortOrder())
-        adapter = PassAdapter(activity as AppCompatActivity, passStoreProjection)
+        adapter = PassAdapter(activity as AppCompatActivity, passStoreProjection, topic)
 
         inflate.passRecyclerview.adapter = adapter
         inflate.passRecyclerview.layoutManager = LinearLayoutManager(activity)
@@ -69,6 +69,15 @@ class PassListFragment : Fragment() {
         val bgRect = RectF()
 
         val simpleItemTouchCallback = object : SimpleCallback(0, LEFT or RIGHT) {
+            override fun getSwipeDirs(recyclerView: RecyclerView, viewHolder: ViewHolder): Int {
+                val pos = viewHolder.bindingAdapterPosition
+                return if (pos != RecyclerView.NO_POSITION && adapter.isPassAt(pos)) {
+                    super.getSwipeDirs(recyclerView, viewHolder)
+                } else {
+                    0
+                }
+            }
+
             override fun onMove(recyclerView: RecyclerView, viewHolder: ViewHolder, target: ViewHolder) = false
 
             override fun onSwiped(viewHolder: ViewHolder, swipeDir: Int) {
@@ -89,7 +98,7 @@ class PassListFragment : Fragment() {
             ) {
                 if (actionState == ItemTouchHelper.ACTION_STATE_SWIPE && abs(dX) > 1f) {
                     val pos = viewHolder.bindingAdapterPosition
-                    val pass = passStoreProjection.passList.getOrNull(pos)
+                    val pass = adapter.getPassAt(pos)
                     if (pass != null) {
                         val itemView = viewHolder.itemView
                         val offset = if (dX < 0f) -1 else 1
@@ -156,6 +165,7 @@ class PassListFragment : Fragment() {
             try {
                 for (update in subscription) {
                     passStoreProjection.refresh()
+                    adapter.rebuildRows()
                     adapter.notifyDataSetChanged()
                 }
             } finally {
@@ -167,8 +177,7 @@ class PassListFragment : Fragment() {
 
     @VisibleForTesting
     fun onSwiped(pos: Int, swipeDir: Int) {
-        if (pos !in passStoreProjection.passList.indices) return
-        val pass = passStoreProjection.passList[pos]
+        val pass = adapter.getPassAt(pos) ?: return
         val nextTopic = passStore.classifier.getTopicWithOffset(pass, if (swipeDir == LEFT) -1 else 1)
 
         activity?.let {

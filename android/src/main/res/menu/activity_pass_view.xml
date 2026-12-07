@@ -3,7 +3,7 @@
 
     <item
             android:id="@+id/menu_share"
-            android:title="@string/menu_share"
+            android:title="@string/pass_action_share"
             android:icon="@drawable/ic_social_share"
             custom:showAsAction="ifRoom" />
 
@@ -14,20 +14,38 @@
             custom:showAsAction="ifRoom" />
 
     <item
-            android:id="@+id/menu_edit"
-            android:title="@string/menu_edit"
+            android:id="@+id/menu_rename"
+            android:title="@string/pass_action_rename"
             android:icon="@drawable/ic_editor_mode_edit"
-            custom:showAsAction="ifRoom" />
+            custom:showAsAction="never" />
+
+    <item
+            android:id="@+id/menu_edit"
+            android:title="@string/pass_action_edit"
+            android:icon="@drawable/ic_action_settings"
+            custom:showAsAction="never" />
+
+    <item
+            android:id="@+id/menu_archive"
+            android:title="@string/pass_action_archive"
+            android:icon="@drawable/ic_action_archive"
+            custom:showAsAction="never" />
+
+    <item
+            android:id="@+id/menu_move_topic"
+            android:title="@string/pass_action_move_topic"
+            android:icon="@drawable/ic_action_move_topic"
+            custom:showAsAction="never" />
 
     <item
             android:id="@+id/menu_print"
             android:title="@string/menu_print"
             android:icon="@drawable/ic_action_print"
-            custom:showAsAction="ifRoom" />
+            custom:showAsAction="never" />
 
     <item
             android:id="@+id/menu_delete"
-            android:title="@string/menu_delete"
+            android:title="@string/pass_action_delete"
             android:icon="@drawable/ic_action_delete"
-            custom:showAsAction="ifRoom" />
+            custom:showAsAction="never" />
 </menu>
