@@ -376,6 +376,7 @@ TEMPLATE = """<!DOCTYPE html>
       <nav class="nav-links">
         <a href="#features">{nav_features}</a>
         <a href="#support">{nav_support}</a>
+        <a href="https://github.com/jooray/PassAndroid">GitHub</a>
         <a href="https://github.com/ligi/PassAndroid">{nav_upstream}</a>
       </nav>
       <nav class="lang-switch" aria-label="Language">{lang_nav}</nav>
@@ -490,7 +491,7 @@ TEMPLATE = """<!DOCTYPE html>
   </section>
 
   <footer>
-    <span>PassAndroid-NU · GPL-3.0 · {footer_fork} <a href="https://github.com/ligi/PassAndroid">PassAndroid (ligi)</a> · <a href="https://hackyourself.io/support/s/passandroid-nu?ref=web&amp;lang={lang}">{footer_support}</a></span>
+    <span>PassAndroid-NU · GPL-3.0 · <a href="https://github.com/jooray/PassAndroid">GitHub</a> · {footer_fork} <a href="https://github.com/ligi/PassAndroid">PassAndroid (ligi)</a> · <a href="https://hackyourself.io/support/s/passandroid-nu?ref=web&amp;lang={lang}">{footer_support}</a></span>
     <span><a href="https://cypherpunk.today/passandroid-nu">cypherpunk.today/passandroid-nu</a></span>
   </footer>
 </div>
