@@ -515,7 +515,7 @@ TEMPLATE = """<!DOCTYPE html>
     <span><a href="https://cypherpunk.today/passandroid-nu">cypherpunk.today/passandroid-nu</a></span>
   </footer>
 </div>
-<script src="{img_prefix}nostr-live.js?v=1.0.1" defer></script>
+<script src="{img_prefix}nostr-live.js?v=1.1.0" defer></script>
 </body>
 </html>
 """
