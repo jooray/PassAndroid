@@ -192,6 +192,26 @@ TEMPLATE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{meta_desc}">
+<link rel="canonical" href="{canonical_url}">
+<link rel="alternate" hreflang="en" href="https://cypherpunk.today/passandroid-nu/">
+<link rel="alternate" hreflang="sk" href="https://cypherpunk.today/passandroid-nu/sk/">
+<link rel="alternate" hreflang="cs" href="https://cypherpunk.today/passandroid-nu/cs/">
+<link rel="alternate" hreflang="es" href="https://cypherpunk.today/passandroid-nu/es/">
+<link rel="alternate" hreflang="de" href="https://cypherpunk.today/passandroid-nu/de/">
+<link rel="alternate" hreflang="x-default" href="https://cypherpunk.today/passandroid-nu/">
+<link rel="icon" type="image/png" href="https://cypherpunk.today/passandroid-nu/img/icon-512.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PassAndroid-NU">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{meta_desc}">
+<meta property="og:url" content="{canonical_url}">
+<meta property="og:image" content="https://cypherpunk.today/passandroid-nu/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{meta_desc}">
+<meta name="twitter:image" content="https://cypherpunk.today/passandroid-nu/img/og.jpg">
 <style>
   :root {{
     --bg: #111318;
@@ -506,7 +526,8 @@ def main():
         out_dir = os.path.join(base, data["dir"]) if data["dir"] else base
         os.makedirs(out_dir, exist_ok=True)
         img_prefix = "../" if data["dir"] else ""
-        html = TEMPLATE.format(**data, lang_nav=render_lang_nav(code), img_prefix=img_prefix)
+        canonical_url = f"https://cypherpunk.today/passandroid-nu/{data['dir']}/" if data["dir"] else "https://cypherpunk.today/passandroid-nu/"
+        html = TEMPLATE.format(**data, lang_nav=render_lang_nav(code), img_prefix=img_prefix, canonical_url=canonical_url)
         out_path = os.path.join(out_dir, "index.html")
         with open(out_path, "w", encoding="utf-8") as f:
             f.write(html)
