@@ -7,7 +7,7 @@ import org.ligi.passandroid.model.comparator.PassSortOrder
 import org.ligi.passandroid.model.pass.Pass
 import org.ligi.passandroid.model.pass.PassImpl
 import org.ligi.passandroid.model.pass.PassType
-import org.threeten.bp.ZonedDateTime
+import java.time.ZonedDateTime
 import java.util.*
 
 class ThePassSorting {

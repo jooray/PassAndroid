@@ -6,7 +6,7 @@ import android.text.Editable
 import android.text.Html
 import android.text.method.LinkMovementMethod
 import android.view.MenuItem
-import org.ligi.compat.HtmlCompat
+import androidx.core.text.HtmlCompat
 import org.ligi.passandroid.BuildConfig
 import org.ligi.passandroid.R
 import org.ligi.passandroid.databinding.ActivityHelpBinding
@@ -19,7 +19,7 @@ class HelpActivity : AppCompatActivity() {
         val binding = ActivityHelpBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        val html = HtmlCompat.fromHtml(getString(R.string.help_content), null, ListTagHandler())
+        val html = HtmlCompat.fromHtml(getString(R.string.help_content), HtmlCompat.FROM_HTML_MODE_LEGACY, null, ListTagHandler())
 
         binding.helpText.text = html
         binding.helpText.movementMethod = LinkMovementMethod()

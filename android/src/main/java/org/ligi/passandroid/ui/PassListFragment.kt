@@ -160,20 +160,17 @@ class PassListFragment : Fragment() {
         itemTouchHelper.attachToRecyclerView(inflate.passRecyclerview)
 
         viewLifecycleOwner.lifecycleScope.launch {
-            @Suppress("DEPRECATION")
-            val subscription = passStore.updateChannel.openSubscription()
-            try {
-                for (update in subscription) {
-                    passStoreProjection.refresh()
-                    adapter.rebuildRows()
-                    adapter.notifyDataSetChanged()
-                }
-            } finally {
-                subscription.cancel()
+            passStore.updateChannel.collect {
+                passStoreProjection.refresh()
+                adapter.rebuildRows()
+                adapter.notifyDataSetChanged()
             }
         }
         return inflate.root
     }
+
+    @VisibleForTesting
+    fun firstPassPosition() = (0 until adapter.itemCount).firstOrNull { adapter.isPassAt(it) } ?: 0
 
     @VisibleForTesting
     fun onSwiped(pos: Int, swipeDir: Int) {

@@ -14,9 +14,8 @@ import androidx.core.text.util.LinkifyCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
 import org.koin.android.ext.android.inject
-import org.ligi.kaxt.startActivityFromClass
+import org.ligi.passandroid.ext.startActivityFromClass
 import org.ligi.passandroid.R
-import org.ligi.passandroid.maps.PassbookMapsFacade
 import org.ligi.passandroid.model.PassBitmapDefinitions
 import org.ligi.passandroid.model.PassStore
 import org.ligi.passandroid.model.pass.Pass
@@ -69,13 +68,6 @@ class PassViewFragment : Fragment() {
         processImage(root.findViewById(R.id.thumbnail_img_view), PassBitmapDefinitions.BITMAP_THUMBNAIL, pass)
         processImage(root.findViewById(R.id.strip_img_view), PassBitmapDefinitions.BITMAP_STRIP, pass)
 
-        val mapContainer = root.findViewById<View>(R.id.map_container)
-        if (mapContainer != null) {
-            if (!(pass.locations.isNotEmpty() && PassbookMapsFacade.init(activity as FragmentActivity))) {
-                @Suppress("PLUGIN_WARNING")
-                mapContainer.visibility = View.GONE
-            }
-        }
 
         val backStrBuilder = StringBuilder()
 
@@ -90,7 +82,7 @@ class PassViewFragment : Fragment() {
                 val key = v?.findViewById<TextView>(R.id.key)
                 key?.text = field.label
                 val value = v?.findViewById<TextView>(R.id.value)
-                value?.text = field.value
+                value?.text = field.displayValue
 
                 frontFieldContainer.addView(v)
                 key?.let { LinkifyCompat.addLinks(it, Linkify.WEB_URLS or Linkify.EMAIL_ADDRESSES) }

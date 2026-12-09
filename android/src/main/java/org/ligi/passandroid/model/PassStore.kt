@@ -1,12 +1,13 @@
 package org.ligi.passandroid.model
 
-import kotlinx.coroutines.channels.BroadcastChannel
+import kotlinx.coroutines.flow.MutableSharedFlow
 import org.ligi.passandroid.model.pass.Pass
 import java.io.File
 
 interface PassStore {
 
-    val updateChannel: BroadcastChannel<PassStoreUpdateEvent>
+    /** Replays the latest update to new collectors, like the conflated channel it replaces. */
+    val updateChannel: MutableSharedFlow<PassStoreUpdateEvent>
 
     fun save(pass: Pass)
 

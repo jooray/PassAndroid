@@ -3,7 +3,7 @@ package org.ligi.passandroid.ui.edit
 import android.app.Activity
 import android.app.Activity.RESULT_OK
 import android.content.Intent
-import org.ligi.kaxt.loadImage
+import timber.log.Timber
 import org.ligi.passandroid.model.PassBitmapDefinitions
 import org.ligi.passandroid.model.PassStore
 import org.ligi.passandroid.model.pass.Pass
@@ -31,16 +31,17 @@ class ImageEditHelper(private val context: Activity, private val passStore: Pass
     }
 
     private fun extractImage(imageReturnedIntent: Intent, name: String) {
-        val extractedFile = imageReturnedIntent.data?.loadImage(context)
-        val pass = passStore.currentPass
-        if (extractedFile != null && pass != null && extractedFile.exists()) {
-            try {
-                val destinationFile = File(passStore.getPathForID(pass.id), name + PassImpl.FILETYPE_IMAGES)
-                destinationFile.delete()
-                extractedFile.copyTo(destinationFile)
-            } catch (e: IOException) {
-                e.printStackTrace()
+        val uri = imageReturnedIntent.data ?: return
+        val pass = passStore.currentPass ?: return
+        try {
+            val destinationFile = File(passStore.getPathForID(pass.id), name + PassImpl.FILETYPE_IMAGES)
+            context.contentResolver.openInputStream(uri)?.use { input ->
+                destinationFile.outputStream().use { input.copyTo(it) }
             }
+        } catch (e: IOException) {
+            Timber.w(e, "could not copy picked image")
+        } catch (e: SecurityException) {
+            Timber.w(e, "could not read picked image")
         }
     }
 

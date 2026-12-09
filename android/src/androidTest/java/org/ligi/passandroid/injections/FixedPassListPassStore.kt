@@ -1,7 +1,6 @@
 package org.ligi.passandroid.injections
 
-import kotlinx.coroutines.channels.BroadcastChannel
-import kotlinx.coroutines.channels.ConflatedBroadcastChannel
+import org.ligi.passandroid.functions.conflatedSharedFlow
 import org.ligi.passandroid.model.PassClassifier
 import org.ligi.passandroid.model.PassStore
 import org.ligi.passandroid.model.PassStoreUpdateEvent
@@ -51,7 +50,7 @@ class FixedPassListPassStore(private var passes: List<Pass>) : PassStore {
         return File("")
     }
 
-    override val updateChannel: BroadcastChannel<PassStoreUpdateEvent> = ConflatedBroadcastChannel()
+    override val updateChannel = conflatedSharedFlow<PassStoreUpdateEvent>()
 
     override fun save(pass: Pass) {
         // no effect in this impl

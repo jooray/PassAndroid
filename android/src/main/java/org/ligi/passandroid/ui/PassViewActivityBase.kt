@@ -186,9 +186,9 @@ open class PassViewActivityBase : PassAndroidActivity() {
                     .build()
 
                 client.newCall(request).execute().use { response ->
-                    val body = response.body()
+                    val body = response.body
                     if (!response.isSuccessful || body == null) {
-                        throw IOException("HTTP ${response.code()}")
+                        throw IOException("HTTP ${response.code}")
                     }
                     val inputStreamWithSource = InputStreamWithSource(url, body.byteStream())
                     val spec = InputStreamUnzipControllerSpec(

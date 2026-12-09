@@ -18,7 +18,7 @@ import org.ligi.passandroid.ui.showNavigateToLocationsDialog
 import org.ligi.passandroid.ui.views.BaseCategoryIndicatorView
 import org.ligi.passandroid.ui.views.CategoryIndicatorViewWithIcon
 import org.ligi.passandroid.ui.views.TimeAndNavBar
-import org.threeten.bp.ZonedDateTime
+import java.time.ZonedDateTime
 
 abstract class PassViewHolder(val view: CardView) : RecyclerView.ViewHolder(view) {
 
@@ -79,7 +79,7 @@ abstract class PassViewHolder(val view: CardView) : RecyclerView.ViewHolder(view
         }
 
         if (passField.value != null) {
-            stringBuilder.append(passField.value)
+            stringBuilder.append(passField.displayValue)
         }
 
         return "$stringBuilder"

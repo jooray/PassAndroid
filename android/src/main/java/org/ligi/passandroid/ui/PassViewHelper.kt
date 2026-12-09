@@ -5,7 +5,6 @@ import android.graphics.Bitmap
 import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
-import org.ligi.kaxt.getSizeAsPointCompat
 import org.ligi.passandroid.R
 
 class PassViewHelper(private val context: Activity) {
@@ -32,5 +31,5 @@ class PassViewHelper(private val context: Activity) {
         }
     }
 
-    val windowWidth by lazy { context.windowManager.getSizeAsPointCompat().x }
+    val windowWidth by lazy { context.resources.displayMetrics.widthPixels }
 }

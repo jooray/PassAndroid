@@ -7,7 +7,6 @@ interface Settings {
 
     fun getSortOrder(): PassSortOrder
 
-    fun doTraceDroidEmailSend(): Boolean
 
     fun getPassesDir(): File
 

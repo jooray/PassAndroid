@@ -7,7 +7,7 @@
   <string name="menu_share">Compartir</string>
   <string name="barcode">código de barras</string>
   <string name="help_label">Ayuda</string>
-  <string name="help_content"><![CDATA[
+  <string name="help_content" formatted="false"><![CDATA[
 <h1>PassAndroid-NU</h1>
 
 PassAndroid-NU es una cartera Android sin conexión y centrada en la privacidad para pases digitales: tarjetas de embarque, entradas de eventos, billetes de tren, cupones, tarjetas de fidelidad y pases personalizados.<br/><br/>

@@ -6,7 +6,7 @@ import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.view.WindowManager
-import org.ligi.kaxt.lockOrientation
+import org.ligi.passandroid.ext.lockOrientation
 import org.ligi.passandroid.databinding.FullscreenImageBinding
 import timber.log.Timber
 

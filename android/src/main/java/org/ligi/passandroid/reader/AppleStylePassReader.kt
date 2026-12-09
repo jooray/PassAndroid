@@ -6,7 +6,7 @@ import android.graphics.BitmapFactory
 import android.graphics.Color
 import org.json.JSONException
 import org.json.JSONObject
-import org.ligi.kaxt.parseColor
+import org.ligi.passandroid.ext.parseColor
 import org.ligi.passandroid.R
 import org.ligi.passandroid.Tracker
 import org.ligi.passandroid.functions.getHumanCategoryString
@@ -16,8 +16,8 @@ import org.ligi.passandroid.model.AppleStylePassTranslation
 import org.ligi.passandroid.model.PassBitmapDefinitions
 import org.ligi.passandroid.model.PassDefinitions
 import org.ligi.passandroid.model.pass.*
-import org.threeten.bp.DateTimeException
-import org.threeten.bp.ZonedDateTime
+import java.time.DateTimeException
+import java.time.ZonedDateTime
 import timber.log.Timber
 import java.io.File
 import java.io.FileOutputStream
@@ -227,7 +227,12 @@ object AppleStylePassReader {
                             label = getField(jsonObject, "label", translation),
                             value = getField(jsonObject, "value", translation),
                             hide = hide,
-                            hint = fieldsName)
+                            hint = fieldsName,
+                            dateStyle = readJsonSafeAsOptional(jsonObject, "dateStyle"),
+                            timeStyle = readJsonSafeAsOptional(jsonObject, "timeStyle"),
+                            ignoresTimeZone = jsonObject.optBoolean("ignoresTimeZone", false),
+                            numberStyle = readJsonSafeAsOptional(jsonObject, "numberStyle"),
+                            currencyCode = readJsonSafeAsOptional(jsonObject, "currencyCode"))
                     list.add(field)
 
                 } catch (e: JSONException) {

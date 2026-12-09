@@ -1,7 +1,7 @@
 package org.ligi.passandroid.model.comparator
 
 import org.ligi.passandroid.model.pass.Pass
-import org.threeten.bp.ZonedDateTime
+import java.time.ZonedDateTime
 import java.util.*
 
 open class PassByTimeComparator : Comparator<Pass> {

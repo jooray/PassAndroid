@@ -10,20 +10,16 @@ import org.junit.Rule
 import org.junit.Test
 import org.ligi.passandroid.model.PastLocationsStore
 import org.ligi.passandroid.ui.PassViewActivity
-import org.ligi.trulesk.TruleskActivityRule
-import org.mockito.Mock
-import org.mockito.MockitoAnnotations
+import org.ligi.passandroid.testutil.TruleskActivityRule
 
 class ThePastLocationsStore {
 
     @get:Rule
     var rule = TruleskActivityRule(PassViewActivity::class.java) {
         TestApp.populatePassStoreWithSinglePass()
-        MockitoAnnotations.initMocks(this)
     }
 
-    @Mock
-    lateinit var tracker: Tracker
+    private val tracker: Tracker = NotTracker()
 
     private val prefs: SharedPreferences by lazy { InstrumentationRegistry.getInstrumentation().context.getSharedPreferences("" + System.currentTimeMillis() / 100000, Context.MODE_PRIVATE) }
 

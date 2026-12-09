@@ -1,11 +1,9 @@
 package org.ligi.passandroid.model
 
+import org.ligi.passandroid.functions.conflatedSharedFlow
 import android.content.Context
 import com.squareup.moshi.JsonDataException
 import com.squareup.moshi.Moshi
-import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.channels.ConflatedBroadcastChannel
-import kotlinx.coroutines.launch
 import okio.buffer
 import okio.sink
 import okio.source
@@ -28,7 +26,7 @@ class AndroidFileSystemPassStore(
         private val moshi: Moshi
 ) : PassStore, KoinComponent {
 
-    override val updateChannel = ConflatedBroadcastChannel<PassStoreUpdateEvent>()
+    override val updateChannel = conflatedSharedFlow<PassStoreUpdateEvent>()
 
     private val path: File = settings.getPassesDir()
 
@@ -128,9 +126,7 @@ class AndroidFileSystemPassStore(
     }
 
     override fun notifyChange() {
-        GlobalScope.launch {
-            updateChannel.send(PassStoreUpdateEvent)
-        }
+        updateChannel.tryEmit(PassStoreUpdateEvent)
     }
 
     override fun syncPassStoreWithClassifier(defaultTopic: String) {

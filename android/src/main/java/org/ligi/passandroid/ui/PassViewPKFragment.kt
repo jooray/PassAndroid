@@ -3,22 +3,21 @@ package org.ligi.passandroid.ui
 import android.content.Intent
 import android.os.Bundle
 import android.text.util.Linkify
+import android.util.TypedValue
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
-import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.core.text.parseAsHtml
 import androidx.core.text.util.LinkifyCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
 import org.koin.android.ext.android.inject
-import org.ligi.kaxt.startActivityFromClass
+import org.ligi.passandroid.ext.startActivityFromClass
 import org.ligi.passandroid.R
-import org.ligi.passandroid.maps.PassbookMapsFacade
 import org.ligi.passandroid.model.PassBitmapDefinitions
 import org.ligi.passandroid.model.PassStore
 import org.ligi.passandroid.model.pass.Pass
@@ -82,13 +81,6 @@ class PassViewPKFragment : Fragment() {
         processImage(root.findViewById(R.id.thumbnail_img_view), PassBitmapDefinitions.BITMAP_THUMBNAIL, pass)
         processImage(root.findViewById(R.id.strip_img_view), PassBitmapDefinitions.BITMAP_STRIP, pass)
 
-        val mapContainer = root.findViewById<View>(R.id.map_container)
-        if (mapContainer != null) {
-            if (!(pass.locations.isNotEmpty() && PassbookMapsFacade.init(activity as FragmentActivity))) {
-                @Suppress("PLUGIN_WARNING")
-                mapContainer.visibility = View.GONE
-            }
-        }
 
         val backStrBuilder = StringBuilder()
         fieldMap.values.forEach { it.removeAllViews() }
@@ -104,26 +96,16 @@ class PassViewPKFragment : Fragment() {
                 val key = v?.findViewById<TextView>(R.id.key)
                 key?.text = field.label
                 val value = v?.findViewById<TextView>(R.id.value)
-                value?.text = field.value
+                value?.text = field.displayValue
 
                 if (hint == "primaryFields") {
-                    value?.textSize = 40f
-                    key?.textSize = 20f
-                    val params = RelativeLayout.LayoutParams(
-                        RelativeLayout.LayoutParams.WRAP_CONTENT,
-                        RelativeLayout.LayoutParams.WRAP_CONTENT
-                    )
-                    if (count == 0) {
-                        params.addRule(RelativeLayout.ALIGN_PARENT_LEFT)
-                        value?.gravity = Gravity.START
-                        key?.gravity = Gravity.START
-                        v?.layoutParams = params
-                    } else {
-                        params.addRule(RelativeLayout.ALIGN_PARENT_RIGHT)
-                        value?.gravity = Gravity.END
-                        key?.gravity = Gravity.END
-                        v?.layoutParams = params
-                    }
+                    // share the row evenly so long labels/values wrap instead of overlapping
+                    value?.setTextSize(TypedValue.COMPLEX_UNIT_SP, 32f)
+                    key?.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+                    v?.layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+                    val gravity = if (count == 0) Gravity.START else Gravity.END
+                    value?.gravity = gravity
+                    key?.gravity = gravity
                 }
                 targetContainer.addView(v)
                 key?.let { LinkifyCompat.addLinks(it, Linkify.WEB_URLS or Linkify.EMAIL_ADDRESSES) }

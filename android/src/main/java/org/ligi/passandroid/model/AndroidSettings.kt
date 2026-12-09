@@ -21,7 +21,6 @@ class AndroidSettings(val context: Context) : Settings {
         return PassSortOrder.values().first { it.int == id }
     }
 
-    override fun doTraceDroidEmailSend() = true
 
     override fun getPassesDir() = File(context.filesDir.absolutePath, "passes")
 

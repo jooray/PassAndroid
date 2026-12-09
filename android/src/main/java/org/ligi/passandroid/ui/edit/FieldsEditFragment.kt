@@ -8,7 +8,7 @@ import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import com.google.android.material.textfield.TextInputEditText
 import org.koin.android.ext.android.inject
-import org.ligi.kaxt.doAfterEdit
+import org.ligi.passandroid.ext.doAfterEdit
 import org.ligi.passandroid.R
 import org.ligi.passandroid.databinding.EditFieldsBinding
 import org.ligi.passandroid.model.PassStore

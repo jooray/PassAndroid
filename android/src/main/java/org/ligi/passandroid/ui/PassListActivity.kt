@@ -1,5 +1,6 @@
 package org.ligi.passandroid.ui
 
+import android.annotation.SuppressLint
 import android.Manifest
 import android.app.Activity
 import android.content.ActivityNotFoundException
@@ -23,8 +24,8 @@ import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.ligi.kaxt.startActivityFromClass
-import org.ligi.kaxt.startActivityFromURL
+import org.ligi.passandroid.ext.startActivityFromClass
+import org.ligi.passandroid.ext.startActivityFromURL
 import org.ligi.passandroid.R
 import org.ligi.passandroid.databinding.PassListBinding
 import org.ligi.passandroid.functions.WalletBackup
@@ -32,7 +33,7 @@ import org.ligi.passandroid.functions.createAndAddEmptyPass
 import org.ligi.passandroid.model.PassStoreProjection
 import org.ligi.passandroid.model.State
 import org.ligi.passandroid.scan.PassScanActivity
-import permissions.dispatcher.ktx.constructPermissionsRequest
+import org.ligi.passandroid.ext.permissionRequest
 
 private const val OPEN_FILE_READ_REQUEST_CODE = 1000
 private const val BACKUP_CREATE_REQUEST_CODE = 1001
@@ -45,6 +46,8 @@ class PassListActivity : PassAndroidActivity() {
         ActionBarDrawerToggle(this, binding.drawerLayout, R.string.drawer_open, R.string.drawer_close)
     }
 
+    private val storagePermission = permissionRequest(Manifest.permission.READ_EXTERNAL_STORAGE)
+
     private val adapter by lazy { PassTopicFragmentPagerAdapter(passStore.classifier, supportFragmentManager) }
 
     private fun showDeniedFor() {
@@ -56,13 +59,9 @@ class PassListActivity : PassAndroidActivity() {
             // Android 13+ no longer grants READ_EXTERNAL_STORAGE; use SAF document picker instead
             onAddOpenFileClick()
         } else {
-            constructPermissionsRequest(
-                Manifest.permission.READ_EXTERNAL_STORAGE,
-                onPermissionDenied = ::showDeniedFor,
-                onNeverAskAgain = ::showDeniedFor
-            ) {
+            storagePermission.request(onDenied = ::showDeniedFor) {
                 startActivity(Intent(this, PassScanActivity::class.java))
-            }.launch()
+            }
         }
     }
 
@@ -210,19 +209,15 @@ class PassListActivity : PassAndroidActivity() {
         })
 
         lifecycleScope.launch {
-            @Suppress("DEPRECATION")
-            val subscription = passStore.updateChannel.openSubscription()
-            try {
-                for (update in subscription) {
-                    binding.navigationView.passStoreUpdate()
-                    refresh()
-                }
-            } finally {
-                subscription.cancel()
+            passStore.updateChannel.collect {
+                binding.navigationView.passStoreUpdate()
+                refresh()
             }
         }
     }
 
+    // creating the empty pass writes a tiny icon PNG (Bitmap.compress is @WorkerThread), fine on the UI thread
+    @SuppressLint("ThreadConstraint")
     private fun showAddPassBottomSheet() {
         val sheetDialog = BottomSheetDialog(this)
         val sheetView = layoutInflater.inflate(R.layout.bottom_sheet_add_pass, null)
@@ -235,15 +230,15 @@ class PassListActivity : PassAndroidActivity() {
 
         sheetView.findViewById<View>(R.id.sheet_action_create_pass).setOnClickListener {
             sheetDialog.dismiss()
-            val pass = createAndAddEmptyPass(passStore, resources)
-            startActivityFromClass(PassEditActivity::class.java)
-
             val selectedPos = binding.tabLayout.selectedTabPosition
             val newTitle = if (selectedPos < 0 || selectedPos >= adapter.count) {
                 getString(R.string.topic_new)
             } else {
                 adapter.getRawTopic(selectedPos)
             }
+
+            val pass = createAndAddEmptyPass(passStore, resources)
+            startActivityFromClass(PassEditActivity::class.java)
             passStore.classifier.moveToTopic(pass, newTitle)
         }
 

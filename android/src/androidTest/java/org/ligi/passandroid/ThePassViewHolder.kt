@@ -10,9 +10,9 @@ import org.junit.Test
 import org.ligi.passandroid.model.pass.PassImpl
 import org.ligi.passandroid.model.pass.PassLocation
 import org.ligi.passandroid.ui.PassListActivity
-import org.ligi.trulesk.TruleskActivityRule
-import org.threeten.bp.ZoneId
-import org.threeten.bp.ZonedDateTime
+import org.ligi.passandroid.testutil.TruleskActivityRule
+import java.time.ZoneId
+import java.time.ZonedDateTime
 
 class ThePassViewHolder {
 
@@ -52,7 +52,7 @@ class ThePassViewHolder {
 
     @Test
     fun dateButtonShouldBeVisibleIfWeHaveADate() {
-        currentPass.calendarTimespan = PassImpl.TimeSpan(ZonedDateTime.of(2016, 11, 23, 20, 42, 42, 5, ZoneId.systemDefault()))
+        currentPass.calendarTimespan = PassImpl.TimeSpan(ZonedDateTime.now().plusMonths(1).withDayOfMonth(23).withHour(20).withMinute(42))
 
         rule.launchActivity()
 

@@ -1,7 +1,5 @@
 package org.ligi.passandroid
 
-import android.annotation.TargetApi
-import android.os.Build
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.Espresso.pressBack
 import androidx.test.espresso.action.ViewActions.click
@@ -11,12 +9,9 @@ import org.junit.Rule
 import org.junit.Test
 import org.ligi.passandroid.R.id.pass_recyclerview
 import org.ligi.passandroid.functions.checkThatHelpIsThere
-import org.ligi.passandroid.functions.expand
-import org.ligi.passandroid.functions.isCollapsed
 import org.ligi.passandroid.ui.PassListActivity
-import org.ligi.trulesk.TruleskActivityRule
+import org.ligi.passandroid.testutil.TruleskActivityRule
 
-@TargetApi(14)
 class ThePassListActivity {
 
     @get:Rule
@@ -39,28 +34,14 @@ class ThePassListActivity {
     }
 
     @Test
-    fun testCloseFabOnBackPressed() {
-        onView(withId(R.id.fam)).perform(expand())
+    fun testAddSheetOffersOpenFile() {
+        onView(withId(R.id.fab_add_pass)).perform(click())
+
+        onView(withId(R.id.sheet_action_open_file)).check(matches(isDisplayed()))
+        rule.screenShot("add_sheet")
 
         pressBack()
-
-        onView(withId(R.id.fam))
-                .check(matches(isDisplayed()))
-                .check(matches(isCollapsed()))
-    }
-
-
-    @Test
-    fun testOpenVisibleOn19plus() {
-        onView(withId(R.id.fam)).perform(expand())
-
-        pressBack()
-
-        if (Build.VERSION.SDK_INT >= 19) {
-            onView(withId(R.id.fab_action_open_file)).check(matches(isDisplayed()))
-        } else {
-            onView(withId(R.id.fab_action_open_file)).check(matches(withEffectiveVisibility(Visibility.GONE)))
-        }
+        onView(withId(R.id.fab_add_pass)).check(matches(isDisplayed()))
     }
 
 }

@@ -2,11 +2,18 @@ package org.ligi.passandroid.unittest
 
 import androidx.core.net.toUri
 import org.assertj.core.api.Assertions.assertThat
+import android.app.Application
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 import org.ligi.passandroid.Tracker
 import org.ligi.passandroid.ui.quirk_fix.URLRewriteController
 import org.mockito.Mockito.mock
 
+// real Uri / Intent / org.json; plain Application so the app's Koin setup does not run
+@RunWith(RobolectricTestRunner::class)
+@Config(application = Application::class)
 class TheURLRewriteController {
 
     private val tested = URLRewriteController(mock(Tracker::class.java))

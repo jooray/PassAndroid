@@ -10,7 +10,7 @@ import org.junit.Test
 import org.ligi.passandroid.R.id.emptyView
 import org.ligi.passandroid.functions.checkThatHelpIsThere
 import org.ligi.passandroid.ui.PassListActivity
-import org.ligi.trulesk.TruleskIntentRule
+import org.ligi.passandroid.testutil.TruleskIntentRule
 
 
 class TheEmptyPassList {

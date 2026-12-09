@@ -2,7 +2,7 @@ package org.ligi.passandroid.model
 
 import org.ligi.passandroid.model.pass.Pass
 import org.ligi.passandroid.model.pass.PassType
-import org.threeten.bp.ZonedDateTime
+import java.time.ZonedDateTime
 
 enum class PassTemporalBucket {
     ACTIVE_NOW,

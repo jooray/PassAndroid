@@ -15,7 +15,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
-import org.ligi.kaxt.startActivityFromClass
+import org.ligi.passandroid.ext.startActivityFromClass
 import org.ligi.passandroid.R
 import org.ligi.passandroid.functions.moveWithUndoSnackbar
 import org.ligi.passandroid.model.PassStore

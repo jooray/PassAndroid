@@ -5,7 +5,7 @@ import android.graphics.BitmapFactory
 import com.squareup.moshi.JsonClass
 import com.squareup.moshi.JsonQualifier
 import org.ligi.passandroid.model.PassStore
-import org.threeten.bp.ZonedDateTime
+import java.time.ZonedDateTime
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileNotFoundException
@@ -15,7 +15,6 @@ import java.util.*
 class PassImpl(override val id: String) : Pass {
 
 
-    @Retention(AnnotationRetention.RUNTIME)
     @JsonQualifier
     annotation class HexColor
 

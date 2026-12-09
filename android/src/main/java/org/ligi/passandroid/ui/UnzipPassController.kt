@@ -183,7 +183,8 @@ object UnzipPassController : KoinComponent {
                                     if (pdfRenderer.pageCount > 0) {
                                         pdfRenderer.openPage(0).use { page ->
                                             val ratio = page.height.toFloat() / page.width
-                                            val widthPixels = resources.displayMetrics.widthPixels
+                                            // twice the screen width, so a QR code on an A4 page stays sharp when zoomed
+                                            val widthPixels = (resources.displayMetrics.widthPixels * 2).coerceIn(1200, 2400)
                                             val createBitmap = Bitmap.createBitmap(
                                                 widthPixels,
                                                 (widthPixels * ratio).toInt().coerceAtLeast(1),

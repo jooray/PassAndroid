@@ -8,7 +8,6 @@ import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.widget.AppCompatImageView
-import org.ligi.kaxt.getSmallestSide
 import org.ligi.passandroid.R
 import org.ligi.passandroid.model.pass.BarCode
 
@@ -38,7 +37,7 @@ internal class BarcodeUIController(
         }
 
         if (barCode != null) {
-            val smallestSide = activity.windowManager.getSmallestSide()
+            val smallestSide = activity.resources.displayMetrics.let { minOf(it.widthPixels, it.heightPixels) }
             val bitmapDrawable = barCode.getBitmap(activity.resources)
 
             if (bitmapDrawable != null) {

@@ -25,10 +25,10 @@ It uses its own application ID (`today.cypherpunk.passandroid.nu`), so you can i
 
 ## Building
 
-Requires JDK 17 and Android SDK:
+Requires JDK 17+ (the JBR bundled with Android Studio works) and Android SDK 37:
 
 ```sh
-./gradlew :android:assembleNoMapsNoAnalyticsForFDroidDebug
+./gradlew :android:assembleDebug
 ```
 
 ## Credits & License

@@ -7,7 +7,7 @@ import android.os.Bundle
 import androidx.core.net.toUri
 import okhttp3.OkHttpClient
 import okhttp3.Request
-import org.ligi.kaxt.dismissIfShowing
+import org.ligi.passandroid.ext.dismissIfShowing
 import org.ligi.passandroid.functions.IPHONE_USER_AGENT
 import org.ligi.passandroid.ui.quirk_fix.OpenIphoneWebView
 import java.io.IOException
@@ -39,7 +39,7 @@ class ExtractURLAsIphoneActivity : PassAndroidActivity() {
                 val requestBuilder = Request.Builder().url(URI(intent?.data.toString()).toURL())
                 requestBuilder.header("User-Agent", IPHONE_USER_AGENT)
 
-                val body = client.newCall(requestBuilder.build()).execute().body()
+                val body = client.newCall(requestBuilder.build()).execute().body
 
                 if (body != null) {
                     val bodyString = body.string()

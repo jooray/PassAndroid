@@ -187,4 +187,8 @@ Lizenziert unter der <b>GNU General Public License v3.0</b>. Keine Verbindung zu
   <string name="section_upcoming">Bevorstehend</string>
   <string name="section_expired_show">Abgelaufene Pässe (%d)</string>
   <string name="section_expired_hide">Abgelaufene Pässe ausblenden (%d)</string>
+    <string name="color_hue">Farbton</string>
+    <string name="color_saturation">Sättigung</string>
+    <string name="color_brightness">Helligkeit</string>
+    <string name="color_hex">Hex-Farbe</string>
 </resources>

@@ -1,18 +1,25 @@
 package org.ligi.passandroid.unittest
 
 import org.assertj.core.api.Assertions.assertThat
+import android.app.Application
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 import org.ligi.passandroid.functions.createIntent
 import org.ligi.passandroid.model.pass.Pass
 import org.ligi.passandroid.model.pass.PassImpl
 import org.ligi.passandroid.model.pass.PassLocation
 import org.mockito.Mockito.`when`
 import org.mockito.Mockito.mock
-import org.threeten.bp.ZonedDateTime
+import java.time.ZonedDateTime
 
 const val DESCRIPTIONPROBE = "descriptionprobe"
 const val LOCATIONPROBE = "locationprobe"
 
+// real Uri / Intent / org.json; plain Application so the app's Koin setup does not run
+@RunWith(RobolectricTestRunner::class)
+@Config(application = Application::class)
 class TheAddToCalendar {
 
     val pass: Pass = mock(Pass::class.java).apply {

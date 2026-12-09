@@ -184,4 +184,8 @@ Licencováno pod <b>GNU General Public License v3.0</b>. Nejsme spojeni se spole
     <string name="section_upcoming">Budoucí</string>
     <string name="section_expired_show">Minulé passy (%d)</string>
     <string name="section_expired_hide">Skrýt minulé passy (%d)</string>
+    <string name="color_hue">Odstín</string>
+    <string name="color_saturation">Sytost</string>
+    <string name="color_brightness">Jas</string>
+    <string name="color_hex">Hex barva</string>
 </resources>

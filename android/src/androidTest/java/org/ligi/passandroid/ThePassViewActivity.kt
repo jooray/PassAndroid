@@ -15,8 +15,8 @@ import org.ligi.passandroid.model.pass.PassBarCodeFormat
 import org.ligi.passandroid.model.pass.PassImpl
 import org.ligi.passandroid.model.pass.PassLocation
 import org.ligi.passandroid.ui.PassViewActivity
-import org.ligi.trulesk.TruleskActivityRule
-import org.threeten.bp.ZonedDateTime
+import org.ligi.passandroid.testutil.TruleskActivityRule
+import java.time.ZonedDateTime
 import java.util.*
 
 @TargetApi(14)

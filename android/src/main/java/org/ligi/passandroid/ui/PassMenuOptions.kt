@@ -13,11 +13,10 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
-import org.ligi.kaxt.startActivityFromClass
+import org.ligi.passandroid.ext.startActivityFromClass
 import org.ligi.passandroid.R
 import org.ligi.passandroid.Tracker
 import org.ligi.passandroid.functions.moveWithUndoSnackbar
-import org.ligi.passandroid.maps.PassbookMapsFacade
 import org.ligi.passandroid.model.PassStore
 import org.ligi.passandroid.model.Settings
 import org.ligi.passandroid.model.pass.Pass
@@ -90,7 +89,7 @@ class PassMenuOptions(val activity: Activity, val pass: Pass) : KoinComponent {
             }
 
             R.id.menu_map -> {
-                PassbookMapsFacade.startFullscreenMap(activity)
+                activity.showNavigateToLocationsDialog(pass, false)
                 return true
             }
 

@@ -49,7 +49,7 @@
             android:adjustViewBounds="true"
             tools:ignore="ContentDescription"/>
 
-    <RelativeLayout
+    <LinearLayout
             android:id="@+id/primary_field_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

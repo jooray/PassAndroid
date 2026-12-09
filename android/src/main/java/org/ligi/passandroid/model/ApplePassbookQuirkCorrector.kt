@@ -3,8 +3,8 @@ package org.ligi.passandroid.model
 import org.ligi.passandroid.Tracker
 import org.ligi.passandroid.model.pass.PassField
 import org.ligi.passandroid.model.pass.PassImpl
-import org.threeten.bp.DateTimeException
-import org.threeten.bp.ZonedDateTime
+import java.time.DateTimeException
+import java.time.ZonedDateTime
 
 class ApplePassbookQuirkCorrector(val tracker: Tracker) {
 

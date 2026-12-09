@@ -1,7 +1,7 @@
 package org.ligi.passandroid.scan.events
 
-import kotlinx.coroutines.channels.ConflatedBroadcastChannel
+import org.ligi.passandroid.functions.conflatedSharedFlow
 
 class PassScanEventChannelProvider {
-    val channel = ConflatedBroadcastChannel<PassScanEvent>()
+    val channel = conflatedSharedFlow<PassScanEvent>()
 }

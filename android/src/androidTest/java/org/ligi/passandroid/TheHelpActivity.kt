@@ -9,7 +9,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.ligi.passandroid.functions.checkThatHelpIsThere
 import org.ligi.passandroid.ui.HelpActivity
-import org.ligi.trulesk.TruleskActivityRule
+import org.ligi.passandroid.testutil.TruleskActivityRule
 
 class TheHelpActivity {
 
@@ -24,9 +24,9 @@ class TheHelpActivity {
 
     @Test
     fun test_that_help_finishes_on_home() {
-        onView(withContentDescription(R.string.abc_action_bar_up_description)).perform(click())
+        onView(withContentDescription(androidx.appcompat.R.string.abc_action_bar_up_description)).perform(click())
 
-        assertThat(rule.activity.isFinishing).isTrue
+        assertThat(rule.activity.isFinishing).isTrue()
     }
 
     @Test

@@ -17,7 +17,7 @@ import org.ligi.passandroid.model.pass.PassBarCodeFormat
 import org.ligi.passandroid.model.pass.PassBarCodeFormat.*
 import org.ligi.passandroid.model.pass.PassImpl
 import org.ligi.passandroid.ui.FullscreenBarcodeActivity
-import org.ligi.trulesk.TruleskIntentRule
+import org.ligi.passandroid.testutil.TruleskIntentRule
 import java.util.*
 
 private const val BARCODE_MESSAGE = "2323"
@@ -78,9 +78,10 @@ class TheFullscreenBarcodeActivity {
         val bitmapDrawable = viewById.drawable as BitmapDrawable
         val bitmap = bitmapDrawable.bitmap
 
-        val bitmapToTest: Bitmap = if (format === AZTEC) {
-            // not sure why - but for the decoder to pick up AZTEC it must have moar pixelz - smells like a zxing bug
-            bitmap.scale(bitmap.width * 2, bitmap.height * 2, filter = false)
+        // the app shows the code scaled up without filtering; decode it the same way, since the
+        // ZXing readers do not pick up 2D codes at one pixel per module
+        val bitmapToTest: Bitmap = if (format === QR_CODE || format === AZTEC || format === PDF_417) {
+            bitmap.scale(bitmap.width * 4, bitmap.height * 4, filter = false)
         } else {
             bitmap
         }

@@ -21,7 +21,7 @@ import org.junit.Test
 import org.ligi.passandroid.R.string.*
 import org.ligi.passandroid.ui.PassListActivity
 import org.ligi.passandroid.ui.PreferenceActivity
-import org.ligi.trulesk.TruleskIntentRule
+import org.ligi.passandroid.testutil.TruleskIntentRule
 
 @TargetApi(14)
 class TheNavigationDrawer {
@@ -47,42 +47,6 @@ class TheNavigationDrawer {
         pressBack()
 
         onView(withId(R.id.navigationView)).check(matches(not(isDisplayed())))
-    }
-
-    @Test
-    fun testBetatestClick() {
-        testThatNavigationDrawerOpens()
-        rule.screenShot("open_drawer")
-
-        intending(hasAction(ACTION_VIEW)).respondWith(ActivityResult(RESULT_CANCELED, null))
-
-        onView(withText(nav_betatest_opt_in_out)).perform(click())
-
-        intended(allOf(hasAction(ACTION_VIEW), hasData("https://play.google.com/apps/testing/org.ligi.passandroid")))
-    }
-
-    @Test
-    fun testGitHubClick() {
-        testThatNavigationDrawerOpens()
-        rule.screenShot("open_drawer")
-
-        intending(hasAction(ACTION_VIEW)).respondWith(ActivityResult(RESULT_CANCELED, null))
-
-        onView(withText(nav_github)).perform(click())
-
-        intended(allOf(hasAction(ACTION_VIEW), hasData("https://github.com/ligi/PassAndroid")))
-    }
-
-    @Test
-    fun testImproveTranslationsClick() {
-        testThatNavigationDrawerOpens()
-        rule.screenShot("open_drawer")
-
-        intending(hasAction(ACTION_VIEW)).respondWith(ActivityResult(RESULT_CANCELED, null))
-
-        onView(withText(nav_improve_translation)).perform(click())
-
-        intended(allOf(hasAction(ACTION_VIEW), hasData("https://transifex.com/projects/p/passandroid")))
     }
 
     @Test

@@ -11,7 +11,7 @@ import org.junit.Test
 import org.ligi.passandroid.model.pass.PassField
 import org.ligi.passandroid.model.pass.PassImpl
 import org.ligi.passandroid.ui.PassEditActivity
-import org.ligi.trulesk.TruleskIntentRule
+import org.ligi.passandroid.testutil.TruleskIntentRule
 import java.util.*
 
 class TheFieldListEditFragment {

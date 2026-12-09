@@ -18,8 +18,8 @@ import org.junit.Test
 import org.ligi.passandroid.functions.DEFAULT_EVENT_LENGTH_IN_HOURS
 import org.ligi.passandroid.model.pass.PassImpl
 import org.ligi.passandroid.ui.PassListActivity
-import org.ligi.trulesk.TruleskIntentRule
-import org.threeten.bp.ZonedDateTime
+import org.ligi.passandroid.testutil.TruleskIntentRule
+import java.time.ZonedDateTime
 
 class TheAddToCalendar {
 

@@ -11,7 +11,7 @@ import android.widget.ImageView
 import androidx.annotation.IdRes
 import androidx.fragment.app.commit
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import org.ligi.kaxt.doAfterEdit
+import org.ligi.passandroid.ext.doAfterEdit
 import org.ligi.passandroid.R
 import org.ligi.passandroid.databinding.EditBinding
 import org.ligi.passandroid.model.pass.BarCode
@@ -24,7 +24,7 @@ import org.ligi.passandroid.ui.edit.dialogs.showBarcodeEditDialog
 import org.ligi.passandroid.ui.edit.dialogs.showCategoryPickDialog
 import org.ligi.passandroid.ui.edit.dialogs.showColorPickDialog
 import org.ligi.passandroid.ui.pass_view_holder.EditViewHolder
-import permissions.dispatcher.ktx.constructPermissionsRequest
+import org.ligi.passandroid.ext.permissionRequest
 import java.util.*
 
 class PassEditActivity : PassAndroidActivity() {
@@ -34,6 +34,7 @@ class PassEditActivity : PassAndroidActivity() {
     private val imageEditHelper by lazy { ImageEditHelper(this, passStore) }
 
     private val passViewHelper: PassViewHelper by lazy { PassViewHelper(this) }
+    private val storagePermission = permissionRequest(Manifest.permission.READ_EXTERNAL_STORAGE)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -86,9 +87,9 @@ class PassEditActivity : PassAndroidActivity() {
             // System photo/document picker grants temporary URI permission on Android 13+
             imageEditHelper.startPick(requestCode)
         } else {
-            constructPermissionsRequest(Manifest.permission.READ_EXTERNAL_STORAGE) {
+            storagePermission.request {
                 imageEditHelper.startPick(requestCode)
-            }.launch()
+            }
         }
     }
 

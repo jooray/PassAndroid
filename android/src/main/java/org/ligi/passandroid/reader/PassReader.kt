@@ -7,7 +7,7 @@ import org.ligi.passandroid.model.pass.BarCode
 import org.ligi.passandroid.model.pass.Pass
 import org.ligi.passandroid.model.pass.PassImpl
 import org.ligi.passandroid.model.pass.PassType
-import org.threeten.bp.ZonedDateTime
+import java.time.ZonedDateTime
 import timber.log.Timber
 import java.io.File
 

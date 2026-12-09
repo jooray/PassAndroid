@@ -2,7 +2,7 @@ package org.ligi.passandroid.ui.edit.dialogs
 
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import org.ligi.kaxt.inflate
+import org.ligi.passandroid.ext.inflate
 import org.ligi.passandroid.R
 import org.ligi.passandroid.model.pass.BarCode
 import org.ligi.passandroid.model.pass.Pass

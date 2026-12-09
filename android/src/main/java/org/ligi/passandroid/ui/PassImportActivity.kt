@@ -11,16 +11,17 @@ import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.ligi.kaxt.startActivityFromClass
-import org.ligi.kaxtui.alert
+import org.ligi.passandroid.ext.startActivityFromClass
+import org.ligi.passandroid.ext.alert
 import org.ligi.passandroid.R
 import org.ligi.passandroid.databinding.ActivityImportBinding
 import org.ligi.passandroid.functions.fromURI
-import permissions.dispatcher.ktx.constructPermissionsRequest
+import org.ligi.passandroid.ext.permissionRequest
 
 class PassImportActivity : PassAndroidActivity() {
 
     private lateinit var binding: ActivityImportBinding
+    private val storagePermission = permissionRequest(Manifest.permission.READ_EXTERNAL_STORAGE)
 
     private fun resolveImportUri(): Uri? {
         intent?.data?.let { return it }
@@ -34,13 +35,9 @@ class PassImportActivity : PassAndroidActivity() {
         if (!withPermission || Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             doImport(false)
         } else {
-            constructPermissionsRequest(
-                Manifest.permission.READ_EXTERNAL_STORAGE,
-                onPermissionDenied = ::onExternalStorageDenied,
-                onNeverAskAgain = ::onExternalStorageDenied
-            ) {
+            storagePermission.request(onDenied = ::onExternalStorageDenied) {
                 doImport(true)
-            }.launch()
+            }
         }
     }
 

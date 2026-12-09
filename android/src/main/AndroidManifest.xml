@@ -3,7 +3,6 @@
           xmlns:tools="http://schemas.android.com/tools"
           android:installLocation="auto">
 
-    <uses-sdk tools:overrideLibrary="com.jakewharton.threetenabp"/>
 
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
@@ -30,14 +29,6 @@
             android:theme="@style/AppTheme"
             android:requestLegacyExternalStorage="true">
 
-        <receiver
-                android:name=".InstallListener"
-                android:permission="android.permission.INSTALL_PACKAGES"
-                android:exported="true">
-            <intent-filter>
-                <action android:name="com.android.vending.INSTALL_REFERRER"/>
-            </intent-filter>
-        </receiver>
 
         <provider
                 android:name="androidx.core.content.FileProvider"

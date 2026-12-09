@@ -15,8 +15,8 @@ import org.ligi.passandroid.model.pass.Pass
 import org.ligi.passandroid.model.pass.PassImpl
 import org.ligi.passandroid.ui.Visibility
 import org.ligi.passandroid.ui.views.TimeAndNavBar
-import org.threeten.bp.ZonedDateTime
-import org.threeten.bp.temporal.ChronoUnit
+import java.time.ZonedDateTime
+import java.time.temporal.ChronoUnit
 
 class EditViewHolder(view: CardView) : VerbosePassViewHolder(view), TimePickerDialog.OnTimeSetListener, DatePickerDialog.OnDateSetListener {
 

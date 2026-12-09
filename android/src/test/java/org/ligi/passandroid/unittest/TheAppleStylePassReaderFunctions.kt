@@ -2,9 +2,16 @@ package org.ligi.passandroid.unittest
 
 import org.assertj.core.api.Assertions.assertThat
 import org.json.JSONObject
+import android.app.Application
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 import org.ligi.passandroid.reader.getBarcodeJson
 
+// real Uri / Intent / org.json; plain Application so the app's Koin setup does not run
+@RunWith(RobolectricTestRunner::class)
+@Config(application = Application::class)
 class TheAppleStylePassReaderFunctions {
 
 

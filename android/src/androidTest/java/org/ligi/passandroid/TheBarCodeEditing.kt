@@ -10,16 +10,16 @@ import androidx.test.espresso.assertion.ViewAssertions.matches
 import androidx.test.espresso.matcher.ViewMatchers.*
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
-import com.linkedin.android.testbutler.TestButler
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.Rule
+import org.ligi.passandroid.testutil.grantPermission
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.ligi.passandroid.model.PassStore
 import org.ligi.passandroid.model.pass.PassBarCodeFormat
 import org.ligi.passandroid.model.pass.PassImpl
 import org.ligi.passandroid.ui.PassEditActivity
-import org.ligi.trulesk.TruleskActivityRule
+import org.ligi.passandroid.testutil.TruleskActivityRule
 
 @RunWith(AndroidJUnit4::class)
 class TheBarCodeEditing {
@@ -38,8 +38,8 @@ class TheBarCodeEditing {
 
         setupPass(currentPass)
 
-        TestButler.grantPermission(ApplicationProvider.getApplicationContext(), Manifest.permission.READ_EXTERNAL_STORAGE)
-        TestButler.grantPermission(ApplicationProvider.getApplicationContext(), Manifest.permission.WRITE_EXTERNAL_STORAGE)
+        grantPermission(ApplicationProvider.getApplicationContext(), Manifest.permission.READ_EXTERNAL_STORAGE)
+        grantPermission(ApplicationProvider.getApplicationContext(), Manifest.permission.WRITE_EXTERNAL_STORAGE)
 
         rule.launchActivity(null)
         closeSoftKeyboard()

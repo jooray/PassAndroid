@@ -15,7 +15,7 @@ import org.ligi.passandroid.model.pass.Pass
 import org.ligi.passandroid.ui.PassViewActivity
 import org.ligi.passandroid.ui.PassViewActivityBase
 import org.ligi.passandroid.ui.UnzipPassController
-import org.threeten.bp.ZonedDateTime
+import java.time.ZonedDateTime
 import java.io.File
 
 internal class SearchSuccessCallback(private val context: Context, private val passStore: PassStore, private val foundList: MutableList<Pass>, private val findNotificationBuilder: NotificationCompat.Builder, private val file: File, private val notifyManager: NotificationManager) : UnzipPassController.SuccessCallback {

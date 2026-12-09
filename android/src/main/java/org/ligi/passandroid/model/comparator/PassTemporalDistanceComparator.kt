@@ -1,9 +1,9 @@
 package org.ligi.passandroid.model.comparator
 
 import org.ligi.passandroid.model.pass.Pass
-import org.threeten.bp.Duration
-import org.threeten.bp.LocalDateTime
-import org.threeten.bp.ZonedDateTime
+import java.time.Duration
+import java.time.LocalDateTime
+import java.time.ZonedDateTime
 
 class PassTemporalDistanceComparator : PassByTimeComparator() {
 
