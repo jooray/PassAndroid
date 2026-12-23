@@ -16,6 +16,7 @@ import org.ligi.passandroid.model.pass.PassImpl
 import org.ligi.passandroid.reader.AppleStylePassReader
 import org.ligi.passandroid.reader.PassReader
 import java.io.File
+import java.io.IOException
 import java.util.*
 
 object PassStoreUpdateEvent
@@ -50,7 +51,10 @@ class AndroidFileSystemPassStore(
             pathForID.mkdirs()
         }
 
-        val buffer = File(pathForID, "main.json").sink().buffer()
+        // Written aside and renamed: an app killed half way through must not leave half a pass.
+        val file = File(pathForID, "main.json")
+        val temporary = File(pathForID, "main.json.tmp")
+        val buffer = temporary.sink().buffer()
 
         if (BuildConfig.DEBUG) {
             val of = com.squareup.moshi.JsonWriter.of(buffer)
@@ -61,6 +65,10 @@ class AndroidFileSystemPassStore(
         } else {
             jsonAdapter.toJson(buffer, pass as PassImpl)
             buffer.close()
+        }
+
+        if (!temporary.renameTo(file)) {
+            throw IOException("cannot replace $file")
         }
 
         passMap[pass.id] = pass
@@ -79,12 +87,15 @@ class AndroidFileSystemPassStore(
         var dirty = true
         if (file.exists()) {
             val jsonAdapter = moshi.adapter(PassImpl::class.java)
-            dirty = false
             try {
                 result = jsonAdapter.fromJson(file.source().buffer())
             } catch (ignored: JsonDataException) {
                 tracker.trackException("invalid main.json", false)
+            } catch (ignored: IOException) {
+                // cut off or not JSON at all
+                tracker.trackException("unreadable main.json", false)
             }
+            dirty = result == null
         }
 
         if (result == null && File(pathForID, "data.json").exists()) {

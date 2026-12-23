@@ -3,7 +3,7 @@ plugins {
     id 'com.google.devtools.ksp'
 }
 
-def appVersionName = "3.9.0"
+def appVersionName = "3.9.1"
 
 base {
     archivesName = "PassAndroid-NU-$appVersionName"
@@ -15,7 +15,7 @@ android {
 
     defaultConfig {
         applicationId "today.cypherpunk.passandroid.nu"
-        versionCode 390
+        versionCode 391
         versionName appVersionName
         minSdk 24
         targetSdk 36

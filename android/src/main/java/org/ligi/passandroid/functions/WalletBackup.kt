@@ -2,6 +2,8 @@ package org.ligi.passandroid.functions
 
 import android.content.Context
 import android.net.Uri
+import org.json.JSONException
+import org.json.JSONObject
 import org.ligi.passandroid.model.PassStore
 import org.ligi.passandroid.model.Settings
 import java.io.BufferedInputStream
@@ -43,7 +45,7 @@ object WalletBackup {
 
     fun importFromUri(context: Context, uri: Uri, settings: Settings, passStore: PassStore, defaultTopic: String): Int {
         val passesDir = settings.getPassesDir().apply { mkdirs() }
-        val stateDir = settings.getStateDir().apply { mkdirs() }
+        val restoredTopics = mutableMapOf<String, String>()
         val importedIds = mutableSetOf<String>()
 
         val canonicalPasses = passesDir.canonicalFile
@@ -56,8 +58,7 @@ object WalletBackup {
                     if (!entry.isDirectory && !name.contains("..")) {
                         when {
                             name == CLASSIFIER_FILE -> {
-                                val target = File(stateDir, CLASSIFIER_FILE)
-                                FileOutputStream(target).use { out -> zis.copyTo(out) }
+                                restoredTopics.putAll(readTopics(zis.readBytes()))
                             }
                             name.startsWith(PREFIX_PASSES) -> {
                                 val rel = name.removePrefix(PREFIX_PASSES)
@@ -77,11 +78,24 @@ object WalletBackup {
             }
         } ?: error("Cannot open input stream for restore URI")
 
+        // The classifier keeps its topics in memory and writes the file itself, so a file put on
+        // disk behind its back would be overwritten, and every restored pass would land in "new".
+        passStore.classifier.topicByIdMap.putAll(restoredTopics.filterKeys { it in importedIds })
+        passStore.classifier.processDataChange()
+
         (passStore.passMap as? MutableMap<*, *>)?.clear()
         passStore.syncPassStoreWithClassifier(defaultTopic)
         importedIds.forEach { passStore.getPassbookForId(it) }
         passStore.notifyChange()
         return importedIds.size
+    }
+
+    /** Topic by pass id. A backup without readable topics still restores its passes. */
+    private fun readTopics(bytes: ByteArray): Map<String, String> = try {
+        val json = JSONObject(String(bytes, Charsets.UTF_8))
+        json.keys().asSequence().associateWith { json.optString(it) }.filterValues { it.isNotEmpty() }
+    } catch (e: JSONException) {
+        emptyMap()
     }
 
     private fun addDirectoryToZip(zos: ZipOutputStream, dir: File, basePath: String) {
