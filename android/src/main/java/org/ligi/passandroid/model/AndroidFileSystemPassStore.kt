@@ -3,6 +3,7 @@ package org.ligi.passandroid.model
 import org.ligi.passandroid.functions.conflatedSharedFlow
 import android.content.Context
 import com.squareup.moshi.JsonDataException
+import com.squareup.moshi.JsonWriter
 import com.squareup.moshi.Moshi
 import okio.buffer
 import okio.sink
@@ -16,6 +17,7 @@ import org.ligi.passandroid.model.pass.PassImpl
 import org.ligi.passandroid.reader.AppleStylePassReader
 import org.ligi.passandroid.reader.PassReader
 import java.io.File
+import java.io.FileOutputStream
 import java.io.IOException
 import java.util.*
 
@@ -54,17 +56,15 @@ class AndroidFileSystemPassStore(
         // Written aside and renamed: an app killed half way through must not leave half a pass.
         val file = File(pathForID, "main.json")
         val temporary = File(pathForID, "main.json.tmp")
-        val buffer = temporary.sink().buffer()
-
-        if (BuildConfig.DEBUG) {
-            val of = com.squareup.moshi.JsonWriter.of(buffer)
-            of.indent = "  "
-            jsonAdapter.toJson(of, pass as PassImpl)
-            buffer.close()
-            of.close()
-        } else {
-            jsonAdapter.toJson(buffer, pass as PassImpl)
-            buffer.close()
+        FileOutputStream(temporary).use { out ->
+            val buffer = out.sink().buffer()
+            val writer = JsonWriter.of(buffer)
+            if (BuildConfig.DEBUG) {
+                writer.indent = "  "
+            }
+            jsonAdapter.toJson(writer, pass as PassImpl)
+            buffer.flush()
+            out.fd.sync()
         }
 
         if (!temporary.renameTo(file)) {
