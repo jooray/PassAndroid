@@ -117,6 +117,7 @@ Licenciado bajo <b>GNU General Public License v3.0</b>. Sin afiliación con Appl
   <string name="please_use_the_swipe_feature">Por favor, utilice la  función de deslizar</string>
   <string name="type">Tipo</string>
   <string name="undo">Deshacer</string>
+    <string name="pass_moved_to">Pase movido a: %s</string>
   <string name="sort_order_date_asc">Fecha Ascendente</string>
   <string name="sort_order_date_desc">Fecha Descendente</string>
   <string name="sort_order_date_type">Tipo</string>

@@ -114,6 +114,7 @@ Licensed under <b>GNU General Public License v3.0</b>. Not affiliated with Apple
     <string name="please_use_the_swipe_feature">Please use the swipe feature</string>
     <string name="type">Type</string>
     <string name="undo">Undo</string>
+    <string name="pass_moved_to">Pass moved to %s</string>
 
     <string name="sort_order_date_asc">Date Ascending</string>
     <string name="sort_order_date_desc">Date Descending</string>

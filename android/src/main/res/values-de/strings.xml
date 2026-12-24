@@ -118,6 +118,7 @@ Lizenziert unter der <b>GNU General Public License v3.0</b>. Keine Verbindung zu
   <string name="please_use_the_swipe_feature">Bitte nutze die Wischfunktion</string>
   <string name="type">Typ</string>
   <string name="undo">Rückgängig</string>
+    <string name="pass_moved_to">Pass verschoben nach: %s</string>
   <string name="sort_order_date_asc">Datum, aufsteigend</string>
   <string name="sort_order_date_desc">Datum, absteigend</string>
   <string name="sort_order_date_type">Typ</string>

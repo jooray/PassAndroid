@@ -11,7 +11,7 @@ fun moveWithUndoSnackbar(passClassifier: PassClassifier, pass: Pass, topic: Stri
     val oldTopic = passClassifier.getTopic(pass, "")
 
     val anchor: View = activity.findViewById(R.id.fab_add_pass) ?: activity.findViewById(android.R.id.content)
-    Snackbar.make(anchor, "Pass moved to $topic", Snackbar.LENGTH_LONG)
+    Snackbar.make(anchor, activity.getString(R.string.pass_moved_to, topic), Snackbar.LENGTH_LONG)
             .setAction(R.string.undo) { passClassifier.moveToTopic(pass, oldTopic) }
             .show()
     passClassifier.moveToTopic(pass, topic)

@@ -114,6 +114,7 @@ Licencované pod <b>GNU General Public License v3.0</b>. Nie sme spojení so spo
     <string name="please_use_the_swipe_feature">Použi potiahnutie prstom</string>
     <string name="type">Typ</string>
     <string name="undo">Späť</string>
+    <string name="pass_moved_to">Pass presunutý do: %s</string>
     <string name="sort_order_date_asc">Dátum vzostupne</string>
     <string name="sort_order_date_desc">Dátum zostupne</string>
     <string name="sort_order_date_type">Typ</string>
