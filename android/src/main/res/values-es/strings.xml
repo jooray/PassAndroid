@@ -184,4 +184,11 @@ Licenciado bajo <b>GNU General Public License v3.0</b>. Sin afiliación con Appl
   <string name="section_upcoming">Próximos</string>
   <string name="section_expired_show">Pases caducados (%d)</string>
   <string name="section_expired_hide">Ocultar pases caducados (%d)</string>
+  <string name="take_photo">Hacer una foto</string>
+  <string name="take_photo_subtitle">Fotografía una entrada o una pantalla y su código QR o de barras se redibuja</string>
+  <string name="no_camera_app_found">No se encontró ninguna app de cámara</string>
+  <string name="photo">Foto</string>
+  <string name="photo_mode_with_code">Foto + código</string>
+  <string name="photo_mode_code">Solo código</string>
+  <string name="photo_mode_original">Solo foto</string>
 </resources>

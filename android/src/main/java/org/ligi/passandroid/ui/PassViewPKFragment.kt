@@ -28,6 +28,7 @@ class PassViewPKFragment : Fragment() {
     private val passViewHelper by lazy { PassViewHelper(requireActivity()) }
     internal val passStore: PassStore by inject()
     lateinit var pass: Pass
+    private val photoViewModes by lazy { PhotoViewModes(passStore) }
 
     private fun processImage(view: ImageView, name: String, pass: Pass) {
         val bitmap = pass.getBitmap(passStore, name)
@@ -80,6 +81,7 @@ class PassViewPKFragment : Fragment() {
         processImage(root.findViewById(R.id.footer_img_view), PassBitmapDefinitions.BITMAP_FOOTER, pass)
         processImage(root.findViewById(R.id.thumbnail_img_view), PassBitmapDefinitions.BITMAP_THUMBNAIL, pass)
         processImage(root.findViewById(R.id.strip_img_view), PassBitmapDefinitions.BITMAP_STRIP, pass)
+        photoViewModes.show(root, pass)
 
 
         val backStrBuilder = StringBuilder()

@@ -189,4 +189,11 @@ Licencováno pod <b>GNU General Public License v3.0</b>. Nejsme spojeni se spole
     <string name="color_saturation">Sytost</string>
     <string name="color_brightness">Jas</string>
     <string name="color_hex">Hex barva</string>
+    <string name="take_photo">Vyfotit</string>
+    <string name="take_photo_subtitle">Vyfoť lístek nebo obrazovku, QR či čárový kód se překreslí</string>
+    <string name="no_camera_app_found">Nenalezena žádná aplikace fotoaparátu</string>
+    <string name="photo">Fotka</string>
+    <string name="photo_mode_with_code">Fotka + kód</string>
+    <string name="photo_mode_code">Jen kód</string>
+    <string name="photo_mode_original">Jen fotka</string>
 </resources>

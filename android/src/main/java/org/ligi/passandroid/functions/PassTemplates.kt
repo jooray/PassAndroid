@@ -35,7 +35,7 @@ fun createAndAddEmptyPass(passStore: PassStore, resources: Resources): Pass {
     return pass
 }
 
-fun createPassForImageImport(resources: Resources, customTitle: String? = null): Pass {
+fun createPassForImageImport(resources: Resources, customTitle: String? = null): PassImpl {
     return createBasePass().apply {
         description = customTitle?.takeIf { it.isNotBlank() } ?: resources.getString(R.string.image_import)
 

@@ -9,6 +9,8 @@ description: |
 
   Browse your wallet in Dark Mode, and when you open a pass or fullscreen barcode, PassAndroid-NU switches to Light Mode at maximum screen brightness so gate scanners read codes on the first try.
 
+  Photograph a ticket or a screen, and the QR code or barcode in it is redrawn sharply in its place.
+
   Supports .pkpass files, multi-pass .pkpasses bundles, .espass files, PDFs (rendered on a white background), images, Android Share Target (ACTION_SEND), UTF-8 barcode encoding (QR, Aztec, PDF417, Code 39, Code 128), and offline ZIP backup and restore.
 tags:
     - passes
@@ -26,4 +28,4 @@ images:
     - ./website/img/screen-list.webp
     - ./website/img/screen-add.webp
     - ./website/img/screen-drawer.webp
-release_notes: ./RELEASE_NOTES_3.9.1.md
+release_notes: ./RELEASE_NOTES_3.10.0.md

@@ -5,6 +5,7 @@
     tools:showIn="@layout/pass_view_extra_data">
 
     <LinearLayout
+        android:id="@+id/barcode_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_horizontal"

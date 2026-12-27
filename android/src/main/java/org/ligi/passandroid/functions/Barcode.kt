@@ -12,8 +12,8 @@ import timber.log.Timber
 import java.util.*
 
 
-fun generateBitmapDrawable(resources: Resources, data: String, type: PassBarCodeFormat): BitmapDrawable? {
-    val bitmap = generateBarCodeBitmap(data, type) ?: return null
+fun generateBitmapDrawable(resources: Resources, data: String, type: PassBarCodeFormat, encoding: String? = null): BitmapDrawable? {
+    val bitmap = generateBarCodeBitmap(data, type, encoding) ?: return null
 
     return BitmapDrawable(resources, bitmap).apply {
         isFilterBitmap = false
@@ -22,14 +22,14 @@ fun generateBitmapDrawable(resources: Resources, data: String, type: PassBarCode
 }
 
 @VisibleForTesting
-fun generateBarCodeBitmap(data: String, type: PassBarCodeFormat): Bitmap? {
+fun generateBarCodeBitmap(data: String, type: PassBarCodeFormat, encoding: String? = null): Bitmap? {
 
     if (data.isEmpty()) {
         return null
     }
 
     try {
-        val matrix = getBitMatrix(data, type)
+        val matrix = getBitMatrix(data, type, encoding)
         val is1D = matrix.height == 1
 
         // generate an image from the byte matrix
@@ -63,9 +63,9 @@ fun generateBarCodeBitmap(data: String, type: PassBarCodeFormat): Bitmap? {
 
 }
 
-@VisibleForTesting
-fun getBitMatrix(data: String, type: PassBarCodeFormat): BitMatrix {
-    val hints = if (data.any { it.code > 127 }) {
+fun getBitMatrix(data: String, type: PassBarCodeFormat, encoding: String? = null): BitMatrix {
+    // with an explicit encoding the code gets no character set marker, only the bytes
+    val hints = if (encoding == null && data.any { it.code > 127 }) {
         mapOf(EncodeHintType.CHARACTER_SET to "UTF-8")
     } else {
         emptyMap()

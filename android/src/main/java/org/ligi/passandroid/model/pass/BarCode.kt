@@ -16,6 +16,12 @@ class BarCode(val format: PassBarCodeFormat?, val message: String? = UUID.random
     val tracker: Tracker by inject ()
     var alternativeText: String? = null
 
+    /**
+     * "ISO-8859-1" when each character of the message is one byte of a code with binary content, as
+     * on some rail tickets. Such a code is drawn from exactly these bytes. Null means text.
+     */
+    var encoding: String? = null
+
     fun getBitmap(resources: Resources): BitmapDrawable? {
         if (message == null) {
             // no message -> no barcode
@@ -26,10 +32,10 @@ class BarCode(val format: PassBarCodeFormat?, val message: String? = UUID.random
         if (format == null) {
             Timber.w("Barcode format is null - fallback to QR")
             tracker.trackException("Barcode format is null - fallback to QR", false)
-            return generateBitmapDrawable(resources, message, PassBarCodeFormat.QR_CODE)
+            return generateBitmapDrawable(resources, message, PassBarCodeFormat.QR_CODE, encoding)
         }
 
-        return generateBitmapDrawable(resources, message, format)
+        return generateBitmapDrawable(resources, message, format, encoding)
 
     }
 

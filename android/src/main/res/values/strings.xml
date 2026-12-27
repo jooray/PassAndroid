@@ -208,4 +208,11 @@ Licensed under <b>GNU General Public License v3.0</b>. Not affiliated with Apple
     <string name="color_saturation">Saturation</string>
     <string name="color_brightness">Brightness</string>
     <string name="color_hex">Hex color</string>
+    <string name="take_photo">Take a Photo</string>
+    <string name="take_photo_subtitle">Photograph a ticket or a screen, its QR or barcode is redrawn</string>
+    <string name="no_camera_app_found">No camera app found</string>
+    <string name="photo">Photo</string>
+    <string name="photo_mode_with_code">Photo + code</string>
+    <string name="photo_mode_code">Code only</string>
+    <string name="photo_mode_original">Photo only</string>
 </resources>

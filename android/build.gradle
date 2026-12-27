@@ -3,7 +3,7 @@ plugins {
     id 'com.google.devtools.ksp'
 }
 
-def appVersionName = "3.9.1"
+def appVersionName = "3.10.0"
 
 base {
     archivesName = "PassAndroid-NU-$appVersionName"
@@ -15,7 +15,7 @@ android {
 
     defaultConfig {
         applicationId "today.cypherpunk.passandroid.nu"
-        versionCode 391
+        versionCode 3100
         versionName appVersionName
         minSdk 24
         targetSdk 36
@@ -105,6 +105,10 @@ dependencies {
     ksp 'com.squareup.moshi:moshi-kotlin-codegen:1.15.2'
 
     implementation 'com.google.zxing:core:3.5.4'
+    // finds codes in photos; the camera classes are only for live scanning
+    implementation('io.github.zxing-cpp:android:3.2.2') {
+        exclude group: 'androidx.camera'
+    }
     implementation 'net.lingala.zip4j:zip4j:2.12.0'
     implementation 'com.jakewharton.timber:timber:5.0.1'
 

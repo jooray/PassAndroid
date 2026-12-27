@@ -30,6 +30,9 @@ interface Pass {
 
     var barCode: BarCode?
 
+    /** Where the bar code is in the strip image, if that is a photo of it, see [org.ligi.passandroid.functions.PhotoCode]. */
+    val codeCorners: List<Float>?
+
     val webServiceURL: String?
 
     val authToken: String?

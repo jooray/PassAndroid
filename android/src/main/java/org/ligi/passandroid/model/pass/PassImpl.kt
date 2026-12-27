@@ -24,6 +24,8 @@ class PassImpl(override val id: String) : Pass {
 
     override var barCode: BarCode? = null
 
+    override var codeCorners: List<Float>? = null
+
     @field:[HexColor]
     override var accentColor: Int = 0
 

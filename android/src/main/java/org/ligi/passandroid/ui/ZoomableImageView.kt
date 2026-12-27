@@ -4,6 +4,7 @@ import android.animation.ValueAnimator
 import android.content.Context
 import android.graphics.Matrix
 import android.graphics.RectF
+import android.graphics.drawable.Drawable
 import android.util.AttributeSet
 import android.view.GestureDetector
 import android.view.MotionEvent
@@ -80,8 +81,8 @@ class ZoomableImageView @JvmOverloads constructor(
         scaleType = ScaleType.MATRIX
     }
 
-    override fun setImageBitmap(bm: android.graphics.Bitmap?) {
-        super.setImageBitmap(bm)
+    override fun setImageDrawable(drawable: Drawable?) {
+        super.setImageDrawable(drawable)
         resetZoom()
     }
 

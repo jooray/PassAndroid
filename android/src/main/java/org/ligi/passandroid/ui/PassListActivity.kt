@@ -14,6 +14,7 @@ import android.view.View
 import android.view.View.GONE
 import android.view.View.VISIBLE
 import androidx.activity.OnBackPressedCallback
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.core.view.GravityCompat
 import androidx.lifecycle.lifecycleScope
@@ -28,6 +29,7 @@ import org.ligi.passandroid.ext.startActivityFromClass
 import org.ligi.passandroid.ext.startActivityFromURL
 import org.ligi.passandroid.R
 import org.ligi.passandroid.databinding.PassListBinding
+import org.ligi.passandroid.functions.CameraPhoto
 import org.ligi.passandroid.functions.WalletBackup
 import org.ligi.passandroid.functions.createAndAddEmptyPass
 import org.ligi.passandroid.model.PassStoreProjection
@@ -49,6 +51,23 @@ class PassListActivity : PassAndroidActivity() {
     private val storagePermission = permissionRequest(Manifest.permission.READ_EXTERNAL_STORAGE)
 
     private val adapter by lazy { PassTopicFragmentPagerAdapter(passStore.classifier, supportFragmentManager) }
+
+    private val takePhoto = registerForActivityResult(ActivityResultContracts.TakePicture()) { taken ->
+        val photo = if (taken) CameraPhoto.taken(this) else null
+        if (photo != null) {
+            startActivity(Intent(this, PassImportActivity::class.java).setData(photo))
+        } else {
+            CameraPhoto.delete(this)
+        }
+    }
+
+    private fun onTakePhotoClick() {
+        try {
+            takePhoto.launch(CameraPhoto.prepare(this))
+        } catch (e: ActivityNotFoundException) {
+            Snackbar.make(binding.fabAddPass, R.string.no_camera_app_found, Snackbar.LENGTH_LONG).show()
+        }
+    }
 
     private fun showDeniedFor() {
         Snackbar.make(binding.fabAddPass, R.string.error_no_permission_msg, Snackbar.LENGTH_LONG).show()
@@ -226,6 +245,11 @@ class PassListActivity : PassAndroidActivity() {
         sheetView.findViewById<View>(R.id.sheet_action_open_file).setOnClickListener {
             sheetDialog.dismiss()
             onAddOpenFileClick()
+        }
+
+        sheetView.findViewById<View>(R.id.sheet_action_take_photo).setOnClickListener {
+            sheetDialog.dismiss()
+            onTakePhotoClick()
         }
 
         sheetView.findViewById<View>(R.id.sheet_action_create_pass).setOnClickListener {

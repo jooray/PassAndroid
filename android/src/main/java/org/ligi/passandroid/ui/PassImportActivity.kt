@@ -15,6 +15,7 @@ import org.ligi.passandroid.ext.startActivityFromClass
 import org.ligi.passandroid.ext.alert
 import org.ligi.passandroid.R
 import org.ligi.passandroid.databinding.ActivityImportBinding
+import org.ligi.passandroid.functions.CameraPhoto
 import org.ligi.passandroid.functions.fromURI
 import org.ligi.passandroid.ext.permissionRequest
 
@@ -124,6 +125,12 @@ class PassImportActivity : PassAndroidActivity() {
         setContentView(binding.root)
 
         doImportWithPermissionCheck(false)
+    }
+
+    override fun onDestroy() {
+        // the pass has its own copy by now
+        if (isFinishing && CameraPhoto.isCameraPhoto(this, intent)) CameraPhoto.delete(this)
+        super.onDestroy()
     }
 
     private fun onExternalStorageDenied() {

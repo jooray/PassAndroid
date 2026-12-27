@@ -37,6 +37,10 @@ class ImageEditHelper(private val context: Activity, private val passStore: Pass
             val destinationFile = File(passStore.getPathForID(pass.id), name + PassImpl.FILETYPE_IMAGES)
             context.contentResolver.openInputStream(uri)?.use { input ->
                 destinationFile.outputStream().use { input.copyTo(it) }
+                if (name == PassBitmapDefinitions.BITMAP_STRIP) {
+                    // another picture, the code is not in it
+                    (pass as? PassImpl)?.codeCorners = null
+                }
             }
         } catch (e: IOException) {
             Timber.w(e, "could not copy picked image")

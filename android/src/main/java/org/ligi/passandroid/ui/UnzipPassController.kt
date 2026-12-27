@@ -2,7 +2,6 @@ package org.ligi.passandroid.ui
 
 import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.pdf.PdfRenderer
@@ -19,7 +18,9 @@ import org.ligi.passandroid.R
 import org.ligi.passandroid.Tracker
 import org.ligi.passandroid.functions.createPassForImageImport
 import org.ligi.passandroid.functions.createPassForPDFImport
+import org.ligi.passandroid.functions.findCodeInPhoto
 import org.ligi.passandroid.functions.readJSONSafely
+import org.ligi.passandroid.functions.readPhoto
 import org.ligi.passandroid.model.InputStreamWithSource
 import org.ligi.passandroid.model.PassStore
 import org.ligi.passandroid.model.Settings
@@ -154,16 +155,19 @@ object UnzipPassController : KoinComponent {
                     }
                 }
 
-                val bitmap = BitmapFactory.decodeFile(spec.zipFileString)
+                val photo = readPhoto(File(spec.zipFileString))
                 val resources = spec.context.resources
 
-                if (bitmap != null) {
-                    bitmap.recycle()
+                if (photo != null) {
                     val imagePass = createPassForImageImport(resources, spec.displayName)
                     val pathForID = spec.passStore.getPathForID(imagePass.id)
                     pathForID.mkdirs()
 
-                    File(spec.zipFileString).copyTo(File(pathForID, "strip.png"), overwrite = true)
+                    photo.writeTo(File(pathForID, "strip.png"), File(spec.zipFileString))
+                    findCodeInPhoto(photo.bitmap)?.let {
+                        imagePass.barCode = it.barCode
+                        imagePass.codeCorners = it.corners
+                    }
 
                     spec.passStore.save(imagePass)
                     spec.passStore.classifier.moveToTopic(imagePass, defaultTopic)

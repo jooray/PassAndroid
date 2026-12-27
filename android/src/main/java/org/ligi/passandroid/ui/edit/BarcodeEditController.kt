@@ -18,7 +18,7 @@ import org.ligi.passandroid.ui.BarcodeUIController
 import org.ligi.passandroid.ui.PassViewHelper
 import java.util.*
 
-class BarcodeEditController(private val rootView: View, internal val context: AppCompatActivity, barCode: BarCode) {
+class BarcodeEditController(private val rootView: View, internal val context: AppCompatActivity, private val barCode: BarCode) {
     private var alternativeMessageInput: AppCompatEditText
     private var messageInput: AppCompatEditText
     private var barcodeFormat: PassBarCodeFormat?
@@ -113,6 +113,9 @@ class BarcodeEditController(private val rootView: View, internal val context: Ap
         val newAlternativeText = alternativeMessageInput.text.toString()
         if (newAlternativeText.isNotEmpty()) {
             alternativeText = newAlternativeText
+        }
+        if (message == barCode.message) {
+            encoding = barCode.encoding
         }
     }
 }

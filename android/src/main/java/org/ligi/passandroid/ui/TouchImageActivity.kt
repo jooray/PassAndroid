@@ -1,10 +1,12 @@
 package org.ligi.passandroid.ui
 
 import android.graphics.Color
+import android.graphics.drawable.Drawable
 import android.os.Bundle
 import android.view.MenuItem
 import android.view.WindowManager
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.graphics.drawable.toDrawable
 
 class TouchImageActivity : PassAndroidActivity() {
 
@@ -13,11 +15,14 @@ class TouchImageActivity : PassAndroidActivity() {
         delegate.localNightMode = AppCompatDelegate.MODE_NIGHT_NO
         super.onCreate(savedInstanceState)
 
-        val bitmap = intent.getStringExtra("IMAGE")?.let { imageFromExtra ->
-            passStore.currentPass?.getBitmap(passStore, imageFromExtra)
+        val pass = passStore.currentPass
+        val image: Drawable? = when (val name = intent.getStringExtra("IMAGE")) {
+            null -> null
+            PHOTO_WITH_CODE -> pass?.let { PhotoWithCodeDrawable.of(it, passStore) }
+            else -> pass?.getBitmap(passStore, name)?.toDrawable(resources)
         }
 
-        if (bitmap == null) {
+        if (image == null) {
             finish()
             return
         }
@@ -30,7 +35,7 @@ class TouchImageActivity : PassAndroidActivity() {
 
         val imageView = ZoomableImageView(this).apply {
             setBackgroundColor(Color.WHITE)
-            setImageBitmap(bitmap)
+            setImageDrawable(image)
         }
 
         setContentView(imageView)
@@ -43,5 +48,10 @@ class TouchImageActivity : PassAndroidActivity() {
             true
         }
         else -> super.onOptionsItemSelected(item)
+    }
+
+    companion object {
+        /** Value of the IMAGE extra for the strip image with the code drawn over it. */
+        const val PHOTO_WITH_CODE = "photo_with_code"
     }
 }

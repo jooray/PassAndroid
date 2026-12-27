@@ -18,6 +18,7 @@ It uses its own application ID (`today.cypherpunk.passandroid.nu`), so you can i
 - **Material 3 Boarding Stub UI:** Dark Mode for everyday browsing and a clean Light Mode twin, with a new adaptive launcher icon.
 - **Automatic Scan Mode:** Opening any pass, fullscreen barcode, or zoomed PDF/image switches to Light Mode at maximum screen brightness so optical scanners read codes reliably.
 - **Wide format support:** Opens `.pkpass`, multi-pass `.pkpasses` bundles, `.espass`, PDFs (rendered on a white background), and images, and acts as an Android Share Target (`ACTION_SEND`).
+- **Passes from photos:** Photograph a ticket or a screen (or import a picture). A QR code or barcode in it is recognised on the device and redrawn sharply in its place; you can switch between the photo with the redrawn code, the code alone, and the original photo.
 - **Barcodes:** QR, Aztec, PDF417, Code 39, and Code 128 with UTF-8 character encoding and full-width barcode sizing.
 - **Offline ZIP Backup & Restore:** Export all passes and categories into a single ZIP file via Android's Storage Access Framework and restore them on another phone offline.
 - **Android 13–15 fixes:** Fixes storage permission errors, ViewPager2 view-lookup bugs, file-sharing URI permissions, and stream leaks present in older upstream builds.

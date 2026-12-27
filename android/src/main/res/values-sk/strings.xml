@@ -189,4 +189,11 @@ Licencované pod <b>GNU General Public License v3.0</b>. Nie sme spojení so spo
     <string name="color_saturation">Sýtosť</string>
     <string name="color_brightness">Jas</string>
     <string name="color_hex">Hex farba</string>
+    <string name="take_photo">Odfotiť</string>
+    <string name="take_photo_subtitle">Odfoť lístok alebo obrazovku, QR či čiarový kód sa prekreslí</string>
+    <string name="no_camera_app_found">Nenašla sa žiadna aplikácia fotoaparátu</string>
+    <string name="photo">Fotka</string>
+    <string name="photo_mode_with_code">Fotka + kód</string>
+    <string name="photo_mode_code">Iba kód</string>
+    <string name="photo_mode_original">Iba fotka</string>
 </resources>

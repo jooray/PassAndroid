@@ -13,3 +13,6 @@
 # readable stack traces
 -keepattributes SourceFile,LineNumberTable
 -renamesourcefileattribute SourceFile
+
+# zxing-cpp can also read live camera images, which is not used here
+-dontwarn androidx.camera.core.ImageProxy
