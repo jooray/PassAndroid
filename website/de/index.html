@@ -113,7 +113,7 @@
   .bars i.w { width: 6px; }
 
   .grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
     margin: 24px 0 48px;
   }
   @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
@@ -127,9 +127,9 @@
   .shots { margin: 8px 0 48px; }
   .shots h2 { font-size: 22px; font-weight: 800; margin-bottom: 18px; }
   .shots-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
   }
-  @media (max-width: 780px) { .shots-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 780px) { .shots-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
   .shot {
     background: var(--surface); border: 1px solid var(--outline);
     border-radius: var(--radius); padding: 12px; display: flex; flex-direction: column; gap: 10px;
@@ -250,6 +250,10 @@
       <p>Öffnet <code>.pkpass</code>-Dateien, Mehrfach-Pakete <code>.pkpasses</code>, <code>.espass</code> sowie PDFs (auf weißem Hintergrund) und Bilder. Erzeugt QR, Aztec, PDF417, Code 39 und Code 128.</p>
     </div>
     <div class="card">
+      <h3>Ein Pass aus einem Foto</h3>
+      <p>Fotografiere ein Papierticket oder einen anderen Bildschirm. Die App findet den QR- oder Barcode im Bild und zeichnet ihn an derselben Stelle neu, scharf genug für den Scanner. Du kannst auch nur den Code oder das Originalfoto anzeigen. Das klappt auch mit Screenshots.</p>
+    </div>
+    <div class="card">
       <h3>Lokale Daten und Backup</h3>
       <p>Alle Pässe bleiben auf deinem Gerät, ohne Google Play Services oder Telemetrie. Exportiere deine gesamte Wallet als ZIP-Datei und stelle sie offline auf einem neuen Smartphone wieder her.</p>
     </div>
@@ -263,8 +267,12 @@
         <figcaption>Die Passliste im Dark Mode</figcaption>
       </figure>
       <figure class="shot">
-        <img src="../img/screen-add.webp" alt=".pkpass, .pkpasses, .espass, PDF importieren oder lokal erstellen" loading="lazy" width="600" height="1313">
-        <figcaption>.pkpass, .pkpasses, .espass, PDF importieren oder lokal erstellen</figcaption>
+        <img src="../img/screen-add.webp?v=3.10.0" alt="Datei öffnen, Foto aufnehmen oder eigenen Pass erstellen" loading="lazy" width="600" height="1313">
+        <figcaption>Datei öffnen, Foto aufnehmen oder eigenen Pass erstellen</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="../img/screen-photo.webp" alt="Ein fotografiertes Ticket mit neu gezeichnetem Code" loading="lazy" width="600" height="1313">
+        <figcaption>Ein fotografiertes Ticket mit neu gezeichnetem Code</figcaption>
       </figure>
       <figure class="shot">
         <img src="../img/screen-drawer.webp" alt="Offline-ZIP-Backup, Wiederherstellung und Einstellungen" loading="lazy" width="600" height="1313">

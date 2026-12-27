@@ -113,7 +113,7 @@
   .bars i.w { width: 6px; }
 
   .grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
     margin: 24px 0 48px;
   }
   @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
@@ -127,9 +127,9 @@
   .shots { margin: 8px 0 48px; }
   .shots h2 { font-size: 22px; font-weight: 800; margin-bottom: 18px; }
   .shots-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
   }
-  @media (max-width: 780px) { .shots-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 780px) { .shots-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
   .shot {
     background: var(--surface); border: 1px solid var(--outline);
     border-radius: var(--radius); padding: 12px; display: flex; flex-direction: column; gap: 10px;
@@ -250,6 +250,10 @@
       <p>Otevírá soubory <code>.pkpass</code>, balíky více lístků <code>.pkpasses</code>, <code>.espass</code> i PDF (vykreslené na bílém pozadí) a obrázky. Podporuje kódy QR, Aztec, PDF417, Code 39 a Code 128.</p>
     </div>
     <div class="card">
+      <h3>Pass z fotky</h3>
+      <p>Vyfoť papírový lístek nebo jinou obrazovku. Aplikace na fotce najde QR nebo čárový kód a na stejné místo ho nakreslí znovu, ostrý a čitelný pro čtečku. Zobrazit si můžeš i samotný kód nebo původní fotku. Funguje to i se screenshoty.</p>
+    </div>
+    <div class="card">
       <h3>Lokální data a záloha</h3>
       <p>Všechny lístky zůstávají v zařízení bez Google Play Services a analytiky. Celou peněženku můžeš offline zazálohovat do jednoho ZIP souboru a obnovit na novém telefonu.</p>
     </div>
@@ -263,8 +267,12 @@
         <figcaption>Seznam lístků v tmavém režimu</figcaption>
       </figure>
       <figure class="shot">
-        <img src="../img/screen-add.webp" alt="Import .pkpass, .pkpasses, .espass, PDF nebo vlastní lístek" loading="lazy" width="600" height="1313">
-        <figcaption>Import .pkpass, .pkpasses, .espass, PDF nebo vlastní lístek</figcaption>
+        <img src="../img/screen-add.webp?v=3.10.0" alt="Otevři soubor, vyfoť lístek nebo si vytvoř vlastní pass" loading="lazy" width="600" height="1313">
+        <figcaption>Otevři soubor, vyfoť lístek nebo si vytvoř vlastní pass</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="../img/screen-photo.webp" alt="Vyfocený lístek s překresleným kódem" loading="lazy" width="600" height="1313">
+        <figcaption>Vyfocený lístek s překresleným kódem</figcaption>
       </figure>
       <figure class="shot">
         <img src="../img/screen-drawer.webp" alt="Offline ZIP záloha, obnova a nastavení" loading="lazy" width="600" height="1313">

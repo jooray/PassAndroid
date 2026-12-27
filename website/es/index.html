@@ -113,7 +113,7 @@
   .bars i.w { width: 6px; }
 
   .grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
     margin: 24px 0 48px;
   }
   @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
@@ -127,9 +127,9 @@
   .shots { margin: 8px 0 48px; }
   .shots h2 { font-size: 22px; font-weight: 800; margin-bottom: 18px; }
   .shots-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
   }
-  @media (max-width: 780px) { .shots-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 780px) { .shots-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
   .shot {
     background: var(--surface); border: 1px solid var(--outline);
     border-radius: var(--radius); padding: 12px; display: flex; flex-direction: column; gap: 10px;
@@ -250,6 +250,10 @@
       <p>Abre archivos <code>.pkpass</code>, paquetes <code>.pkpasses</code>, <code>.espass</code>, además de PDF (sobre fondo blanco) e imágenes. Genera códigos QR, Aztec, PDF417, Code 39 y Code 128.</p>
     </div>
     <div class="card">
+      <h3>Un pase a partir de una foto</h3>
+      <p>Haz una foto a una entrada en papel o a otra pantalla. La app encuentra el código QR o de barras y lo vuelve a dibujar en el mismo sitio, nítido para el lector. También puedes ver solo el código o la foto original. Funciona también con capturas de pantalla.</p>
+    </div>
+    <div class="card">
       <h3>Almacenamiento local y copia ZIP</h3>
       <p>Todos los pases permanecen en tu dispositivo, sin Google Play Services ni analíticas. Puedes exportar la cartera completa a un archivo ZIP y restaurarla sin conexión en otro teléfono.</p>
     </div>
@@ -263,8 +267,12 @@
         <figcaption>La lista de pases en modo oscuro</figcaption>
       </figure>
       <figure class="shot">
-        <img src="../img/screen-add.webp" alt="Importa .pkpass, .pkpasses, .espass, PDF o crea uno local" loading="lazy" width="600" height="1313">
-        <figcaption>Importa .pkpass, .pkpasses, .espass, PDF o crea uno local</figcaption>
+        <img src="../img/screen-add.webp?v=3.10.0" alt="Abre un archivo, haz una foto o crea tu propio pase" loading="lazy" width="600" height="1313">
+        <figcaption>Abre un archivo, haz una foto o crea tu propio pase</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="../img/screen-photo.webp" alt="Una entrada fotografiada con el código redibujado" loading="lazy" width="600" height="1313">
+        <figcaption>Una entrada fotografiada con el código redibujado</figcaption>
       </figure>
       <figure class="shot">
         <img src="../img/screen-drawer.webp" alt="Copia ZIP sin conexión, restauración y ajustes" loading="lazy" width="600" height="1313">

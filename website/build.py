@@ -27,12 +27,15 @@ LOCALES = {
         "f2_p": "Opens <code>.pkpass</code> files, multi-pass <code>.pkpasses</code> bundles, <code>.espass</code> files, plus PDFs (rendered on a white background) and images. Generates QR, Aztec, PDF417, Code 39, and Code 128 barcodes.",
         "f3_h": "Local storage and backup",
         "f3_p": "All passes stay on your phone, free of Google Play Services and analytics. Export your entire wallet to a single ZIP file and restore it on a new device offline.",
+        "f4_h": "A pass from a photo",
+        "f4_p": "Photograph a paper ticket or another screen. The app finds the QR code or barcode in the picture and draws it again, sharp enough to scan, in the same place. You can also show just the code or the original photo. It works with screenshots too.",
         "sup_h": "Support PassAndroid-NU",
         "sup_p": "PassAndroid-NU is free GPLv3 software funded by its users. If it helped you at an airport gate or venue door, you can chip in with EUR, USD, or Bitcoin Lightning sats.",
         "shots_h": "Screenshots",
         "shot1_cap": "The list of passes in dark mode",
-        "shot2_cap": "Import .pkpass, .pkpasses, .espass, PDF, or create locally",
+        "shot2_cap": "Open a file, take a photo, or create your own pass",
         "shot3_cap": "Offline ZIP backup, restore, and settings",
+        "shot4_cap": "A photographed ticket with its code redrawn",
         "footer_fork": "Forked from",
         "footer_support": "Support project",
     },
@@ -60,12 +63,15 @@ LOCALES = {
         "f2_p": "Otvára súbory <code>.pkpass</code>, balíky viacerých lístkov <code>.pkpasses</code>, <code>.espass</code>, aj PDF (vykreslené na bielom pozadí) a obrázky. Podporuje kódy QR, Aztec, PDF417, Code 39 a Code 128.",
         "f3_h": "Lokálne dáta a záloha",
         "f3_p": "Všetky lístky ostávajú v zariadení bez Google Play Services a analytiky. Celú peňaženku vieš offline zálohovať do jedného ZIP súboru a obnoviť na novom telefóne.",
+        "f4_h": "Pass z fotky",
+        "f4_p": "Odfoť papierový lístok alebo inú obrazovku. Appka na fotke nájde QR či čiarový kód a na to isté miesto ho nakreslí nanovo, ostrý a čitateľný pre skener. Zobraziť si môžeš aj samotný kód alebo pôvodnú fotku. Funguje to aj so screenshotmi.",
         "sup_h": "Podporiť PassAndroid-NU",
         "sup_p": "PassAndroid-NU je slobodný softvér pod licenciou GPLv3 financovaný používateľmi. Ak ti ušetril čas na letisku alebo pri vstupe, môžeš prispieť v EUR, USD alebo v satoshi cez Bitcoin Lightning.",
         "shots_h": "Screenshoty",
         "shot1_cap": "Zoznam lístkov v tmavom režime",
-        "shot2_cap": "Import .pkpass, .pkpasses, .espass, PDF alebo vlastný lístok",
+        "shot2_cap": "Otvor súbor, odfoť lístok alebo si vytvor vlastný pass",
         "shot3_cap": "Offline ZIP záloha, obnova a nastavenia",
+        "shot4_cap": "Odfotený lístok s prekresleným kódom",
         "footer_fork": "Fork projektu",
         "footer_support": "Podporiť projekt",
     },
@@ -93,12 +99,15 @@ LOCALES = {
         "f2_p": "Otevírá soubory <code>.pkpass</code>, balíky více lístků <code>.pkpasses</code>, <code>.espass</code> i PDF (vykreslené na bílém pozadí) a obrázky. Podporuje kódy QR, Aztec, PDF417, Code 39 a Code 128.",
         "f3_h": "Lokální data a záloha",
         "f3_p": "Všechny lístky zůstávají v zařízení bez Google Play Services a analytiky. Celou peněženku můžeš offline zazálohovat do jednoho ZIP souboru a obnovit na novém telefonu.",
+        "f4_h": "Pass z fotky",
+        "f4_p": "Vyfoť papírový lístek nebo jinou obrazovku. Aplikace na fotce najde QR nebo čárový kód a na stejné místo ho nakreslí znovu, ostrý a čitelný pro čtečku. Zobrazit si můžeš i samotný kód nebo původní fotku. Funguje to i se screenshoty.",
         "sup_h": "Podpořit PassAndroid-NU",
         "sup_p": "PassAndroid-NU je svobodný software pod licencí GPLv3 financovaný uživateli. Pokud ti ušetřil čas na letišti nebo u vstupu, můžeš přispět v EUR, USD nebo v satoshi přes Bitcoin Lightning.",
         "shots_h": "Snímky obrazovky",
         "shot1_cap": "Seznam lístků v tmavém režimu",
-        "shot2_cap": "Import .pkpass, .pkpasses, .espass, PDF nebo vlastní lístek",
+        "shot2_cap": "Otevři soubor, vyfoť lístek nebo si vytvoř vlastní pass",
         "shot3_cap": "Offline ZIP záloha, obnova a nastavení",
+        "shot4_cap": "Vyfocený lístek s překresleným kódem",
         "footer_fork": "Fork projektu",
         "footer_support": "Podpořit projekt",
     },
@@ -126,12 +135,15 @@ LOCALES = {
         "f2_p": "Abre archivos <code>.pkpass</code>, paquetes <code>.pkpasses</code>, <code>.espass</code>, además de PDF (sobre fondo blanco) e imágenes. Genera códigos QR, Aztec, PDF417, Code 39 y Code 128.",
         "f3_h": "Almacenamiento local y copia ZIP",
         "f3_p": "Todos los pases permanecen en tu dispositivo, sin Google Play Services ni analíticas. Puedes exportar la cartera completa a un archivo ZIP y restaurarla sin conexión en otro teléfono.",
+        "f4_h": "Un pase a partir de una foto",
+        "f4_p": "Haz una foto a una entrada en papel o a otra pantalla. La app encuentra el código QR o de barras y lo vuelve a dibujar en el mismo sitio, nítido para el lector. También puedes ver solo el código o la foto original. Funciona también con capturas de pantalla.",
         "sup_h": "Apoyar PassAndroid-NU",
         "sup_p": "PassAndroid-NU es software libre GPLv3 financiado por sus usuarios. Si te ayudó en el aeropuerto o en un evento, puedes contribuir en EUR, USD o sats por Bitcoin Lightning.",
         "shots_h": "Capturas de pantalla",
         "shot1_cap": "La lista de pases en modo oscuro",
-        "shot2_cap": "Importa .pkpass, .pkpasses, .espass, PDF o crea uno local",
+        "shot2_cap": "Abre un archivo, haz una foto o crea tu propio pase",
         "shot3_cap": "Copia ZIP sin conexión, restauración y ajustes",
+        "shot4_cap": "Una entrada fotografiada con el código redibujado",
         "footer_fork": "Fork de",
         "footer_support": "Apoyar el proyecto",
     },
@@ -159,12 +171,15 @@ LOCALES = {
         "f2_p": "Öffnet <code>.pkpass</code>-Dateien, Mehrfach-Pakete <code>.pkpasses</code>, <code>.espass</code> sowie PDFs (auf weißem Hintergrund) und Bilder. Erzeugt QR, Aztec, PDF417, Code 39 und Code 128.",
         "f3_h": "Lokale Daten und Backup",
         "f3_p": "Alle Pässe bleiben auf deinem Gerät, ohne Google Play Services oder Telemetrie. Exportiere deine gesamte Wallet als ZIP-Datei und stelle sie offline auf einem neuen Smartphone wieder her.",
+        "f4_h": "Ein Pass aus einem Foto",
+        "f4_p": "Fotografiere ein Papierticket oder einen anderen Bildschirm. Die App findet den QR- oder Barcode im Bild und zeichnet ihn an derselben Stelle neu, scharf genug für den Scanner. Du kannst auch nur den Code oder das Originalfoto anzeigen. Das klappt auch mit Screenshots.",
         "sup_h": "PassAndroid-NU unterstützen",
         "sup_p": "PassAndroid-NU ist freie GPLv3-Software, die von ihren Nutzern getragen wird. Wenn sie dir am Flughafen oder Eingang geholfen hat, kannst du das Projekt in EUR, USD oder Bitcoin-Lightning-Sats unterstützen.",
         "shots_h": "Screenshots",
         "shot1_cap": "Die Passliste im Dark Mode",
-        "shot2_cap": ".pkpass, .pkpasses, .espass, PDF importieren oder lokal erstellen",
+        "shot2_cap": "Datei öffnen, Foto aufnehmen oder eigenen Pass erstellen",
         "shot3_cap": "Offline-ZIP-Backup, Wiederherstellung und Einstellungen",
+        "shot4_cap": "Ein fotografiertes Ticket mit neu gezeichnetem Code",
         "footer_fork": "Fork von",
         "footer_support": "Projekt unterstützen",
     },
@@ -300,7 +315,7 @@ TEMPLATE = """<!DOCTYPE html>
   .bars i.w {{ width: 6px; }}
 
   .grid {{
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
     margin: 24px 0 48px;
   }}
   @media (max-width: 780px) {{ .grid {{ grid-template-columns: 1fr; }} }}
@@ -314,9 +329,9 @@ TEMPLATE = """<!DOCTYPE html>
   .shots {{ margin: 8px 0 48px; }}
   .shots h2 {{ font-size: 22px; font-weight: 800; margin-bottom: 18px; }}
   .shots-grid {{
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
   }}
-  @media (max-width: 780px) {{ .shots-grid {{ grid-template-columns: 1fr; }} }}
+  @media (max-width: 780px) {{ .shots-grid {{ grid-template-columns: repeat(2, 1fr); gap: 12px; }} }}
   .shot {{
     background: var(--surface); border: 1px solid var(--outline);
     border-radius: var(--radius); padding: 12px; display: flex; flex-direction: column; gap: 10px;
@@ -437,6 +452,10 @@ TEMPLATE = """<!DOCTYPE html>
       <p>{f2_p}</p>
     </div>
     <div class="card">
+      <h3>{f4_h}</h3>
+      <p>{f4_p}</p>
+    </div>
+    <div class="card">
       <h3>{f3_h}</h3>
       <p>{f3_p}</p>
     </div>
@@ -450,8 +469,12 @@ TEMPLATE = """<!DOCTYPE html>
         <figcaption>{shot1_cap}</figcaption>
       </figure>
       <figure class="shot">
-        <img src="{img_prefix}img/screen-add.webp" alt="{shot2_cap}" loading="lazy" width="600" height="1313">
+        <img src="{img_prefix}img/screen-add.webp?v=3.10.0" alt="{shot2_cap}" loading="lazy" width="600" height="1313">
         <figcaption>{shot2_cap}</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="{img_prefix}img/screen-photo.webp" alt="{shot4_cap}" loading="lazy" width="600" height="1313">
+        <figcaption>{shot4_cap}</figcaption>
       </figure>
       <figure class="shot">
         <img src="{img_prefix}img/screen-drawer.webp" alt="{shot3_cap}" loading="lazy" width="600" height="1313">
